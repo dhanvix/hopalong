@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 // Serverpod's Flutter packages still build on package:flutter/material.dart.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -24,8 +26,15 @@ class CompareDriversSheet extends StatefulWidget {
 }
 
 class _CompareDriversSheetState extends State<CompareDriversSheet> {
+  final _scrollController = ScrollController();
   int? _confirmingRequestId;
   String? _errorText;
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   Future<void> _handleConfirm(int requestId) async {
     if (_confirmingRequestId != null) return;
@@ -103,26 +112,41 @@ class _CompareDriversSheetState extends State<CompareDriversSheet> {
               )
             else
               SizedBox(
-                height: 368,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  itemCount: accepted.length,
-                  separatorBuilder: (_, _) => const SizedBox(width: 12),
-                  itemBuilder: (context, index) {
-                    final item = accepted[index];
-                    final isConfirming =
-                        _confirmingRequestId == item.request.id;
-                    return _CompareDriverCard(
-                      item: item,
-                      isBusy: _confirmingRequestId != null,
-                      isConfirming: isConfirming,
-                      onConfirm: () {
-                        final id = item.request.id;
-                        if (id != null) _handleConfirm(id);
+                height: 382,
+                child: ScrollConfiguration(
+                  behavior: ScrollConfiguration.of(context).copyWith(
+                    dragDevices: const {
+                      PointerDeviceKind.touch,
+                      PointerDeviceKind.mouse,
+                      PointerDeviceKind.trackpad,
+                      PointerDeviceKind.stylus,
+                    },
+                  ),
+                  child: Scrollbar(
+                    controller: _scrollController,
+                    thumbVisibility: true,
+                    child: ListView.separated(
+                      controller: _scrollController,
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
+                      itemCount: accepted.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 12),
+                      itemBuilder: (context, index) {
+                        final item = accepted[index];
+                        final isConfirming =
+                            _confirmingRequestId == item.request.id;
+                        return _CompareDriverCard(
+                          item: item,
+                          isBusy: _confirmingRequestId != null,
+                          isConfirming: isConfirming,
+                          onConfirm: () {
+                            final id = item.request.id;
+                            if (id != null) _handleConfirm(id);
+                          },
+                        );
                       },
-                    );
-                  },
+                    ),
+                  ),
                 ),
               ),
             const SizedBox(height: 14),
@@ -162,7 +186,7 @@ class _CompareDriverCard extends StatelessWidget {
     final vehicleLabel = item.vehicleType == 'bike' ? 'Bike' : 'Car';
 
     return SizedBox(
-      width: 268,
+      width: 256,
       child: MilkarCard(
         padding: const EdgeInsets.all(18),
         child: Column(

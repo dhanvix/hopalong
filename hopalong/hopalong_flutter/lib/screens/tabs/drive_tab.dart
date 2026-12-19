@@ -359,131 +359,138 @@ class _IncomingRequestCard extends StatelessWidget {
     final isPositive = status == 'accepted' || status == 'confirmed';
 
     return MilkarCard(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+      padding: EdgeInsets.zero,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: (status == 'sent' && !isBusy) ? onMarkSeen : null,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 38,
-                height: 38,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  color: MilkarColors.mint,
-                  shape: BoxShape.circle,
-                ),
-                child: Text(
-                  item.rider.avatarInitials,
-                  style: textTheme.titleSmall?.copyWith(
-                    color: MilkarColors.primary,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(item.rider.name, style: textTheme.titleMedium),
-                    Text(
-                      '${item.rider.orgName} · ${req.pickupStop} → ${req.dropStop}',
-                      style: textTheme.bodySmall,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ),
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
+              Row(
                 children: [
-                  Text(
-                    '₹${req.estimatedFare.round()}',
-                    style: textTheme.titleSmall?.copyWith(
-                      color: MilkarColors.primary,
+                  Container(
+                    width: 38,
+                    height: 38,
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(
+                      color: MilkarColors.mint,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Text(
+                      item.rider.avatarInitials,
+                      style: textTheme.titleSmall?.copyWith(
+                        color: MilkarColors.primary,
+                      ),
                     ),
                   ),
-                  MilkarPill(
-                    label: statusLabel,
-                    backgroundColor: isPositive
-                        ? MilkarColors.mint
-                        : MilkarColors.warning.withValues(alpha: 0.1),
-                    foregroundColor: isPositive
-                        ? MilkarColors.primary
-                        : MilkarColors.warning,
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(item.rider.name, style: textTheme.titleMedium),
+                        Text(
+                          '${item.rider.orgName} · ${req.pickupStop} → ${req.dropStop}',
+                          style: textTheme.bodySmall,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        '₹${req.estimatedFare.round()}',
+                        style: textTheme.titleSmall?.copyWith(
+                          color: MilkarColors.primary,
+                        ),
+                      ),
+                      MilkarPill(
+                        label: statusLabel,
+                        backgroundColor: isPositive
+                            ? MilkarColors.mint
+                            : MilkarColors.warning.withValues(alpha: 0.1),
+                        foregroundColor: isPositive
+                            ? MilkarColors.primary
+                            : MilkarColors.warning,
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ],
-          ),
-          if (item.relayNote != null) ...[
-            const SizedBox(height: 8),
-            MilkarPill(
-              label: item.relayNote!,
-              icon: Icons.swap_horiz_rounded,
-            ),
-          ],
-          if (item.riderDocuments.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: item.riderDocuments
-                  .take(3)
-                  .map((doc) => DocumentBadgeChip(item: doc))
-                  .toList(),
-            ),
-          ],
-          if (status == 'sent' || status == 'seen') ...[
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                if (status == 'sent') ...[
-                  TextButton(
-                    onPressed: isBusy ? null : onMarkSeen,
-                    style: TextButton.styleFrom(
-                      foregroundColor: MilkarColors.textSecondary,
-                      visualDensity: VisualDensity.compact,
-                    ),
-                    child: const Text('Mark Seen'),
-                  ),
-                  const Spacer(),
-                ] else
-                  const Spacer(),
-                OutlinedButton(
-                  onPressed: isBusy ? null : onDecline,
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: MilkarColors.textSecondary,
-                    side: const BorderSide(color: MilkarColors.border),
-                    minimumSize: Size.zero,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 8,
-                    ),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  child: const Text('Decline'),
-                ),
-                const SizedBox(width: 8),
-                ElevatedButton(
-                  onPressed: isBusy ? null : onAccept,
-                  style: ElevatedButton.styleFrom(
-                    minimumSize: Size.zero,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                  child: const Text('Accept'),
+              if (item.relayNote != null) ...[
+                const SizedBox(height: 8),
+                MilkarPill(
+                  label: item.relayNote!,
+                  icon: Icons.swap_horiz_rounded,
                 ),
               ],
-            ),
-          ],
-        ],
+              if (item.riderDocuments.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: item.riderDocuments
+                      .take(3)
+                      .map((doc) => DocumentBadgeChip(item: doc))
+                      .toList(),
+                ),
+              ],
+              if (status == 'sent' || status == 'seen') ...[
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    if (status == 'sent') ...[
+                      TextButton(
+                        onPressed: isBusy ? null : onMarkSeen,
+                        style: TextButton.styleFrom(
+                          foregroundColor: MilkarColors.textSecondary,
+                          visualDensity: VisualDensity.compact,
+                        ),
+                        child: const Text('Mark Seen'),
+                      ),
+                      const Spacer(),
+                    ] else
+                      const Spacer(),
+                    OutlinedButton(
+                      onPressed: isBusy ? null : onDecline,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: MilkarColors.textSecondary,
+                        side: const BorderSide(color: MilkarColors.border),
+                        minimumSize: Size.zero,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 8,
+                        ),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      child: const Text('Decline'),
+                    ),
+                    const SizedBox(width: 8),
+                    ElevatedButton(
+                      onPressed: isBusy ? null : onAccept,
+                      style: ElevatedButton.styleFrom(
+                        minimumSize: Size.zero,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      child: const Text('Accept'),
+                    ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }

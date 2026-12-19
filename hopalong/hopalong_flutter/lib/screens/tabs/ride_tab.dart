@@ -909,10 +909,15 @@ class _LiveFunnelCard extends StatelessWidget {
                 label: 'Live Request Funnel',
                 icon: Icons.bolt_rounded,
               ),
-              const Spacer(),
-              Text(
-                '${funnel.batch.fromStop} → ${funnel.batch.toStop}',
-                style: textTheme.bodySmall,
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  '${funnel.batch.fromStop} → ${funnel.batch.toStop}',
+                  style: textTheme.bodySmall,
+                  textAlign: TextAlign.end,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ],
           ),
