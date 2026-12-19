@@ -19,8 +19,20 @@ import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'greetings/greeting.dart' as _izw8z7ou;
 import 'users/app_user.dart' as _iczy18ft;
+import 'users/document_badge_item.dart' as _idk4o8fw;
+import 'users/otp_request_response.dart' as _ini1oq6e;
+import 'users/otp_session.dart' as _i90lu3vu;
+import 'users/user_trust_profile.dart' as _inoib9gs;
+import 'users/verification_exception.dart' as _ir3401rk;
+import 'users/verification_record.dart' as _iimqsqho;
 export 'greetings/greeting.dart';
 export 'users/app_user.dart';
+export 'users/document_badge_item.dart';
+export 'users/otp_request_response.dart';
+export 'users/otp_session.dart';
+export 'users/user_trust_profile.dart';
+export 'users/verification_exception.dart';
+export 'users/verification_record.dart';
 export 'client.dart';
 
 class Protocol extends _isc.SerializationManager
@@ -38,8 +50,21 @@ class Protocol extends _isc.SerializationManager
         types: const [
           _isc.getType<_izw8z7ou.Greeting>,
           _isc.getType<_iczy18ft.AppUser>,
+          _isc.getType<_idk4o8fw.DocumentBadgeItem>,
+          _isc.getType<_ini1oq6e.OtpRequestResponse>,
+          _isc.getType<_i90lu3vu.OtpSession>,
+          _isc.getType<_inoib9gs.UserTrustProfile>,
+          _isc.getType<_ir3401rk.VerificationException>,
+          _isc.getType<_iimqsqho.VerificationRecord>,
           _isc.getType<_izw8z7ou.Greeting?>,
           _isc.getType<_iczy18ft.AppUser?>,
+          _isc.getType<_idk4o8fw.DocumentBadgeItem?>,
+          _isc.getType<_ini1oq6e.OtpRequestResponse?>,
+          _isc.getType<_i90lu3vu.OtpSession?>,
+          _isc.getType<_inoib9gs.UserTrustProfile?>,
+          _isc.getType<_ir3401rk.VerificationException?>,
+          _isc.getType<_iimqsqho.VerificationRecord?>,
+          _isc.getType<List<_idk4o8fw.DocumentBadgeItem>>,
           _isc.getType<List<_i0969ntb.AppUser>>,
         ],
         modules: const [
@@ -49,6 +74,12 @@ class Protocol extends _isc.SerializationManager
         classNames: const [
           'Greeting',
           'AppUser',
+          'DocumentBadgeItem',
+          'OtpRequestResponse',
+          'OtpSession',
+          'UserTrustProfile',
+          'VerificationException',
+          'VerificationRecord',
         ],
       );
 
@@ -82,11 +113,60 @@ class Protocol extends _isc.SerializationManager
     if (t == _iczy18ft.AppUser) {
       return _iczy18ft.AppUser.fromJson(data) as T;
     }
+    if (t == _idk4o8fw.DocumentBadgeItem) {
+      return _idk4o8fw.DocumentBadgeItem.fromJson(data) as T;
+    }
+    if (t == _ini1oq6e.OtpRequestResponse) {
+      return _ini1oq6e.OtpRequestResponse.fromJson(data) as T;
+    }
+    if (t == _i90lu3vu.OtpSession) {
+      return _i90lu3vu.OtpSession.fromJson(data) as T;
+    }
+    if (t == _inoib9gs.UserTrustProfile) {
+      return _inoib9gs.UserTrustProfile.fromJson(data) as T;
+    }
+    if (t == _ir3401rk.VerificationException) {
+      return _ir3401rk.VerificationException.fromJson(data) as T;
+    }
+    if (t == _iimqsqho.VerificationRecord) {
+      return _iimqsqho.VerificationRecord.fromJson(data) as T;
+    }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_iczy18ft.AppUser?>()) {
       return (data != null ? _iczy18ft.AppUser.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_idk4o8fw.DocumentBadgeItem?>()) {
+      return (data != null ? _idk4o8fw.DocumentBadgeItem.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ini1oq6e.OtpRequestResponse?>()) {
+      return (data != null ? _ini1oq6e.OtpRequestResponse.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i90lu3vu.OtpSession?>()) {
+      return (data != null ? _i90lu3vu.OtpSession.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_inoib9gs.UserTrustProfile?>()) {
+      return (data != null ? _inoib9gs.UserTrustProfile.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ir3401rk.VerificationException?>()) {
+      return (data != null
+              ? _ir3401rk.VerificationException.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_iimqsqho.VerificationRecord?>()) {
+      return (data != null ? _iimqsqho.VerificationRecord.fromJson(data) : null)
+          as T;
+    }
+    if (t == List<_idk4o8fw.DocumentBadgeItem>) {
+      return (data as List)
+              .map((e) => deserialize<_idk4o8fw.DocumentBadgeItem>(e))
+              .toList()
+          as T;
     }
     if (t == List<_i0969ntb.AppUser>) {
       return (data as List)
@@ -111,6 +191,12 @@ class Protocol extends _isc.SerializationManager
     return switch (type) {
       _izw8z7ou.Greeting => 'Greeting',
       _iczy18ft.AppUser => 'AppUser',
+      _idk4o8fw.DocumentBadgeItem => 'DocumentBadgeItem',
+      _ini1oq6e.OtpRequestResponse => 'OtpRequestResponse',
+      _i90lu3vu.OtpSession => 'OtpSession',
+      _inoib9gs.UserTrustProfile => 'UserTrustProfile',
+      _ir3401rk.VerificationException => 'VerificationException',
+      _iimqsqho.VerificationRecord => 'VerificationRecord',
       _ => null,
     };
   }
@@ -129,6 +215,18 @@ class Protocol extends _isc.SerializationManager
         return 'Greeting';
       case _iczy18ft.AppUser():
         return 'AppUser';
+      case _idk4o8fw.DocumentBadgeItem():
+        return 'DocumentBadgeItem';
+      case _ini1oq6e.OtpRequestResponse():
+        return 'OtpRequestResponse';
+      case _i90lu3vu.OtpSession():
+        return 'OtpSession';
+      case _inoib9gs.UserTrustProfile():
+        return 'UserTrustProfile';
+      case _ir3401rk.VerificationException():
+        return 'VerificationException';
+      case _iimqsqho.VerificationRecord():
+        return 'VerificationRecord';
     }
     className = _iaic.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -156,6 +254,24 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'AppUser') {
       return deserialize<_iczy18ft.AppUser>(data['data']);
+    }
+    if (dataClassName == 'DocumentBadgeItem') {
+      return deserialize<_idk4o8fw.DocumentBadgeItem>(data['data']);
+    }
+    if (dataClassName == 'OtpRequestResponse') {
+      return deserialize<_ini1oq6e.OtpRequestResponse>(data['data']);
+    }
+    if (dataClassName == 'OtpSession') {
+      return deserialize<_i90lu3vu.OtpSession>(data['data']);
+    }
+    if (dataClassName == 'UserTrustProfile') {
+      return deserialize<_inoib9gs.UserTrustProfile>(data['data']);
+    }
+    if (dataClassName == 'VerificationException') {
+      return deserialize<_ir3401rk.VerificationException>(data['data']);
+    }
+    if (dataClassName == 'VerificationRecord') {
+      return deserialize<_iimqsqho.VerificationRecord>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iaic.Protocol().deserializeByClassName({

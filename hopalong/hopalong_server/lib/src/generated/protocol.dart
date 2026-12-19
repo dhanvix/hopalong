@@ -20,8 +20,20 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
 import 'greetings/greeting.dart' as _izw8z7ou;
 import 'users/app_user.dart' as _iczy18ft;
+import 'users/document_badge_item.dart' as _idk4o8fw;
+import 'users/otp_request_response.dart' as _ini1oq6e;
+import 'users/otp_session.dart' as _i90lu3vu;
+import 'users/user_trust_profile.dart' as _inoib9gs;
+import 'users/verification_exception.dart' as _ir3401rk;
+import 'users/verification_record.dart' as _iimqsqho;
 export 'greetings/greeting.dart';
 export 'users/app_user.dart';
+export 'users/document_badge_item.dart';
+export 'users/otp_request_response.dart';
+export 'users/otp_session.dart';
+export 'users/user_trust_profile.dart';
+export 'users/verification_exception.dart';
+export 'users/verification_record.dart';
 
 class Protocol extends _is.DatabaseSerializationManager
     implements _is.DatabaseProtocolDeserializationProvider {
@@ -38,8 +50,21 @@ class Protocol extends _is.DatabaseSerializationManager
         types: const [
           _is.getType<_izw8z7ou.Greeting>,
           _is.getType<_iczy18ft.AppUser>,
+          _is.getType<_idk4o8fw.DocumentBadgeItem>,
+          _is.getType<_ini1oq6e.OtpRequestResponse>,
+          _is.getType<_i90lu3vu.OtpSession>,
+          _is.getType<_inoib9gs.UserTrustProfile>,
+          _is.getType<_ir3401rk.VerificationException>,
+          _is.getType<_iimqsqho.VerificationRecord>,
           _is.getType<_izw8z7ou.Greeting?>,
           _is.getType<_iczy18ft.AppUser?>,
+          _is.getType<_idk4o8fw.DocumentBadgeItem?>,
+          _is.getType<_ini1oq6e.OtpRequestResponse?>,
+          _is.getType<_i90lu3vu.OtpSession?>,
+          _is.getType<_inoib9gs.UserTrustProfile?>,
+          _is.getType<_ir3401rk.VerificationException?>,
+          _is.getType<_iimqsqho.VerificationRecord?>,
+          _is.getType<List<_idk4o8fw.DocumentBadgeItem>>,
           _is.getType<List<_i71bfpf7.AppUser>>,
         ],
         modules: const [
@@ -50,6 +75,12 @@ class Protocol extends _is.DatabaseSerializationManager
         classNames: const [
           'Greeting',
           'AppUser',
+          'DocumentBadgeItem',
+          'OtpRequestResponse',
+          'OtpSession',
+          'UserTrustProfile',
+          'VerificationException',
+          'VerificationRecord',
         ],
       );
 
@@ -109,13 +140,6 @@ class Protocol extends _is.DatabaseSerializationManager
           columnType: _isp.ColumnType.text,
           isNullable: false,
           dartType: 'String',
-        ),
-        _isp.ColumnDefinition(
-          name: 'genuinityScore',
-          columnType: _isp.ColumnType.bigint,
-          isNullable: false,
-          dartType: 'int',
-          columnDefault: '15',
         ),
         _isp.ColumnDefinition(
           name: 'reliabilityScore',
@@ -182,6 +206,192 @@ class Protocol extends _is.DatabaseSerializationManager
       ],
       managed: true,
     ),
+    _isp.TableDefinition(
+      name: 'otp_session',
+      dartName: 'OtpSession',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'identifier',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'otpCode',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'expiresAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'isUsed',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'false',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'otp_session_identifier_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'identifier',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'verification_record',
+      dartName: 'VerificationRecord',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'userId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'verificationMethod',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'none\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'phoneVerified',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'false',
+        ),
+        _isp.ColumnDefinition(
+          name: 'emailVerified',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'false',
+        ),
+        _isp.ColumnDefinition(
+          name: 'selfieVerified',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'false',
+        ),
+        _isp.ColumnDefinition(
+          name: 'aadhaarStatus',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'none\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'maskedAadhaarLast4',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'dlStatus',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'none\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'dlNumberMasked',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'rcStatus',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'none\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'rcNumberMasked',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'orgDomain',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'updatedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'verification_record_fk_0',
+          columns: ['userId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'verification_record_user_id_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
   ];
 
   static String? getClassNameFromObjectJson(dynamic data) =>
@@ -214,11 +424,60 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _iczy18ft.AppUser) {
       return _iczy18ft.AppUser.fromJson(data) as T;
     }
+    if (t == _idk4o8fw.DocumentBadgeItem) {
+      return _idk4o8fw.DocumentBadgeItem.fromJson(data) as T;
+    }
+    if (t == _ini1oq6e.OtpRequestResponse) {
+      return _ini1oq6e.OtpRequestResponse.fromJson(data) as T;
+    }
+    if (t == _i90lu3vu.OtpSession) {
+      return _i90lu3vu.OtpSession.fromJson(data) as T;
+    }
+    if (t == _inoib9gs.UserTrustProfile) {
+      return _inoib9gs.UserTrustProfile.fromJson(data) as T;
+    }
+    if (t == _ir3401rk.VerificationException) {
+      return _ir3401rk.VerificationException.fromJson(data) as T;
+    }
+    if (t == _iimqsqho.VerificationRecord) {
+      return _iimqsqho.VerificationRecord.fromJson(data) as T;
+    }
     if (t == _is.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
     }
     if (t == _is.getType<_iczy18ft.AppUser?>()) {
       return (data != null ? _iczy18ft.AppUser.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_idk4o8fw.DocumentBadgeItem?>()) {
+      return (data != null ? _idk4o8fw.DocumentBadgeItem.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ini1oq6e.OtpRequestResponse?>()) {
+      return (data != null ? _ini1oq6e.OtpRequestResponse.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i90lu3vu.OtpSession?>()) {
+      return (data != null ? _i90lu3vu.OtpSession.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_inoib9gs.UserTrustProfile?>()) {
+      return (data != null ? _inoib9gs.UserTrustProfile.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ir3401rk.VerificationException?>()) {
+      return (data != null
+              ? _ir3401rk.VerificationException.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_iimqsqho.VerificationRecord?>()) {
+      return (data != null ? _iimqsqho.VerificationRecord.fromJson(data) : null)
+          as T;
+    }
+    if (t == List<_idk4o8fw.DocumentBadgeItem>) {
+      return (data as List)
+              .map((e) => deserialize<_idk4o8fw.DocumentBadgeItem>(e))
+              .toList()
+          as T;
     }
     if (t == List<_i71bfpf7.AppUser>) {
       return (data as List)
@@ -243,6 +502,12 @@ class Protocol extends _is.DatabaseSerializationManager
     return switch (type) {
       _izw8z7ou.Greeting => 'Greeting',
       _iczy18ft.AppUser => 'AppUser',
+      _idk4o8fw.DocumentBadgeItem => 'DocumentBadgeItem',
+      _ini1oq6e.OtpRequestResponse => 'OtpRequestResponse',
+      _i90lu3vu.OtpSession => 'OtpSession',
+      _inoib9gs.UserTrustProfile => 'UserTrustProfile',
+      _ir3401rk.VerificationException => 'VerificationException',
+      _iimqsqho.VerificationRecord => 'VerificationRecord',
       _ => null,
     };
   }
@@ -261,6 +526,18 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'Greeting';
       case _iczy18ft.AppUser():
         return 'AppUser';
+      case _idk4o8fw.DocumentBadgeItem():
+        return 'DocumentBadgeItem';
+      case _ini1oq6e.OtpRequestResponse():
+        return 'OtpRequestResponse';
+      case _i90lu3vu.OtpSession():
+        return 'OtpSession';
+      case _inoib9gs.UserTrustProfile():
+        return 'UserTrustProfile';
+      case _ir3401rk.VerificationException():
+        return 'VerificationException';
+      case _iimqsqho.VerificationRecord():
+        return 'VerificationRecord';
     }
     className = _iais.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -292,6 +569,24 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'AppUser') {
       return deserialize<_iczy18ft.AppUser>(data['data']);
+    }
+    if (dataClassName == 'DocumentBadgeItem') {
+      return deserialize<_idk4o8fw.DocumentBadgeItem>(data['data']);
+    }
+    if (dataClassName == 'OtpRequestResponse') {
+      return deserialize<_ini1oq6e.OtpRequestResponse>(data['data']);
+    }
+    if (dataClassName == 'OtpSession') {
+      return deserialize<_i90lu3vu.OtpSession>(data['data']);
+    }
+    if (dataClassName == 'UserTrustProfile') {
+      return deserialize<_inoib9gs.UserTrustProfile>(data['data']);
+    }
+    if (dataClassName == 'VerificationException') {
+      return deserialize<_ir3401rk.VerificationException>(data['data']);
+    }
+    if (dataClassName == 'VerificationRecord') {
+      return deserialize<_iimqsqho.VerificationRecord>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iais.Protocol().deserializeByClassName({
@@ -342,6 +637,10 @@ class Protocol extends _is.DatabaseSerializationManager
     switch (t) {
       case _iczy18ft.AppUser:
         return _iczy18ft.AppUser.t;
+      case _i90lu3vu.OtpSession:
+        return _i90lu3vu.OtpSession.t;
+      case _iimqsqho.VerificationRecord:
+        return _iimqsqho.VerificationRecord.t;
     }
     return null;
   }

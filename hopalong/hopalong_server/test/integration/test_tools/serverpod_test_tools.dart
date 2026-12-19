@@ -16,6 +16,10 @@ import 'dart:io' as _idi;
 import 'package:hopalong_server/src/generated/greetings/greeting.dart'
     as _i979q8wm;
 import 'package:hopalong_server/src/generated/users/app_user.dart' as _i71bfpf7;
+import 'package:hopalong_server/src/generated/users/otp_request_response.dart'
+    as _ief329mi;
+import 'package:hopalong_server/src/generated/users/user_trust_profile.dart'
+    as _i2s0zy9o;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
@@ -776,6 +780,265 @@ class _AppUserEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_i71bfpf7.AppUser?>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i2s0zy9o.UserTrustProfile> getUserTrustProfile(
+    _ist.TestSessionBuilder sessionBuilder,
+    int userId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'appUser',
+            method: 'getUserTrustProfile',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'appUser',
+          methodName: 'getUserTrustProfile',
+          parameters: _ist.testObjectToJson({'userId': userId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i2s0zy9o.UserTrustProfile>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ief329mi.OtpRequestResponse> requestOtp(
+    _ist.TestSessionBuilder sessionBuilder,
+    String identifier,
+    String channel,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'appUser',
+            method: 'requestOtp',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'appUser',
+          methodName: 'requestOtp',
+          parameters: _ist.testObjectToJson({
+            'identifier': identifier,
+            'channel': channel,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ief329mi.OtpRequestResponse>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i2s0zy9o.UserTrustProfile> verifyOtp(
+    _ist.TestSessionBuilder sessionBuilder,
+    int userId,
+    String identifier,
+    String channel,
+    String otpCode,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'appUser',
+            method: 'verifyOtp',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'appUser',
+          methodName: 'verifyOtp',
+          parameters: _ist.testObjectToJson({
+            'userId': userId,
+            'identifier': identifier,
+            'channel': channel,
+            'otpCode': otpCode,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i2s0zy9o.UserTrustProfile>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i2s0zy9o.UserTrustProfile> submitDigiLockerDemo(
+    _ist.TestSessionBuilder sessionBuilder,
+    int userId,
+    bool includeVehicleDocs,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'appUser',
+            method: 'submitDigiLockerDemo',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'appUser',
+          methodName: 'submitDigiLockerDemo',
+          parameters: _ist.testObjectToJson({
+            'userId': userId,
+            'includeVehicleDocs': includeVehicleDocs,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i2s0zy9o.UserTrustProfile>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i2s0zy9o.UserTrustProfile> submitManualVerification(
+    _ist.TestSessionBuilder sessionBuilder,
+    int userId,
+    String aadhaarMode,
+    String? aadhaarLast4,
+    String? dlMasked,
+    String? rcMasked,
+    bool selfieConfirmed,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'appUser',
+            method: 'submitManualVerification',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'appUser',
+          methodName: 'submitManualVerification',
+          parameters: _ist.testObjectToJson({
+            'userId': userId,
+            'aadhaarMode': aadhaarMode,
+            'aadhaarLast4': aadhaarLast4,
+            'dlMasked': dlMasked,
+            'rcMasked': rcMasked,
+            'selfieConfirmed': selfieConfirmed,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i2s0zy9o.UserTrustProfile>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i2s0zy9o.UserTrustProfile> updateSafetySettings(
+    _ist.TestSessionBuilder sessionBuilder,
+    int userId,
+    bool womenOnlyPreference,
+    String emergencyContactName,
+    String emergencyContactPhone,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'appUser',
+            method: 'updateSafetySettings',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'appUser',
+          methodName: 'updateSafetySettings',
+          parameters: _ist.testObjectToJson({
+            'userId': userId,
+            'womenOnlyPreference': womenOnlyPreference,
+            'emergencyContactName': emergencyContactName,
+            'emergencyContactPhone': emergencyContactPhone,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i2s0zy9o.UserTrustProfile>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i2s0zy9o.UserTrustProfile> signInOrCreateByIdentifier(
+    _ist.TestSessionBuilder sessionBuilder,
+    String identifier,
+    String name,
+    String rolePreference,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'appUser',
+            method: 'signInOrCreateByIdentifier',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'appUser',
+          methodName: 'signInOrCreateByIdentifier',
+          parameters: _ist.testObjectToJson({
+            'identifier': identifier,
+            'name': name,
+            'rolePreference': rolePreference,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i2s0zy9o.UserTrustProfile>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

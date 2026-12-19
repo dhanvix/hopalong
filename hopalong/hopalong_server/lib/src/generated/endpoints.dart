@@ -420,6 +420,229 @@ class Endpoints extends _is.EndpointDispatch {
                     params['email'],
                   ),
         ),
+        'getUserTrustProfile': _is.MethodConnector(
+          name: 'getUserTrustProfile',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['appUser'] as _ijbr3hgg.AppUserEndpoint)
+                  .getUserTrustProfile(
+                    session,
+                    params['userId'],
+                  ),
+        ),
+        'requestOtp': _is.MethodConnector(
+          name: 'requestOtp',
+          params: {
+            'identifier': _is.ParameterDescription(
+              name: 'identifier',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'channel': _is.ParameterDescription(
+              name: 'channel',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['appUser'] as _ijbr3hgg.AppUserEndpoint)
+                  .requestOtp(
+                    session,
+                    params['identifier'],
+                    params['channel'],
+                  ),
+        ),
+        'verifyOtp': _is.MethodConnector(
+          name: 'verifyOtp',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'identifier': _is.ParameterDescription(
+              name: 'identifier',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'channel': _is.ParameterDescription(
+              name: 'channel',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'otpCode': _is.ParameterDescription(
+              name: 'otpCode',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['appUser'] as _ijbr3hgg.AppUserEndpoint).verifyOtp(
+                    session,
+                    params['userId'],
+                    params['identifier'],
+                    params['channel'],
+                    params['otpCode'],
+                  ),
+        ),
+        'submitDigiLockerDemo': _is.MethodConnector(
+          name: 'submitDigiLockerDemo',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'includeVehicleDocs': _is.ParameterDescription(
+              name: 'includeVehicleDocs',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['appUser'] as _ijbr3hgg.AppUserEndpoint)
+                  .submitDigiLockerDemo(
+                    session,
+                    params['userId'],
+                    params['includeVehicleDocs'],
+                  ),
+        ),
+        'submitManualVerification': _is.MethodConnector(
+          name: 'submitManualVerification',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'aadhaarMode': _is.ParameterDescription(
+              name: 'aadhaarMode',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'aadhaarLast4': _is.ParameterDescription(
+              name: 'aadhaarLast4',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'dlMasked': _is.ParameterDescription(
+              name: 'dlMasked',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'rcMasked': _is.ParameterDescription(
+              name: 'rcMasked',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'selfieConfirmed': _is.ParameterDescription(
+              name: 'selfieConfirmed',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['appUser'] as _ijbr3hgg.AppUserEndpoint)
+                  .submitManualVerification(
+                    session,
+                    params['userId'],
+                    params['aadhaarMode'],
+                    params['aadhaarLast4'],
+                    params['dlMasked'],
+                    params['rcMasked'],
+                    params['selfieConfirmed'],
+                  ),
+        ),
+        'updateSafetySettings': _is.MethodConnector(
+          name: 'updateSafetySettings',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'womenOnlyPreference': _is.ParameterDescription(
+              name: 'womenOnlyPreference',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+            'emergencyContactName': _is.ParameterDescription(
+              name: 'emergencyContactName',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'emergencyContactPhone': _is.ParameterDescription(
+              name: 'emergencyContactPhone',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['appUser'] as _ijbr3hgg.AppUserEndpoint)
+                  .updateSafetySettings(
+                    session,
+                    params['userId'],
+                    params['womenOnlyPreference'],
+                    params['emergencyContactName'],
+                    params['emergencyContactPhone'],
+                  ),
+        ),
+        'signInOrCreateByIdentifier': _is.MethodConnector(
+          name: 'signInOrCreateByIdentifier',
+          params: {
+            'identifier': _is.ParameterDescription(
+              name: 'identifier',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'name': _is.ParameterDescription(
+              name: 'name',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'rolePreference': _is.ParameterDescription(
+              name: 'rolePreference',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['appUser'] as _ijbr3hgg.AppUserEndpoint)
+                  .signInOrCreateByIdentifier(
+                    session,
+                    params['identifier'],
+                    params['name'],
+                    params['rolePreference'],
+                  ),
+        ),
       },
     );
   }

@@ -14,6 +14,10 @@ import 'dart:async' as _ida;
 import 'package:hopalong_client/src/protocol/greetings/greeting.dart'
     as _iju2bze7;
 import 'package:hopalong_client/src/protocol/users/app_user.dart' as _i0969ntb;
+import 'package:hopalong_client/src/protocol/users/otp_request_response.dart'
+    as _imaqp80e;
+import 'package:hopalong_client/src/protocol/users/user_trust_profile.dart'
+    as _i169cspx;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
@@ -371,7 +375,8 @@ class EndpointGreeting extends _isc.EndpointRef {
       );
 }
 
-/// Endpoint for managing Milkar user profiles and Phase 1 demo data.
+/// Endpoint for managing Milkar user profiles, OTP verification,
+/// two-way document verification, and safety preferences.
 /// {@category Endpoint}
 class EndpointAppUser extends _isc.EndpointRef {
   EndpointAppUser(_isc.EndpointCaller caller) : super(caller);
@@ -379,9 +384,8 @@ class EndpointAppUser extends _isc.EndpointRef {
   @override
   String get name => 'appUser';
 
-  /// Safely seeds the 4 Hyderabad/MRCET demo users without creating duplicates.
-  ///
-  /// Returns the complete list of demo users in deterministic order.
+  /// Safely seeds the 4 Hyderabad/MRCET demo users and their VerificationRecord
+  /// rows without creating duplicates.
   _ida.Future<List<_i0969ntb.AppUser>> seedDemoData() =>
       caller.callServerEndpoint<List<_i0969ntb.AppUser>>(
         'appUser',
@@ -404,6 +408,116 @@ class EndpointAppUser extends _isc.EndpointRef {
         'getUserByEmail',
         {'email': email},
       );
+
+  /// Returns the user, their verification record, and the ordered list of
+  /// verified or submitted document badges.
+  _ida.Future<_i169cspx.UserTrustProfile> getUserTrustProfile(int userId) =>
+      caller.callServerEndpoint<_i169cspx.UserTrustProfile>(
+        'appUser',
+        'getUserTrustProfile',
+        {'userId': userId},
+      );
+
+  /// Creates a 6-digit demo OTP expiring in 5 minutes and returns it in
+  /// `demoOtpCode` for demo-mode simulation.
+  _ida.Future<_imaqp80e.OtpRequestResponse> requestOtp(
+    String identifier,
+    String channel,
+  ) => caller.callServerEndpoint<_imaqp80e.OtpRequestResponse>(
+    'appUser',
+    'requestOtp',
+    {
+      'identifier': identifier,
+      'channel': channel,
+    },
+  );
+
+  /// Verifies a 6-digit OTP code, marks phone or email verified, updates
+  /// `orgDomain` / `orgName` for email verification, and returns the updated
+  /// trust profile.
+  _ida.Future<_i169cspx.UserTrustProfile> verifyOtp(
+    int userId,
+    String identifier,
+    String channel,
+    String otpCode,
+  ) => caller.callServerEndpoint<_i169cspx.UserTrustProfile>(
+    'appUser',
+    'verifyOtp',
+    {
+      'userId': userId,
+      'identifier': identifier,
+      'channel': channel,
+      'otpCode': otpCode,
+    },
+  );
+
+  /// Simulated DigiLocker consent setting `verified_digilocker` statuses with
+  /// synthetic masked last4 and vehicle plate references.
+  _ida.Future<_i169cspx.UserTrustProfile> submitDigiLockerDemo(
+    int userId,
+    bool includeVehicleDocs,
+  ) => caller.callServerEndpoint<_i169cspx.UserTrustProfile>(
+    'appUser',
+    'submitDigiLockerDemo',
+    {
+      'userId': userId,
+      'includeVehicleDocs': includeVehicleDocs,
+    },
+  );
+
+  /// Submits manual verification (no DigiLocker). Stores strictly masked last4
+  /// references and review status flags; never stores raw ID numbers or images.
+  _ida.Future<_i169cspx.UserTrustProfile> submitManualVerification(
+    int userId,
+    String aadhaarMode,
+    String? aadhaarLast4,
+    String? dlMasked,
+    String? rcMasked,
+    bool selfieConfirmed,
+  ) => caller.callServerEndpoint<_i169cspx.UserTrustProfile>(
+    'appUser',
+    'submitManualVerification',
+    {
+      'userId': userId,
+      'aadhaarMode': aadhaarMode,
+      'aadhaarLast4': aadhaarLast4,
+      'dlMasked': dlMasked,
+      'rcMasked': rcMasked,
+      'selfieConfirmed': selfieConfirmed,
+    },
+  );
+
+  /// Updates Women-Only preference and SOS emergency contact details.
+  _ida.Future<_i169cspx.UserTrustProfile> updateSafetySettings(
+    int userId,
+    bool womenOnlyPreference,
+    String emergencyContactName,
+    String emergencyContactPhone,
+  ) => caller.callServerEndpoint<_i169cspx.UserTrustProfile>(
+    'appUser',
+    'updateSafetySettings',
+    {
+      'userId': userId,
+      'womenOnlyPreference': womenOnlyPreference,
+      'emergencyContactName': emergencyContactName,
+      'emergencyContactPhone': emergencyContactPhone,
+    },
+  );
+
+  /// Finds or creates a user by phone or email for the Sign-In Screen preview.
+  _ida.Future<_i169cspx.UserTrustProfile> signInOrCreateByIdentifier(
+    String identifier,
+    String name,
+    String rolePreference,
+  ) => caller.callServerEndpoint<_i169cspx.UserTrustProfile>(
+    'appUser',
+    'signInOrCreateByIdentifier',
+    {
+      'identifier': identifier,
+      'name': name,
+      'rolePreference': rolePreference,
+    },
+  );
 }
 
 class Modules {

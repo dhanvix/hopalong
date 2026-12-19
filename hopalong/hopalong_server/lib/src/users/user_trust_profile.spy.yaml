@@ -1,0 +1,9 @@
+### Combined user profile, verification record, and exact document badge list.
+class: UserTrustProfile
+fields:
+  ### User profile.
+  user: AppUser
+  ### Verification statuses and masked references.
+  verification: VerificationRecord
+  ### Ordered list of verified or submitted documents and checks.
+  documents: List<DocumentBadgeItem>

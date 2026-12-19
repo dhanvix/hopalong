@@ -1,0 +1,13 @@
+### Response returned by requestOtp (includes demoOtpCode in demo mode).
+class: OtpRequestResponse
+fields:
+  ### Phone number or email address.
+  identifier: String
+  ### Channel: 'phone' or 'email'.
+  channel: String
+  ### Simulated 6-digit demo OTP code.
+  demoOtpCode: String
+  ### Expiry timestamp.
+  expiresAt: DateTime
+  ### Indicates this OTP is simulated for demo mode.
+  isDemoMode: bool, default=true

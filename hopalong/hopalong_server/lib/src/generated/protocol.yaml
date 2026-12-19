@@ -19,3 +19,10 @@ appUser:
   - seedDemoData:
   - getDemoUsers:
   - getUserByEmail:
+  - getUserTrustProfile:
+  - requestOtp:
+  - verifyOtp:
+  - submitDigiLockerDemo:
+  - submitManualVerification:
+  - updateSafetySettings:
+  - signInOrCreateByIdentifier:

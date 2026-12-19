@@ -14,9 +14,7 @@ fields:
   rolePreference: String
   ### Short initials shown in the user avatar.
   avatarInitials: String
-  ### Verification trust score out of 100.
-  genuinityScore: int, default=15
-  ### Trip reliability score out of 100.
+  ### Trip attendance reliability score out of 100.
   reliabilityScore: int, default=100
   ### Whether the user prefers women-only rides.
   womenOnlyPreference: bool, default=false

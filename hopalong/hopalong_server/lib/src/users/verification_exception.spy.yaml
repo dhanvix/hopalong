@@ -1,0 +1,5 @@
+### Serializable exception for validation and OTP errors.
+exception: VerificationException
+fields:
+  message: String
+  code: String

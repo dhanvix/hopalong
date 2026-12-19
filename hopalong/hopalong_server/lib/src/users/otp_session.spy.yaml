@@ -1,0 +1,15 @@
+### Short-lived OTP session for demo phone/email verification.
+class: OtpSession
+table: otp_session
+fields:
+  ### Phone number or email address being verified.
+  identifier: String
+  ### 6-digit OTP code.
+  otpCode: String
+  ### Expiry time (5 minutes from creation).
+  expiresAt: DateTime
+  ### Whether this OTP has already been consumed.
+  isUsed: bool, default=false
+indexes:
+  otp_session_identifier_idx:
+    fields: identifier

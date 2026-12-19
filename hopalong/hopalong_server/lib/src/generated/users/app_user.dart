@@ -24,7 +24,6 @@ abstract class AppUser
     required this.orgName,
     required this.rolePreference,
     required this.avatarInitials,
-    int? genuinityScore,
     int? reliabilityScore,
     bool? womenOnlyPreference,
     int? streakCount,
@@ -32,8 +31,7 @@ abstract class AppUser
     required this.referralCode,
     required this.emergencyContactName,
     required this.emergencyContactPhone,
-  }) : genuinityScore = genuinityScore ?? 15,
-       reliabilityScore = reliabilityScore ?? 100,
+  }) : reliabilityScore = reliabilityScore ?? 100,
        womenOnlyPreference = womenOnlyPreference ?? false,
        streakCount = streakCount ?? 0,
        points = points ?? 0;
@@ -46,7 +44,6 @@ abstract class AppUser
     required String orgName,
     required String rolePreference,
     required String avatarInitials,
-    int? genuinityScore,
     int? reliabilityScore,
     bool? womenOnlyPreference,
     int? streakCount,
@@ -65,7 +62,6 @@ abstract class AppUser
       orgName: jsonSerialization['orgName'] as String,
       rolePreference: jsonSerialization['rolePreference'] as String,
       avatarInitials: jsonSerialization['avatarInitials'] as String,
-      genuinityScore: jsonSerialization['genuinityScore'] as int?,
       reliabilityScore: jsonSerialization['reliabilityScore'] as int?,
       womenOnlyPreference: jsonSerialization['womenOnlyPreference'] == null
           ? null
@@ -106,10 +102,7 @@ abstract class AppUser
   /// Short initials shown in the user avatar.
   String avatarInitials;
 
-  /// Verification trust score out of 100.
-  int genuinityScore;
-
-  /// Trip reliability score out of 100.
+  /// Trip attendance reliability score out of 100.
   int reliabilityScore;
 
   /// Whether the user prefers women-only rides.
@@ -144,7 +137,6 @@ abstract class AppUser
     String? orgName,
     String? rolePreference,
     String? avatarInitials,
-    int? genuinityScore,
     int? reliabilityScore,
     bool? womenOnlyPreference,
     int? streakCount,
@@ -164,7 +156,6 @@ abstract class AppUser
       'orgName': orgName,
       'rolePreference': rolePreference,
       'avatarInitials': avatarInitials,
-      'genuinityScore': genuinityScore,
       'reliabilityScore': reliabilityScore,
       'womenOnlyPreference': womenOnlyPreference,
       'streakCount': streakCount,
@@ -186,7 +177,6 @@ abstract class AppUser
       'orgName': orgName,
       'rolePreference': rolePreference,
       'avatarInitials': avatarInitials,
-      'genuinityScore': genuinityScore,
       'reliabilityScore': reliabilityScore,
       'womenOnlyPreference': womenOnlyPreference,
       'streakCount': streakCount,
@@ -236,7 +226,6 @@ class _AppUserImpl extends AppUser {
     required String orgName,
     required String rolePreference,
     required String avatarInitials,
-    int? genuinityScore,
     int? reliabilityScore,
     bool? womenOnlyPreference,
     int? streakCount,
@@ -252,7 +241,6 @@ class _AppUserImpl extends AppUser {
          orgName: orgName,
          rolePreference: rolePreference,
          avatarInitials: avatarInitials,
-         genuinityScore: genuinityScore,
          reliabilityScore: reliabilityScore,
          womenOnlyPreference: womenOnlyPreference,
          streakCount: streakCount,
@@ -274,7 +262,6 @@ class _AppUserImpl extends AppUser {
     String? orgName,
     String? rolePreference,
     String? avatarInitials,
-    int? genuinityScore,
     int? reliabilityScore,
     bool? womenOnlyPreference,
     int? streakCount,
@@ -291,7 +278,6 @@ class _AppUserImpl extends AppUser {
       orgName: orgName ?? this.orgName,
       rolePreference: rolePreference ?? this.rolePreference,
       avatarInitials: avatarInitials ?? this.avatarInitials,
-      genuinityScore: genuinityScore ?? this.genuinityScore,
       reliabilityScore: reliabilityScore ?? this.reliabilityScore,
       womenOnlyPreference: womenOnlyPreference ?? this.womenOnlyPreference,
       streakCount: streakCount ?? this.streakCount,
@@ -338,11 +324,6 @@ class AppUserUpdateTable extends _is.UpdateTable<AppUserTable> {
         table.avatarInitials,
         value,
       );
-
-  _is.ColumnValue<int, int> genuinityScore(int value) => _is.ColumnValue(
-    table.genuinityScore,
-    value,
-  );
 
   _is.ColumnValue<int, int> reliabilityScore(int value) => _is.ColumnValue(
     table.reliabilityScore,
@@ -410,11 +391,6 @@ class AppUserTable extends _is.Table<int?> {
       'avatarInitials',
       this,
     );
-    genuinityScore = _is.ColumnInt(
-      'genuinityScore',
-      this,
-      hasDefault: true,
-    );
     reliabilityScore = _is.ColumnInt(
       'reliabilityScore',
       this,
@@ -469,10 +445,7 @@ class AppUserTable extends _is.Table<int?> {
   /// Short initials shown in the user avatar.
   late final _is.ColumnString avatarInitials;
 
-  /// Verification trust score out of 100.
-  late final _is.ColumnInt genuinityScore;
-
-  /// Trip reliability score out of 100.
+  /// Trip attendance reliability score out of 100.
   late final _is.ColumnInt reliabilityScore;
 
   /// Whether the user prefers women-only rides.
@@ -502,7 +475,6 @@ class AppUserTable extends _is.Table<int?> {
     orgName,
     rolePreference,
     avatarInitials,
-    genuinityScore,
     reliabilityScore,
     womenOnlyPreference,
     streakCount,

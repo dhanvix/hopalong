@@ -1,0 +1,35 @@
+### Two-way verification statuses and masked document references for an AppUser.
+### Never stores raw Aadhaar numbers or raw ID image bytes.
+class: VerificationRecord
+table: verification_record
+fields:
+  ### Linked user id.
+  userId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Primary method used ('none', 'digilocker_demo', 'manual').
+  verificationMethod: String, default='none'
+  ### Whether the phone number was verified via OTP.
+  phoneVerified: bool, default=false
+  ### Whether the email address was verified via OTP.
+  emailVerified: bool, default=false
+  ### Whether the live selfie check was completed.
+  selfieVerified: bool, default=false
+  ### Aadhaar status ('none', 'verified_digilocker', 'verified_offline_ekyc', 'pending_manual').
+  aadhaarStatus: String, default='none'
+  ### Strictly the last 4 digits of Aadhaar (masked reference only).
+  maskedAadhaarLast4: String?
+  ### Driving license status ('none', 'verified_digilocker', 'pending_review').
+  dlStatus: String, default='none'
+  ### Masked driving license reference.
+  dlNumberMasked: String?
+  ### Vehicle RC status ('none', 'verified_digilocker', 'pending_review').
+  rcStatus: String, default='none'
+  ### Masked vehicle registration reference.
+  rcNumberMasked: String?
+  ### Extracted email organization domain (e.g. mrcet.ac.in).
+  orgDomain: String?
+  ### Last update timestamp.
+  updatedAt: DateTime, default=now
+indexes:
+  verification_record_user_id_idx:
+    fields: userId
+    unique: true

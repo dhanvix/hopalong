@@ -12,7 +12,8 @@ import 'tabs/drive_tab.dart';
 import 'tabs/profile_tab.dart';
 import 'tabs/ride_tab.dart';
 
-/// Main 4-tab shell for Milkar Phase 1.
+/// Main 4-tab shell for Milkar with Demo Role switcher and live Serverpod
+/// trust profiles.
 class MilkarShell extends StatefulWidget {
   const MilkarShell({super.key});
 
@@ -25,7 +26,9 @@ class _MilkarShellState extends State<MilkarShell> {
   DemoRole _selectedRole = DemoRole.arjun;
 
   Map<String, AppUser> _usersByEmail = const {};
+  Map<int, UserTrustProfile> _profilesByUserId = const {};
   bool _isLoadingUsers = false;
+  bool _isUpdatingSafety = false;
   String? _loadError;
 
   static const _tabTitles = ['Ride', 'Drive', 'Circles', 'Profile'];
@@ -45,16 +48,34 @@ class _MilkarShellState extends State<MilkarShell> {
 
     try {
       var users = await client.appUser.getDemoUsers();
-      if (users.isEmpty && autoSeed) {
+      if (autoSeed &&
+          (users.isEmpty ||
+              !users.any((u) => u.email == _selectedRole.email))) {
         users = await client.appUser.seedDemoData();
-      } else if (autoSeed &&
-          !users.any((u) => u.email == _selectedRole.email)) {
+      } else if (autoSeed) {
+        // Ensure existing Phase 1 demo users also have VerificationRecord rows.
         users = await client.appUser.seedDemoData();
+      }
+
+      final activeUser = users
+          .where((u) => u.email == _selectedRole.email)
+          .firstOrNull;
+      UserTrustProfile? activeProfile;
+      if (activeUser?.id != null) {
+        activeProfile = await client.appUser.getUserTrustProfile(
+          activeUser!.id!,
+        );
       }
 
       if (!mounted) return;
       setState(() {
         _usersByEmail = {for (final user in users) user.email: user};
+        if (activeProfile != null && activeProfile.user.id != null) {
+          _profilesByUserId = {
+            ..._profilesByUserId,
+            activeProfile.user.id!: activeProfile,
+          };
+        }
         _isLoadingUsers = false;
       });
     } catch (_) {
@@ -66,18 +87,87 @@ class _MilkarShellState extends State<MilkarShell> {
     }
   }
 
+  Future<void> _loadActiveTrustProfile() async {
+    final user = _usersByEmail[_selectedRole.email];
+    final userId = user?.id;
+    if (userId == null) {
+      await _syncDemoUsers(autoSeed: true);
+      return;
+    }
+
+    setState(() {
+      _isLoadingUsers = true;
+      _loadError = null;
+    });
+    try {
+      final profile = await client.appUser.getUserTrustProfile(userId);
+      if (!mounted) return;
+      setState(() {
+        _usersByEmail = {..._usersByEmail, profile.user.email: profile.user};
+        _profilesByUserId = {..._profilesByUserId, userId: profile};
+        _isLoadingUsers = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _isLoadingUsers = false;
+        _loadError = 'Could not refresh profile. Tap to retry.';
+      });
+    }
+  }
+
   void _handleRoleChanged(DemoRole role) {
     setState(() {
       _selectedRole = role;
+      _loadError = null;
     });
-    if (!_usersByEmail.containsKey(role.email)) {
-      _syncDemoUsers(autoSeed: true);
+    _loadActiveTrustProfile();
+  }
+
+  void _handleProfileUpdated(UserTrustProfile updated) {
+    final userId = updated.user.id;
+    setState(() {
+      _usersByEmail = {..._usersByEmail, updated.user.email: updated.user};
+      if (userId != null) {
+        _profilesByUserId = {..._profilesByUserId, userId: updated};
+      }
+      _loadError = null;
+    });
+  }
+
+  Future<void> _handleToggleWomenOnly(bool value) async {
+    final activeUser = _usersByEmail[_selectedRole.email];
+    final userId = activeUser?.id;
+    if (activeUser == null || userId == null || _isUpdatingSafety) return;
+
+    setState(() => _isUpdatingSafety = true);
+    try {
+      final updated = await client.appUser.updateSafetySettings(
+        userId,
+        value,
+        activeUser.emergencyContactName,
+        activeUser.emergencyContactPhone,
+      );
+      if (!mounted) return;
+      _handleProfileUpdated(updated);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _loadError = 'Could not update Women-Only setting.';
+      });
+    } finally {
+      if (mounted) {
+        setState(() => _isUpdatingSafety = false);
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final activeUser = _usersByEmail[_selectedRole.email];
+    final activeProfile = activeUser?.id != null
+        ? _profilesByUserId[activeUser!.id!]
+        : null;
 
     return Scaffold(
       appBar: AppBar(
@@ -131,10 +221,13 @@ class _MilkarShellState extends State<MilkarShell> {
                 const CirclesTab(),
                 ProfileTab(
                   selectedRole: _selectedRole,
-                  user: activeUser,
+                  profile: activeProfile,
                   isLoading: _isLoadingUsers,
+                  isUpdatingSafety: _isUpdatingSafety,
                   errorMessage: _loadError,
-                  onRefresh: () => _syncDemoUsers(autoSeed: true),
+                  onRefresh: _loadActiveTrustProfile,
+                  onProfileUpdated: _handleProfileUpdated,
+                  onToggleWomenOnly: _handleToggleWomenOnly,
                 ),
               ],
             ),
@@ -151,8 +244,8 @@ class _MilkarShellState extends State<MilkarShell> {
           selectedIndex: _currentIndex,
           onDestinationSelected: (index) {
             setState(() => _currentIndex = index);
-            if (index == 3 && activeUser == null && !_isLoadingUsers) {
-              _syncDemoUsers(autoSeed: true);
+            if (index == 3 && activeProfile == null && !_isLoadingUsers) {
+              _loadActiveTrustProfile();
             }
           },
           destinations: const [

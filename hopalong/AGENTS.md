@@ -6,10 +6,11 @@ Visual style rules:
 - Light theme: `#F7F8FA` background, `#FFFFFF` cards with `#E8ECF1` borders, `#16202A` primary text, `#667085` secondary text, `#0F766E` calm teal accent, `#E6F4F1` soft mint highlight, `#D97706` amber warnings, `#DC2626` coral-red reserved strictly for SOS.
 - Generous whitespace, max 1 primary button per card, and very short text.
 
-Phase 1 implemented:
-- `AppUser` database model & migration (`hopalong_server/lib/src/users/app_user.spy.yaml`, unique `email` index).
-- `AppUserEndpoint` (`seedDemoData`, `getDemoUsers`, `getUserByEmail`) with idempotent seeding of the 4 MRCET demo users (Arjun, Riya, Kabir, Meera).
-- 4-tab Flutter shell (`Ride`, `Drive`, `Circles`, `Profile`) with top-right Demo Role switcher chip and live Profile header backed by Serverpod.
+Phases 1 & 2 implemented:
+- `AppUser` database model & migration (with `genuinityScore` removed; keeps `reliabilityScore` for ride attendance).
+- `VerificationRecord` and `OtpSession` models + migration (`phase-2-verification`), plus DTOs `DocumentBadgeItem`, `OtpRequestResponse`, and `UserTrustProfile`. Stores only masked references and status flags (never raw Aadhaar numbers or ID image bytes).
+- `AppUserEndpoint` (`seedDemoData`, `getDemoUsers`, `getUserByEmail`, `getUserTrustProfile`, `requestOtp`, `verifyOtp`, `submitDigiLockerDemo`, `submitManualVerification`, `updateSafetySettings`, `signInOrCreateByIdentifier`).
+- 4-tab Flutter shell (`Ride`, `Drive`, `Circles`, `Profile`) with top-right Demo Role switcher chip, exact verified/submitted document badge chips, progressive-disclosure verification & safety sheets, and a calm Sign-In Screen preview.
 
 Build for multiple users; authentication is already set up in `lib/server.dart` for later phases.
 

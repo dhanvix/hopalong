@@ -1,0 +1,11 @@
+### A single verified or submitted document badge displayed consistently across Milkar.
+class: DocumentBadgeItem
+fields:
+  ### Exact check/document name (e.g. Aadhaar, Driving License, RC, Phone OTP, MRCET Email, Live Selfie).
+  documentName: String
+  ### Method or review label (e.g. DigiLocker, Offline e-KYC, Submitted - Pending, Pending Review, Verified).
+  sourceLabel: String
+  ### Status key: 'verified' or 'pending'.
+  status: String
+  ### Optional masked identifier (e.g. •••• 4821). Never contains raw ID numbers.
+  maskedRef: String?
