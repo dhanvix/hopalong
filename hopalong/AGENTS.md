@@ -1,7 +1,17 @@
-# Flutter & Serverpod project
+# Flutter & Serverpod project — Milkar
 
-This project is a Flutter app (frontend) backed by a Serverpod server (backend). Always build the app's backend with Serverpod.
-Build for multiple users, use Serverpod's built-in authentication, which is already set up in `lib/server.dart`. The database is PostgreSQL.
+This project is **Milkar**, a minimal, uncluttered daily car and bike pooling app for campus commuters (Hyderabad / MRCET corridor). The frontend is Flutter and the backend is Serverpod with PostgreSQL.
+
+Visual style rules:
+- Light theme: `#F7F8FA` background, `#FFFFFF` cards with `#E8ECF1` borders, `#16202A` primary text, `#667085` secondary text, `#0F766E` calm teal accent, `#E6F4F1` soft mint highlight, `#D97706` amber warnings, `#DC2626` coral-red reserved strictly for SOS.
+- Generous whitespace, max 1 primary button per card, and very short text.
+
+Phase 1 implemented:
+- `AppUser` database model & migration (`hopalong_server/lib/src/users/app_user.spy.yaml`, unique `email` index).
+- `AppUserEndpoint` (`seedDemoData`, `getDemoUsers`, `getUserByEmail`) with idempotent seeding of the 4 MRCET demo users (Arjun, Riya, Kabir, Meera).
+- 4-tab Flutter shell (`Ride`, `Drive`, `Circles`, `Profile`) with top-right Demo Role switcher chip and live Profile header backed by Serverpod.
+
+Build for multiple users; authentication is already set up in `lib/server.dart` for later phases.
 
 The `serverpod-*` skills cover how to work with Serverpod: start with `serverpod-overview`, which explains the runner, the `serverpod` MCP tools and the checklist below. If you cannot access the `serverpod` and `dart` MCP servers, STOP and tell the user how to enable them.
 
@@ -73,5 +83,3 @@ If the user asks you to test the app:
 3. Use `flutter_driver` (`dart` MCP) to navigate through the app
 
 The app is launched from `hopalong_flutter/lib/driver.dart`, which starts the Flutter driver extension with text entry emulation turned off so the app stays usable by hand. To let the driver type, set `enableTextEntryEmulation: true` there and `hot_restart` the app.
-
-IMPORTANT: After building the first version of the app, update this AGENTS.md file with information about the app we're building. KEEP the info about `Serverpod App Studio`, keeping Serverpod up to date, putting the app online and the checklist. Remove this paragraph.

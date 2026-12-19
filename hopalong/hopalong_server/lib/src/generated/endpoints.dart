@@ -18,6 +18,7 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
+import '../users/app_user_endpoint.dart' as _ijbr3hgg;
 
 class Endpoints extends _is.EndpointDispatch {
   @override
@@ -48,6 +49,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'greeting',
+          null,
+        ),
+      'appUser': _ijbr3hgg.AppUserEndpoint()
+        ..initialize(
+          server,
+          'appUser',
           null,
         ),
     };
@@ -366,6 +373,51 @@ class Endpoints extends _is.EndpointDispatch {
                   (endpoints['greeting'] as _il624ik7.GreetingEndpoint).hello(
                     session,
                     params['name'],
+                  ),
+        ),
+      },
+    );
+    connectors['appUser'] = _is.EndpointConnector(
+      name: 'appUser',
+      endpoint: endpoints['appUser']!,
+      methodConnectors: {
+        'seedDemoData': _is.MethodConnector(
+          name: 'seedDemoData',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['appUser'] as _ijbr3hgg.AppUserEndpoint)
+                  .seedDemoData(session),
+        ),
+        'getDemoUsers': _is.MethodConnector(
+          name: 'getDemoUsers',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['appUser'] as _ijbr3hgg.AppUserEndpoint)
+                  .getDemoUsers(session),
+        ),
+        'getUserByEmail': _is.MethodConnector(
+          name: 'getUserByEmail',
+          params: {
+            'email': _is.ParameterDescription(
+              name: 'email',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['appUser'] as _ijbr3hgg.AppUserEndpoint)
+                  .getUserByEmail(
+                    session,
+                    params['email'],
                   ),
         ),
       },

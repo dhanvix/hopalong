@@ -1,0 +1,32 @@
+### A Milkar user profile stored in the database.
+class: AppUser
+table: app_user
+fields:
+  ### Full display name.
+  name: String
+  ### Mobile phone number.
+  phone: String
+  ### Unique email address.
+  email: String, unique
+  ### Campus or organization name (e.g. MRCET).
+  orgName: String
+  ### Preferred commute role (rider, driver_car, driver_bike).
+  rolePreference: String
+  ### Short initials shown in the user avatar.
+  avatarInitials: String
+  ### Verification trust score out of 100.
+  genuinityScore: int, default=15
+  ### Trip reliability score out of 100.
+  reliabilityScore: int, default=100
+  ### Whether the user prefers women-only rides.
+  womenOnlyPreference: bool, default=false
+  ### Current consecutive commute streak count.
+  streakCount: int, default=0
+  ### Accumulated reward points.
+  points: int, default=0
+  ### Unique code for inviting peers.
+  referralCode: String
+  ### Name of emergency contact.
+  emergencyContactName: String
+  ### Phone number of emergency contact.
+  emergencyContactPhone: String
