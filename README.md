@@ -1,6 +1,6 @@
 # HopAlong
 
-A calm, minimal, daily car and bike pooling app for campus and office commuters (built on the Hyderabad / MRCET corridor).
+A calm, minimal, daily car and bike pooling app for campus and office commuters .
 
 HopAlong focuses on **repeat daily trust**, **relay seat handoffs**, **privacy auto-close after drop-off**, and **transparent cost-splitting** — without clutter, paid map SDKs, or hidden phone numbers.
 
