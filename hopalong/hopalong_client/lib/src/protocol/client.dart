@@ -13,6 +13,16 @@
 import 'dart:async' as _ida;
 import 'package:hopalong_client/src/protocol/greetings/greeting.dart'
     as _iju2bze7;
+import 'package:hopalong_client/src/protocol/rides/driver_route_view.dart'
+    as _in5z45h5;
+import 'package:hopalong_client/src/protocol/rides/match_search_result.dart'
+    as _iidcq2nu;
+import 'package:hopalong_client/src/protocol/rides/morning_autopilot_view.dart'
+    as _i3y8a6pa;
+import 'package:hopalong_client/src/protocol/rides/recurring_ride_plan.dart'
+    as _i7t9zpe8;
+import 'package:hopalong_client/src/protocol/rides/route_stop.dart'
+    as _icxlrkqn;
 import 'package:hopalong_client/src/protocol/users/app_user.dart' as _i0969ntb;
 import 'package:hopalong_client/src/protocol/users/otp_request_response.dart'
     as _imaqp80e;
@@ -375,8 +385,153 @@ class EndpointGreeting extends _isc.EndpointRef {
       );
 }
 
-/// Endpoint for managing Milkar user profiles, OTP verification,
-/// two-way document verification, and safety preferences.
+/// Endpoint for Smart Matching, Morning Autopilot, Relay Seats (A->B->C->D),
+/// and 3-Tier Rare-Route Rescue.
+/// {@category Endpoint}
+class EndpointRide extends _isc.EndpointRef {
+  EndpointRide(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'ride';
+
+  /// Returns the curated Hyderabad stop catalog with coordinates.
+  _ida.Future<List<_icxlrkqn.RouteStop>> getAvailableStops() =>
+      caller.callServerEndpoint<List<_icxlrkqn.RouteStop>>(
+        'ride',
+        'getAvailableStops',
+        {},
+      );
+
+  /// Returns a driver's active offered routes with ordered Relay Segment timelines.
+  _ida.Future<List<_in5z45h5.DriverRouteView>> getDriverRoutes(
+    int driverUserId,
+  ) => caller.callServerEndpoint<List<_in5z45h5.DriverRouteView>>(
+    'ride',
+    'getDriverRoutes',
+    {'driverUserId': driverUserId},
+  );
+
+  /// Creates or updates a driver's multi-stop offered route and auto-computes
+  /// consecutive `RouteSegment` distances, ETAs, and fuel-share estimates.
+  _ida.Future<_in5z45h5.DriverRouteView> saveOfferedRoute({
+    int? routeId,
+    required int driverUserId,
+    required String vehicleType,
+    required List<String> stopNames,
+    required int departureMinutes,
+    required String repeatDays,
+    required int totalSeats,
+    required bool womenOnlyOnly,
+  }) => caller.callServerEndpoint<_in5z45h5.DriverRouteView>(
+    'ride',
+    'saveOfferedRoute',
+    {
+      'routeId': routeId,
+      'driverUserId': driverUserId,
+      'vehicleType': vehicleType,
+      'stopNames': stopNames,
+      'departureMinutes': departureMinutes,
+      'repeatDays': repeatDays,
+      'totalSeats': totalSeats,
+      'womenOnlyOnly': womenOnlyOnly,
+    },
+  );
+
+  /// Returns the rider's active `RecurringRidePlan` plus the top live matching
+  /// route (computed on load — zero background cron jobs).
+  _ida.Future<_i3y8a6pa.MorningAutopilotView?> getMorningAutopilot(
+    int riderUserId,
+  ) => caller.callServerEndpoint<_i3y8a6pa.MorningAutopilotView?>(
+    'ride',
+    'getMorningAutopilot',
+    {'riderUserId': riderUserId},
+  );
+
+  /// Records the rider's daily autopilot action (`'in'` or `'skipped'`).
+  _ida.Future<_i7t9zpe8.RecurringRidePlan> respondMorningAutopilot(
+    int planId,
+    String action,
+  ) => caller.callServerEndpoint<_i7t9zpe8.RecurringRidePlan>(
+    'ride',
+    'respondMorningAutopilot',
+    {
+      'planId': planId,
+      'action': action,
+    },
+  );
+
+  /// Creates or updates the rider's Mon-Fri Morning Autopilot schedule.
+  _ida.Future<_i7t9zpe8.RecurringRidePlan> saveRecurringPlan({
+    required int riderUserId,
+    required String fromStop,
+    required String toStop,
+    required int preferredMinutes,
+    required int flexMinutes,
+    required String repeatDays,
+    required String vehiclePref,
+    required bool womenOnlyOnly,
+  }) => caller.callServerEndpoint<_i7t9zpe8.RecurringRidePlan>(
+    'ride',
+    'saveRecurringPlan',
+    {
+      'riderUserId': riderUserId,
+      'fromStop': fromStop,
+      'toStop': toStop,
+      'preferredMinutes': preferredMinutes,
+      'flexMinutes': flexMinutes,
+      'repeatDays': repeatDays,
+      'vehiclePref': vehiclePref,
+      'womenOnlyOnly': womenOnlyOnly,
+    },
+  );
+
+  /// 3-Tier Rare-Route Rescue search:
+  /// - Tier 1 (`direct_overlap`): exact stop slice with open seats & time window
+  /// - Tier 2 (`smart_meet_point`): closest stop within ~4.5 km heading to `toStop`
+  /// - Tier 3 (`corridor_waitlist`): live waitlist count + suggestion when rare
+  _ida.Future<_iidcq2nu.MatchSearchResult> findSmartMatches(
+    int riderUserId,
+    String fromStop,
+    String toStop,
+    int preferredMinutes,
+    int flexMinutes,
+    String vehiclePref,
+    bool womenOnly,
+  ) => caller.callServerEndpoint<_iidcq2nu.MatchSearchResult>(
+    'ride',
+    'findSmartMatches',
+    {
+      'riderUserId': riderUserId,
+      'fromStop': fromStop,
+      'toStop': toStop,
+      'preferredMinutes': preferredMinutes,
+      'flexMinutes': flexMinutes,
+      'vehiclePref': vehiclePref,
+      'womenOnly': womenOnly,
+    },
+  );
+
+  /// Adds the user to a rare corridor's waitlist (idempotent per user+corridor)
+  /// and returns the updated commuter count waiting on that corridor.
+  _ida.Future<int> joinWaitlist(
+    int userId,
+    String fromStop,
+    String toStop,
+    int preferredMinutes,
+  ) => caller.callServerEndpoint<int>(
+    'ride',
+    'joinWaitlist',
+    {
+      'userId': userId,
+      'fromStop': fromStop,
+      'toStop': toStop,
+      'preferredMinutes': preferredMinutes,
+    },
+  );
+}
+
+/// Endpoint for managing HopAlong user profiles, OTP verification,
+/// two-way document verification, safety preferences, and demo seeding.
 /// {@category Endpoint}
 class EndpointAppUser extends _isc.EndpointRef {
   EndpointAppUser(_isc.EndpointCaller caller) : super(caller);
@@ -384,8 +539,11 @@ class EndpointAppUser extends _isc.EndpointRef {
   @override
   String get name => 'appUser';
 
-  /// Safely seeds the 4 Hyderabad/MRCET demo users and their VerificationRecord
-  /// rows without creating duplicates.
+  /// Safely seeds the 4 Hyderabad/MRCET demo users, 2 quiet background riders
+  /// (Neha & Rohan), VerificationRecords, 3 daily routes with Neha's relay hold,
+  /// Arjun's Morning Autopilot plan, and 2 rare-corridor waitlist entries.
+  ///
+  /// Returns the 4 primary Demo Role switcher users in deterministic order.
   _ida.Future<List<_i0969ntb.AppUser>> seedDemoData() =>
       caller.callServerEndpoint<List<_i0969ntb.AppUser>>(
         'appUser',
@@ -393,7 +551,7 @@ class EndpointAppUser extends _isc.EndpointRef {
         {},
       );
 
-  /// Returns all users stored in the database, ordered by id.
+  /// Returns the 4 primary Demo Role switcher users ordered by id.
   _ida.Future<List<_i0969ntb.AppUser>> getDemoUsers() =>
       caller.callServerEndpoint<List<_i0969ntb.AppUser>>(
         'appUser',
@@ -564,6 +722,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
+  late final EndpointRide ride = EndpointRide(this);
+
   late final EndpointAppUser appUser = EndpointAppUser(this);
 
   late final Modules modules = Modules(this);
@@ -573,6 +733,7 @@ class Client extends _isc.ServerpodClientShared {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
     'greeting': greeting,
+    'ride': ride,
     'appUser': appUser,
   };
 

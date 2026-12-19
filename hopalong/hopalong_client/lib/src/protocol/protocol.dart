@@ -11,6 +11,10 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:hopalong_client/src/protocol/rides/driver_route_view.dart'
+    as _in5z45h5;
+import 'package:hopalong_client/src/protocol/rides/route_stop.dart'
+    as _icxlrkqn;
 import 'package:hopalong_client/src/protocol/users/app_user.dart' as _i0969ntb;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
@@ -18,6 +22,17 @@ import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'greetings/greeting.dart' as _izw8z7ou;
+import 'rides/driver_route_view.dart' as _i4iguv6r;
+import 'rides/match_search_result.dart' as _i3rzaa82;
+import 'rides/morning_autopilot_view.dart' as _ihpbxkvw;
+import 'rides/offered_route.dart' as _i1r6ffr6;
+import 'rides/recurring_ride_plan.dart' as _iefp6b0w;
+import 'rides/relay_seat_hold.dart' as _i6pijv0f;
+import 'rides/ride_match_item.dart' as _ia6gjjqz;
+import 'rides/route_segment.dart' as _ikdjdm04;
+import 'rides/route_stop.dart' as _iije0fd0;
+import 'rides/segment_display_info.dart' as _ir40jvm9;
+import 'rides/waitlist_entry.dart' as _iiw8pz2m;
 import 'users/app_user.dart' as _iczy18ft;
 import 'users/document_badge_item.dart' as _idk4o8fw;
 import 'users/otp_request_response.dart' as _ini1oq6e;
@@ -26,6 +41,17 @@ import 'users/user_trust_profile.dart' as _inoib9gs;
 import 'users/verification_exception.dart' as _ir3401rk;
 import 'users/verification_record.dart' as _iimqsqho;
 export 'greetings/greeting.dart';
+export 'rides/driver_route_view.dart';
+export 'rides/match_search_result.dart';
+export 'rides/morning_autopilot_view.dart';
+export 'rides/offered_route.dart';
+export 'rides/recurring_ride_plan.dart';
+export 'rides/relay_seat_hold.dart';
+export 'rides/ride_match_item.dart';
+export 'rides/route_segment.dart';
+export 'rides/route_stop.dart';
+export 'rides/segment_display_info.dart';
+export 'rides/waitlist_entry.dart';
 export 'users/app_user.dart';
 export 'users/document_badge_item.dart';
 export 'users/otp_request_response.dart';
@@ -49,6 +75,17 @@ class Protocol extends _isc.SerializationManager
         this,
         types: const [
           _isc.getType<_izw8z7ou.Greeting>,
+          _isc.getType<_i4iguv6r.DriverRouteView>,
+          _isc.getType<_i3rzaa82.MatchSearchResult>,
+          _isc.getType<_ihpbxkvw.MorningAutopilotView>,
+          _isc.getType<_i1r6ffr6.OfferedRoute>,
+          _isc.getType<_iefp6b0w.RecurringRidePlan>,
+          _isc.getType<_i6pijv0f.RelaySeatHold>,
+          _isc.getType<_ia6gjjqz.RideMatchItem>,
+          _isc.getType<_ikdjdm04.RouteSegment>,
+          _isc.getType<_iije0fd0.RouteStop>,
+          _isc.getType<_ir40jvm9.SegmentDisplayInfo>,
+          _isc.getType<_iiw8pz2m.WaitlistEntry>,
           _isc.getType<_iczy18ft.AppUser>,
           _isc.getType<_idk4o8fw.DocumentBadgeItem>,
           _isc.getType<_ini1oq6e.OtpRequestResponse>,
@@ -57,6 +94,17 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ir3401rk.VerificationException>,
           _isc.getType<_iimqsqho.VerificationRecord>,
           _isc.getType<_izw8z7ou.Greeting?>,
+          _isc.getType<_i4iguv6r.DriverRouteView?>,
+          _isc.getType<_i3rzaa82.MatchSearchResult?>,
+          _isc.getType<_ihpbxkvw.MorningAutopilotView?>,
+          _isc.getType<_i1r6ffr6.OfferedRoute?>,
+          _isc.getType<_iefp6b0w.RecurringRidePlan?>,
+          _isc.getType<_i6pijv0f.RelaySeatHold?>,
+          _isc.getType<_ia6gjjqz.RideMatchItem?>,
+          _isc.getType<_ikdjdm04.RouteSegment?>,
+          _isc.getType<_iije0fd0.RouteStop?>,
+          _isc.getType<_ir40jvm9.SegmentDisplayInfo?>,
+          _isc.getType<_iiw8pz2m.WaitlistEntry?>,
           _isc.getType<_iczy18ft.AppUser?>,
           _isc.getType<_idk4o8fw.DocumentBadgeItem?>,
           _isc.getType<_ini1oq6e.OtpRequestResponse?>,
@@ -64,7 +112,13 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_inoib9gs.UserTrustProfile?>,
           _isc.getType<_ir3401rk.VerificationException?>,
           _isc.getType<_iimqsqho.VerificationRecord?>,
+          _isc.getType<List<_ir40jvm9.SegmentDisplayInfo>>,
+          _isc.getType<List<_ia6gjjqz.RideMatchItem>>,
           _isc.getType<List<_idk4o8fw.DocumentBadgeItem>>,
+          _isc.getType<List<String>>,
+          _isc.getType<List<_icxlrkqn.RouteStop>>,
+          _isc.getType<List<_in5z45h5.DriverRouteView>>,
+          _isc.getType<List<String>>,
           _isc.getType<List<_i0969ntb.AppUser>>,
         ],
         modules: const [
@@ -73,6 +127,17 @@ class Protocol extends _isc.SerializationManager
         ],
         classNames: const [
           'Greeting',
+          'DriverRouteView',
+          'MatchSearchResult',
+          'MorningAutopilotView',
+          'OfferedRoute',
+          'RecurringRidePlan',
+          'RelaySeatHold',
+          'RideMatchItem',
+          'RouteSegment',
+          'RouteStop',
+          'SegmentDisplayInfo',
+          'WaitlistEntry',
           'AppUser',
           'DocumentBadgeItem',
           'OtpRequestResponse',
@@ -110,6 +175,39 @@ class Protocol extends _isc.SerializationManager
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _i4iguv6r.DriverRouteView) {
+      return _i4iguv6r.DriverRouteView.fromJson(data) as T;
+    }
+    if (t == _i3rzaa82.MatchSearchResult) {
+      return _i3rzaa82.MatchSearchResult.fromJson(data) as T;
+    }
+    if (t == _ihpbxkvw.MorningAutopilotView) {
+      return _ihpbxkvw.MorningAutopilotView.fromJson(data) as T;
+    }
+    if (t == _i1r6ffr6.OfferedRoute) {
+      return _i1r6ffr6.OfferedRoute.fromJson(data) as T;
+    }
+    if (t == _iefp6b0w.RecurringRidePlan) {
+      return _iefp6b0w.RecurringRidePlan.fromJson(data) as T;
+    }
+    if (t == _i6pijv0f.RelaySeatHold) {
+      return _i6pijv0f.RelaySeatHold.fromJson(data) as T;
+    }
+    if (t == _ia6gjjqz.RideMatchItem) {
+      return _ia6gjjqz.RideMatchItem.fromJson(data) as T;
+    }
+    if (t == _ikdjdm04.RouteSegment) {
+      return _ikdjdm04.RouteSegment.fromJson(data) as T;
+    }
+    if (t == _iije0fd0.RouteStop) {
+      return _iije0fd0.RouteStop.fromJson(data) as T;
+    }
+    if (t == _ir40jvm9.SegmentDisplayInfo) {
+      return _ir40jvm9.SegmentDisplayInfo.fromJson(data) as T;
+    }
+    if (t == _iiw8pz2m.WaitlistEntry) {
+      return _iiw8pz2m.WaitlistEntry.fromJson(data) as T;
+    }
     if (t == _iczy18ft.AppUser) {
       return _iczy18ft.AppUser.fromJson(data) as T;
     }
@@ -133,6 +231,49 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i4iguv6r.DriverRouteView?>()) {
+      return (data != null ? _i4iguv6r.DriverRouteView.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i3rzaa82.MatchSearchResult?>()) {
+      return (data != null ? _i3rzaa82.MatchSearchResult.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ihpbxkvw.MorningAutopilotView?>()) {
+      return (data != null
+              ? _ihpbxkvw.MorningAutopilotView.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_i1r6ffr6.OfferedRoute?>()) {
+      return (data != null ? _i1r6ffr6.OfferedRoute.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iefp6b0w.RecurringRidePlan?>()) {
+      return (data != null ? _iefp6b0w.RecurringRidePlan.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i6pijv0f.RelaySeatHold?>()) {
+      return (data != null ? _i6pijv0f.RelaySeatHold.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ia6gjjqz.RideMatchItem?>()) {
+      return (data != null ? _ia6gjjqz.RideMatchItem.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ikdjdm04.RouteSegment?>()) {
+      return (data != null ? _ikdjdm04.RouteSegment.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iije0fd0.RouteStop?>()) {
+      return (data != null ? _iije0fd0.RouteStop.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ir40jvm9.SegmentDisplayInfo?>()) {
+      return (data != null ? _ir40jvm9.SegmentDisplayInfo.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iiw8pz2m.WaitlistEntry?>()) {
+      return (data != null ? _iiw8pz2m.WaitlistEntry.fromJson(data) : null)
+          as T;
     }
     if (t == _isc.getType<_iczy18ft.AppUser?>()) {
       return (data != null ? _iczy18ft.AppUser.fromJson(data) : null) as T;
@@ -162,11 +303,41 @@ class Protocol extends _isc.SerializationManager
       return (data != null ? _iimqsqho.VerificationRecord.fromJson(data) : null)
           as T;
     }
+    if (t == List<_ir40jvm9.SegmentDisplayInfo>) {
+      return (data as List)
+              .map((e) => deserialize<_ir40jvm9.SegmentDisplayInfo>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ia6gjjqz.RideMatchItem>) {
+      return (data as List)
+              .map((e) => deserialize<_ia6gjjqz.RideMatchItem>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_idk4o8fw.DocumentBadgeItem>) {
       return (data as List)
               .map((e) => deserialize<_idk4o8fw.DocumentBadgeItem>(e))
               .toList()
           as T;
+    }
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
+    if (t == List<_icxlrkqn.RouteStop>) {
+      return (data as List)
+              .map((e) => deserialize<_icxlrkqn.RouteStop>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_in5z45h5.DriverRouteView>) {
+      return (data as List)
+              .map((e) => deserialize<_in5z45h5.DriverRouteView>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
     if (t == List<_i0969ntb.AppUser>) {
       return (data as List)
@@ -190,6 +361,17 @@ class Protocol extends _isc.SerializationManager
   static String? getClassNameForType(Type type) {
     return switch (type) {
       _izw8z7ou.Greeting => 'Greeting',
+      _i4iguv6r.DriverRouteView => 'DriverRouteView',
+      _i3rzaa82.MatchSearchResult => 'MatchSearchResult',
+      _ihpbxkvw.MorningAutopilotView => 'MorningAutopilotView',
+      _i1r6ffr6.OfferedRoute => 'OfferedRoute',
+      _iefp6b0w.RecurringRidePlan => 'RecurringRidePlan',
+      _i6pijv0f.RelaySeatHold => 'RelaySeatHold',
+      _ia6gjjqz.RideMatchItem => 'RideMatchItem',
+      _ikdjdm04.RouteSegment => 'RouteSegment',
+      _iije0fd0.RouteStop => 'RouteStop',
+      _ir40jvm9.SegmentDisplayInfo => 'SegmentDisplayInfo',
+      _iiw8pz2m.WaitlistEntry => 'WaitlistEntry',
       _iczy18ft.AppUser => 'AppUser',
       _idk4o8fw.DocumentBadgeItem => 'DocumentBadgeItem',
       _ini1oq6e.OtpRequestResponse => 'OtpRequestResponse',
@@ -213,6 +395,28 @@ class Protocol extends _isc.SerializationManager
     switch (data) {
       case _izw8z7ou.Greeting():
         return 'Greeting';
+      case _i4iguv6r.DriverRouteView():
+        return 'DriverRouteView';
+      case _i3rzaa82.MatchSearchResult():
+        return 'MatchSearchResult';
+      case _ihpbxkvw.MorningAutopilotView():
+        return 'MorningAutopilotView';
+      case _i1r6ffr6.OfferedRoute():
+        return 'OfferedRoute';
+      case _iefp6b0w.RecurringRidePlan():
+        return 'RecurringRidePlan';
+      case _i6pijv0f.RelaySeatHold():
+        return 'RelaySeatHold';
+      case _ia6gjjqz.RideMatchItem():
+        return 'RideMatchItem';
+      case _ikdjdm04.RouteSegment():
+        return 'RouteSegment';
+      case _iije0fd0.RouteStop():
+        return 'RouteStop';
+      case _ir40jvm9.SegmentDisplayInfo():
+        return 'SegmentDisplayInfo';
+      case _iiw8pz2m.WaitlistEntry():
+        return 'WaitlistEntry';
       case _iczy18ft.AppUser():
         return 'AppUser';
       case _idk4o8fw.DocumentBadgeItem():
@@ -251,6 +455,39 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
+    }
+    if (dataClassName == 'DriverRouteView') {
+      return deserialize<_i4iguv6r.DriverRouteView>(data['data']);
+    }
+    if (dataClassName == 'MatchSearchResult') {
+      return deserialize<_i3rzaa82.MatchSearchResult>(data['data']);
+    }
+    if (dataClassName == 'MorningAutopilotView') {
+      return deserialize<_ihpbxkvw.MorningAutopilotView>(data['data']);
+    }
+    if (dataClassName == 'OfferedRoute') {
+      return deserialize<_i1r6ffr6.OfferedRoute>(data['data']);
+    }
+    if (dataClassName == 'RecurringRidePlan') {
+      return deserialize<_iefp6b0w.RecurringRidePlan>(data['data']);
+    }
+    if (dataClassName == 'RelaySeatHold') {
+      return deserialize<_i6pijv0f.RelaySeatHold>(data['data']);
+    }
+    if (dataClassName == 'RideMatchItem') {
+      return deserialize<_ia6gjjqz.RideMatchItem>(data['data']);
+    }
+    if (dataClassName == 'RouteSegment') {
+      return deserialize<_ikdjdm04.RouteSegment>(data['data']);
+    }
+    if (dataClassName == 'RouteStop') {
+      return deserialize<_iije0fd0.RouteStop>(data['data']);
+    }
+    if (dataClassName == 'SegmentDisplayInfo') {
+      return deserialize<_ir40jvm9.SegmentDisplayInfo>(data['data']);
+    }
+    if (dataClassName == 'WaitlistEntry') {
+      return deserialize<_iiw8pz2m.WaitlistEntry>(data['data']);
     }
     if (dataClassName == 'AppUser') {
       return deserialize<_iczy18ft.AppUser>(data['data']);

@@ -1,0 +1,27 @@
+### A single consecutive stop-to-stop segment along an OfferedRoute.
+### Enables Relay Seat handoffs (A->B occupied, B->C->D open).
+class: RouteSegment
+table: route_segment
+fields:
+  ### Linked OfferedRoute id.
+  routeId: int, relation(parent=offered_route, onDelete=Cascade)
+  ### Zero-based segment position along the route.
+  sequenceIndex: int
+  ### Segment boarding stop name.
+  fromStop: String
+  ### Segment drop stop name.
+  toStop: String
+  ### Estimated road distance in km.
+  distanceKm: double
+  ### Estimated travel duration in minutes.
+  estimatedMinutes: int
+  ### Remaining open seats on this specific segment.
+  availableSeats: int
+  ### Total seats originally offered on this segment.
+  totalSeats: int
+  ### Non-commercial fuel-share estimate for this segment (INR).
+  segmentFareEstimate: double
+indexes:
+  route_segment_route_seq_idx:
+    fields: routeId, sequenceIndex
+    unique: true

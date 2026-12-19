@@ -1,0 +1,21 @@
+### Response returned by findSmartMatches implementing 3-Tier Rare-Route Rescue.
+class: MatchSearchResult
+fields:
+  ### Winning tier: 'direct_overlap', 'smart_meet_point', or 'corridor_waitlist'.
+  tier: String
+  ### Requested origin stop.
+  fromStop: String
+  ### Requested destination stop.
+  toStop: String
+  ### Tier 1 direct route matches.
+  directMatches: List<RideMatchItem>
+  ### Tier 2 smart meet-point suggestions (populated when Tier 1 is empty).
+  meetPointMatches: List<RideMatchItem>
+  ### Current number of waiting commuters on this corridor.
+  waitlistCount: int
+  ### True when neither Tier 1 nor Tier 2 returned matches.
+  hasWaitlistSuggestion: bool
+  ### Whether the requesting user is already on this corridor's waitlist.
+  alreadyWaitlisted: bool, default=false
+  ### Normalized corridor label (e.g. 'Sainikpuri -> Financial District').
+  corridorTag: String

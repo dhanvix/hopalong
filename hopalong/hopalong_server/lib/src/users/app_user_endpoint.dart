@@ -1,12 +1,13 @@
 import 'package:serverpod/serverpod.dart';
 
 import '../generated/protocol.dart';
+import '../rides/ride_catalog.dart';
 import 'trust_profile_helper.dart';
 
-/// Endpoint for managing Milkar user profiles, OTP verification,
-/// two-way document verification, and safety preferences.
+/// Endpoint for managing HopAlong user profiles, OTP verification,
+/// two-way document verification, safety preferences, and demo seeding.
 class AppUserEndpoint extends Endpoint {
-  /// Default demo users for the Hyderabad / MRCET corridor.
+  /// Primary 4 Demo Role switcher users for the Hyderabad / MRCET corridor.
   static List<AppUser> _demoUsers() => [
     AppUser(
       name: 'Arjun',
@@ -15,7 +16,7 @@ class AppUserEndpoint extends Endpoint {
       orgName: 'MRCET',
       rolePreference: 'rider',
       avatarInitials: 'AR',
-      referralCode: 'MILKAR-ARJ01',
+      referralCode: 'HOPALONG-ARJ01',
       emergencyContactName: 'Suresh Reddy',
       emergencyContactPhone: '+91 98480 11200',
     ),
@@ -26,7 +27,7 @@ class AppUserEndpoint extends Endpoint {
       orgName: 'MRCET',
       rolePreference: 'driver_car',
       avatarInitials: 'RS',
-      referralCode: 'MILKAR-RIY02',
+      referralCode: 'HOPALONG-RIY02',
       emergencyContactName: 'Anita Sharma',
       emergencyContactPhone: '+91 98480 11299',
     ),
@@ -37,7 +38,7 @@ class AppUserEndpoint extends Endpoint {
       orgName: 'MRCET',
       rolePreference: 'driver_bike',
       avatarInitials: 'KN',
-      referralCode: 'MILKAR-KAB03',
+      referralCode: 'HOPALONG-KAB03',
       emergencyContactName: 'Vikram Nair',
       emergencyContactPhone: '+91 98480 11298',
     ),
@@ -49,9 +50,35 @@ class AppUserEndpoint extends Endpoint {
       rolePreference: 'driver_car',
       avatarInitials: 'MR',
       womenOnlyPreference: true,
-      referralCode: 'MILKAR-MEE04',
+      referralCode: 'HOPALONG-MEE04',
       emergencyContactName: 'Lakshmi Rao',
       emergencyContactPhone: '+91 98480 11297',
+    ),
+  ];
+
+  /// 2 quiet background demo rider accounts (NOT shown in top-right switcher).
+  static List<AppUser> _backgroundRiders() => [
+    AppUser(
+      name: 'Neha',
+      phone: '+91 98480 11205',
+      email: 'neha.kulkarni@mrcet.edu.in',
+      orgName: 'MRCET',
+      rolePreference: 'rider',
+      avatarInitials: 'NK',
+      referralCode: 'HOPALONG-NEH05',
+      emergencyContactName: 'Ramesh Kulkarni',
+      emergencyContactPhone: '+91 98480 11296',
+    ),
+    AppUser(
+      name: 'Rohan',
+      phone: '+91 98480 11206',
+      email: 'rohan.verma@mrcet.edu.in',
+      orgName: 'MRCET',
+      rolePreference: 'rider',
+      avatarInitials: 'RV',
+      referralCode: 'HOPALONG-ROH06',
+      emergencyContactName: 'Meena Verma',
+      emergencyContactPhone: '+91 98480 11295',
     ),
   ];
 
@@ -118,6 +145,29 @@ class AppUserEndpoint extends Endpoint {
         orgDomain: 'mrcet.edu.in',
         updatedAt: now,
       ),
+      'neha.kulkarni@mrcet.edu.in' => VerificationRecord(
+        userId: userId,
+        verificationMethod: 'none',
+        phoneVerified: false,
+        emailVerified: true,
+        selfieVerified: false,
+        aadhaarStatus: 'none',
+        dlStatus: 'none',
+        rcStatus: 'none',
+        orgDomain: 'mrcet.edu.in',
+        updatedAt: now,
+      ),
+      'rohan.verma@mrcet.edu.in' => VerificationRecord(
+        userId: userId,
+        verificationMethod: 'none',
+        phoneVerified: true,
+        emailVerified: false,
+        selfieVerified: false,
+        aadhaarStatus: 'none',
+        dlStatus: 'none',
+        rcStatus: 'none',
+        updatedAt: now,
+      ),
       _ => VerificationRecord(
         userId: userId,
         verificationMethod: 'none',
@@ -182,21 +232,240 @@ class AppUserEndpoint extends Endpoint {
     );
   }
 
-  /// Safely seeds the 4 Hyderabad/MRCET demo users and their VerificationRecord
-  /// rows without creating duplicates.
+  Future<void> _seedPhase3RoutesAndPlans(
+    Session session,
+    Map<String, AppUser> byEmail,
+    Transaction tx,
+  ) async {
+    final arjun = byEmail['arjun.reddy@mrcet.edu.in'];
+    final riya = byEmail['riya.sharma@mrcet.edu.in'];
+    final kabir = byEmail['kabir.nair@mrcet.edu.in'];
+    final meera = byEmail['meera.rao@mrcet.edu.in'];
+    final neha = byEmail['neha.kulkarni@mrcet.edu.in'];
+    final rohan = byEmail['rohan.verma@mrcet.edu.in'];
+
+    if (riya?.id != null) {
+      final riyaTitle = 'Secunderabad → MRCET';
+      var riyaRoute = await OfferedRoute.db.findFirstRow(
+        session,
+        where: (t) =>
+            t.driverUserId.equals(riya!.id!) & t.title.equals(riyaTitle),
+        transaction: tx,
+      );
+      if (riyaRoute == null) {
+        riyaRoute = await OfferedRoute.db.insertRow(
+          session,
+          OfferedRoute(
+            driverUserId: riya!.id!,
+            title: riyaTitle,
+            vehicleType: 'car',
+            departureTimeLabel: '08:30',
+            departureMinutes: 510,
+            repeatDays: 'Mon,Tue,Wed,Thu,Fri',
+            totalSeats: 1,
+            estimatedBaseFarePerKm: RideCatalog.carFarePerKm,
+            womenOnlyOnly: false,
+            isActive: true,
+          ),
+          transaction: tx,
+        );
+        final segments = RideCatalog.buildSegments(
+          routeId: riyaRoute.id!,
+          stopNames: const [
+            'Secunderabad',
+            'Bowenpally',
+            'Suchitra Junction',
+            'Kompally',
+            'MRCET',
+          ],
+          totalSeats: 1,
+          vehicleType: 'car',
+        );
+        // Mark segment 0 (Secunderabad -> Bowenpally) occupied by Neha so
+        // Bowenpally -> MRCET stays OPEN as a Relay Seat handoff!
+        if (neha?.id != null && segments.isNotEmpty) {
+          segments[0] = segments[0].copyWith(availableSeats: 0);
+        }
+        await RouteSegment.db.insert(session, segments, transaction: tx);
+
+        if (neha?.id != null) {
+          await RelaySeatHold.db.insertRow(
+            session,
+            RelaySeatHold(
+              routeId: riyaRoute.id!,
+              riderUserId: neha!.id!,
+              fromStop: 'Secunderabad',
+              toStop: 'Bowenpally',
+              startSegmentIndex: 0,
+              endSegmentIndex: 0,
+              status: 'confirmed_seed',
+              labelNote: 'Neha: Secunderabad → Bowenpally',
+            ),
+            transaction: tx,
+          );
+        }
+      }
+    }
+
+    if (kabir?.id != null) {
+      final kabirTitle = 'Suchitra → MRCET';
+      final existing = await OfferedRoute.db.findFirstRow(
+        session,
+        where: (t) =>
+            t.driverUserId.equals(kabir!.id!) & t.title.equals(kabirTitle),
+        transaction: tx,
+      );
+      if (existing == null) {
+        final route = await OfferedRoute.db.insertRow(
+          session,
+          OfferedRoute(
+            driverUserId: kabir!.id!,
+            title: kabirTitle,
+            vehicleType: 'bike',
+            departureTimeLabel: '08:35',
+            departureMinutes: 515,
+            repeatDays: 'Mon,Tue,Wed,Thu,Fri',
+            totalSeats: 1,
+            estimatedBaseFarePerKm: RideCatalog.bikeFarePerKm,
+            womenOnlyOnly: false,
+            isActive: true,
+          ),
+          transaction: tx,
+        );
+        final segments = RideCatalog.buildSegments(
+          routeId: route.id!,
+          stopNames: const [
+            'Suchitra Junction',
+            'Kompally',
+            'MRCET',
+          ],
+          totalSeats: 1,
+          vehicleType: 'bike',
+        );
+        await RouteSegment.db.insert(session, segments, transaction: tx);
+      }
+    }
+
+    if (meera?.id != null) {
+      final meeraTitle = 'Kompally → MRCET (Women-Only)';
+      final existing = await OfferedRoute.db.findFirstRow(
+        session,
+        where: (t) =>
+            t.driverUserId.equals(meera!.id!) & t.title.equals(meeraTitle),
+        transaction: tx,
+      );
+      if (existing == null) {
+        final route = await OfferedRoute.db.insertRow(
+          session,
+          OfferedRoute(
+            driverUserId: meera!.id!,
+            title: meeraTitle,
+            vehicleType: 'car',
+            departureTimeLabel: '08:25',
+            departureMinutes: 505,
+            repeatDays: 'Mon,Tue,Wed,Thu,Fri',
+            totalSeats: 2,
+            estimatedBaseFarePerKm: RideCatalog.carFarePerKm,
+            womenOnlyOnly: true,
+            isActive: true,
+          ),
+          transaction: tx,
+        );
+        final segments = RideCatalog.buildSegments(
+          routeId: route.id!,
+          stopNames: const [
+            'Kompally',
+            'Gundlapochampally',
+            'MRCET',
+          ],
+          totalSeats: 2,
+          vehicleType: 'car',
+        );
+        await RouteSegment.db.insert(session, segments, transaction: tx);
+      }
+    }
+
+    // Seed Arjun's Morning Autopilot plan (Kompally -> MRCET, 08:30 ±15 min)
+    if (arjun?.id != null) {
+      final existingPlan = await RecurringRidePlan.db.findFirstRow(
+        session,
+        where: (t) =>
+            t.riderUserId.equals(arjun!.id!) &
+            t.fromStop.equals('Kompally') &
+            t.toStop.equals('MRCET'),
+        transaction: tx,
+      );
+      if (existingPlan == null) {
+        await RecurringRidePlan.db.insertRow(
+          session,
+          RecurringRidePlan(
+            riderUserId: arjun!.id!,
+            fromStop: 'Kompally',
+            toStop: 'MRCET',
+            preferredMinutes: 510,
+            flexMinutes: 15,
+            repeatDays: 'Mon,Tue,Wed,Thu,Fri',
+            vehiclePref: 'any',
+            womenOnlyOnly: false,
+            lastActionStatus: 'pending',
+            isActive: true,
+          ),
+          transaction: tx,
+        );
+      }
+    }
+
+    // Seed 2 waitlist entries on the rare corridor Sainikpuri -> Financial District
+    final rareCorridor = RideCatalog.corridorTag(
+      'Sainikpuri',
+      'Financial District',
+    );
+    for (final waiter in [neha, rohan]) {
+      if (waiter?.id == null) continue;
+      final existing = await WaitlistEntry.db.findFirstRow(
+        session,
+        where: (t) =>
+            t.userId.equals(waiter!.id!) & t.corridorTag.equals(rareCorridor),
+        transaction: tx,
+      );
+      if (existing == null) {
+        await WaitlistEntry.db.insertRow(
+          session,
+          WaitlistEntry(
+            userId: waiter!.id!,
+            fromStop: 'Sainikpuri',
+            toStop: 'Financial District',
+            corridorTag: rareCorridor,
+            preferredMinutes: 510,
+            createdAt: DateTime.now().toUtc(),
+          ),
+          transaction: tx,
+        );
+      }
+    }
+  }
+
+  /// Safely seeds the 4 Hyderabad/MRCET demo users, 2 quiet background riders
+  /// (Neha & Rohan), VerificationRecords, 3 daily routes with Neha's relay hold,
+  /// Arjun's Morning Autopilot plan, and 2 rare-corridor waitlist entries.
+  ///
+  /// Returns the 4 primary Demo Role switcher users in deterministic order.
   Future<List<AppUser>> seedDemoData(Session session) async {
-    final seeds = _demoUsers();
-    final seedEmails = seeds.map((u) => u.email).toSet();
+    final primarySeeds = _demoUsers();
+    final backgroundSeeds = _backgroundRiders();
+    final allSeeds = [...primarySeeds, ...backgroundSeeds];
+    final allEmails = allSeeds.map((u) => u.email).toSet();
+    final primaryEmails = primarySeeds.map((u) => u.email).toSet();
 
     await session.db.transaction((tx) async {
       final existing = await AppUser.db.find(
         session,
-        where: (t) => t.email.inSet(seedEmails),
+        where: (t) => t.email.inSet(allEmails),
         transaction: tx,
       );
       final existingEmails = existing.map((u) => u.email).toSet();
 
-      final missing = seeds
+      final missing = allSeeds
           .where((u) => !existingEmails.contains(u.email))
           .toList();
 
@@ -204,10 +473,10 @@ class AppUserEndpoint extends Endpoint {
         await AppUser.db.insert(session, missing, transaction: tx);
       }
 
-      // Re-read all 4 seeded users so ids are populated for verification rows.
+      // Re-read all seeded users so ids are populated for verification rows & routes.
       final allSeeded = await AppUser.db.find(
         session,
-        where: (t) => t.email.inSet(seedEmails),
+        where: (t) => t.email.inSet(allEmails),
         transaction: tx,
       );
       final seededIds = allSeeded.map((u) => u.id!).toSet();
@@ -230,19 +499,24 @@ class AppUserEndpoint extends Endpoint {
           transaction: tx,
         );
       }
+
+      final byEmail = {for (final user in allSeeded) user.email: user};
+      await _seedPhase3RoutesAndPlans(session, byEmail, tx);
     });
 
     return AppUser.db.find(
       session,
-      where: (t) => t.email.inSet(seedEmails),
+      where: (t) => t.email.inSet(primaryEmails),
       orderBy: (t) => t.id,
     );
   }
 
-  /// Returns all users stored in the database, ordered by id.
+  /// Returns the 4 primary Demo Role switcher users ordered by id.
   Future<List<AppUser>> getDemoUsers(Session session) async {
+    final primaryEmails = _demoUsers().map((u) => u.email).toSet();
     return AppUser.db.find(
       session,
+      where: (t) => t.email.inSet(primaryEmails),
       orderBy: (t) => t.id,
     );
   }
@@ -590,7 +864,7 @@ class AppUserEndpoint extends Endpoint {
     final isEmail = trimmed.contains('@');
     final normalizedEmail = isEmail
         ? trimmed.toLowerCase()
-        : '${trimmed.replaceAll(RegExp(r'[^0-9]'), '')}@phone.milkar.local';
+        : '${trimmed.replaceAll(RegExp(r'[^0-9]'), '')}@phone.hopalong.local';
     final normalizedPhone = isEmail ? '' : trimmed;
 
     return session.db.transaction((tx) async {
@@ -605,7 +879,7 @@ class AppUserEndpoint extends Endpoint {
 
       if (user == null) {
         final displayName = name.trim().isEmpty
-            ? (isEmail ? trimmed.split('@').first : 'Milkar Member')
+            ? (isEmail ? trimmed.split('@').first : 'HopAlong Member')
             : name.trim();
         final domain = isEmail
             ? TrustProfileHelper.extractEmailDomain(normalizedEmail)
@@ -635,7 +909,7 @@ class AppUserEndpoint extends Endpoint {
             orgName: orgName == 'Personal' ? 'Community' : orgName,
             rolePreference: safeRole,
             avatarInitials: TrustProfileHelper.computeInitials(displayName),
-            referralCode: 'MILKAR-$refSuffix',
+            referralCode: 'HOPALONG-$refSuffix',
             emergencyContactName: '',
             emergencyContactPhone: '',
           ),

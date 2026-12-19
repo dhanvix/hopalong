@@ -142,7 +142,7 @@ void main() {
         );
 
         // Reusing the same OTP must fail
-        expect(
+        await expectLater(
           () => endpoints.appUser.verifyOtp(
             sessionBuilder,
             created.user.id!,

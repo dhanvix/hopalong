@@ -1,0 +1,7 @@
+### Morning Autopilot card payload combining the active recurring plan and top live match.
+class: MorningAutopilotView
+fields:
+  ### Rider's active recurring schedule.
+  plan: RecurringRidePlan
+  ### Best matching live route, or null if none available yet.
+  topMatch: RideMatchItem?

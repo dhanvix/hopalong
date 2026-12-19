@@ -18,6 +18,7 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
+import '../rides/ride_endpoint.dart' as _i0vzvy2z;
 import '../users/app_user_endpoint.dart' as _ijbr3hgg;
 
 class Endpoints extends _is.EndpointDispatch {
@@ -49,6 +50,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'greeting',
+          null,
+        ),
+      'ride': _i0vzvy2z.RideEndpoint()
+        ..initialize(
+          server,
+          'ride',
           null,
         ),
       'appUser': _ijbr3hgg.AppUserEndpoint()
@@ -373,6 +380,299 @@ class Endpoints extends _is.EndpointDispatch {
                   (endpoints['greeting'] as _il624ik7.GreetingEndpoint).hello(
                     session,
                     params['name'],
+                  ),
+        ),
+      },
+    );
+    connectors['ride'] = _is.EndpointConnector(
+      name: 'ride',
+      endpoint: endpoints['ride']!,
+      methodConnectors: {
+        'getAvailableStops': _is.MethodConnector(
+          name: 'getAvailableStops',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['ride'] as _i0vzvy2z.RideEndpoint)
+                  .getAvailableStops(session),
+        ),
+        'getDriverRoutes': _is.MethodConnector(
+          name: 'getDriverRoutes',
+          params: {
+            'driverUserId': _is.ParameterDescription(
+              name: 'driverUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['ride'] as _i0vzvy2z.RideEndpoint).getDriverRoutes(
+                    session,
+                    params['driverUserId'],
+                  ),
+        ),
+        'saveOfferedRoute': _is.MethodConnector(
+          name: 'saveOfferedRoute',
+          params: {
+            'routeId': _is.ParameterDescription(
+              name: 'routeId',
+              type: _is.getType<int?>(),
+              nullable: true,
+            ),
+            'driverUserId': _is.ParameterDescription(
+              name: 'driverUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'vehicleType': _is.ParameterDescription(
+              name: 'vehicleType',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'stopNames': _is.ParameterDescription(
+              name: 'stopNames',
+              type: _is.getType<List<String>>(),
+              nullable: false,
+            ),
+            'departureMinutes': _is.ParameterDescription(
+              name: 'departureMinutes',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'repeatDays': _is.ParameterDescription(
+              name: 'repeatDays',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'totalSeats': _is.ParameterDescription(
+              name: 'totalSeats',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'womenOnlyOnly': _is.ParameterDescription(
+              name: 'womenOnlyOnly',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['ride'] as _i0vzvy2z.RideEndpoint)
+                  .saveOfferedRoute(
+                    session,
+                    routeId: params['routeId'],
+                    driverUserId: params['driverUserId'],
+                    vehicleType: params['vehicleType'],
+                    stopNames: params['stopNames'],
+                    departureMinutes: params['departureMinutes'],
+                    repeatDays: params['repeatDays'],
+                    totalSeats: params['totalSeats'],
+                    womenOnlyOnly: params['womenOnlyOnly'],
+                  ),
+        ),
+        'getMorningAutopilot': _is.MethodConnector(
+          name: 'getMorningAutopilot',
+          params: {
+            'riderUserId': _is.ParameterDescription(
+              name: 'riderUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['ride'] as _i0vzvy2z.RideEndpoint)
+                  .getMorningAutopilot(
+                    session,
+                    params['riderUserId'],
+                  ),
+        ),
+        'respondMorningAutopilot': _is.MethodConnector(
+          name: 'respondMorningAutopilot',
+          params: {
+            'planId': _is.ParameterDescription(
+              name: 'planId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'action': _is.ParameterDescription(
+              name: 'action',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['ride'] as _i0vzvy2z.RideEndpoint)
+                  .respondMorningAutopilot(
+                    session,
+                    params['planId'],
+                    params['action'],
+                  ),
+        ),
+        'saveRecurringPlan': _is.MethodConnector(
+          name: 'saveRecurringPlan',
+          params: {
+            'riderUserId': _is.ParameterDescription(
+              name: 'riderUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'fromStop': _is.ParameterDescription(
+              name: 'fromStop',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'toStop': _is.ParameterDescription(
+              name: 'toStop',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'preferredMinutes': _is.ParameterDescription(
+              name: 'preferredMinutes',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'flexMinutes': _is.ParameterDescription(
+              name: 'flexMinutes',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'repeatDays': _is.ParameterDescription(
+              name: 'repeatDays',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'vehiclePref': _is.ParameterDescription(
+              name: 'vehiclePref',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'womenOnlyOnly': _is.ParameterDescription(
+              name: 'womenOnlyOnly',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['ride'] as _i0vzvy2z.RideEndpoint)
+                  .saveRecurringPlan(
+                    session,
+                    riderUserId: params['riderUserId'],
+                    fromStop: params['fromStop'],
+                    toStop: params['toStop'],
+                    preferredMinutes: params['preferredMinutes'],
+                    flexMinutes: params['flexMinutes'],
+                    repeatDays: params['repeatDays'],
+                    vehiclePref: params['vehiclePref'],
+                    womenOnlyOnly: params['womenOnlyOnly'],
+                  ),
+        ),
+        'findSmartMatches': _is.MethodConnector(
+          name: 'findSmartMatches',
+          params: {
+            'riderUserId': _is.ParameterDescription(
+              name: 'riderUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'fromStop': _is.ParameterDescription(
+              name: 'fromStop',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'toStop': _is.ParameterDescription(
+              name: 'toStop',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'preferredMinutes': _is.ParameterDescription(
+              name: 'preferredMinutes',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'flexMinutes': _is.ParameterDescription(
+              name: 'flexMinutes',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'vehiclePref': _is.ParameterDescription(
+              name: 'vehiclePref',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'womenOnly': _is.ParameterDescription(
+              name: 'womenOnly',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['ride'] as _i0vzvy2z.RideEndpoint)
+                  .findSmartMatches(
+                    session,
+                    params['riderUserId'],
+                    params['fromStop'],
+                    params['toStop'],
+                    params['preferredMinutes'],
+                    params['flexMinutes'],
+                    params['vehiclePref'],
+                    params['womenOnly'],
+                  ),
+        ),
+        'joinWaitlist': _is.MethodConnector(
+          name: 'joinWaitlist',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'fromStop': _is.ParameterDescription(
+              name: 'fromStop',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'toStop': _is.ParameterDescription(
+              name: 'toStop',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'preferredMinutes': _is.ParameterDescription(
+              name: 'preferredMinutes',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['ride'] as _i0vzvy2z.RideEndpoint).joinWaitlist(
+                    session,
+                    params['userId'],
+                    params['fromStop'],
+                    params['toStop'],
+                    params['preferredMinutes'],
                   ),
         ),
       },

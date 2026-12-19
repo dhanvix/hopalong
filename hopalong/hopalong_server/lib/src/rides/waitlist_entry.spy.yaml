@@ -1,0 +1,20 @@
+### Corridor waitlist entry for Tier 3 rare-route demand pooling.
+class: WaitlistEntry
+table: waitlist_entry
+fields:
+  ### Waiting user id.
+  userId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Requested origin stop name.
+  fromStop: String
+  ### Requested destination stop name.
+  toStop: String
+  ### Normalized corridor key (e.g. 'Sainikpuri -> Financial District').
+  corridorTag: String
+  ### Preferred departure time in minutes from midnight.
+  preferredMinutes: int
+  ### Timestamp when the user joined.
+  createdAt: DateTime, default=now
+indexes:
+  waitlist_user_corridor_idx:
+    fields: userId, corridorTag
+    unique: true

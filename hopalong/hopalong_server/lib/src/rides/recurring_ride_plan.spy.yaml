@@ -1,0 +1,29 @@
+### Rider's recurring Mon-Fri commute schedule for Morning Autopilot.
+class: RecurringRidePlan
+table: recurring_ride_plan
+fields:
+  ### Rider user id.
+  riderUserId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Pickup stop name.
+  fromStop: String
+  ### Drop stop name.
+  toStop: String
+  ### Preferred pickup time in minutes from midnight.
+  preferredMinutes: int
+  ### Flexible window (+/- minutes).
+  flexMinutes: int, default=15
+  ### Comma-separated repeat days (e.g. 'Mon,Tue,Wed,Thu,Fri').
+  repeatDays: String
+  ### Preferred vehicle: 'any', 'car', or 'bike'.
+  vehiclePref: String, default='any'
+  ### Whether to match women drivers only.
+  womenOnlyOnly: bool, default=false
+  ### Daily autopilot response: 'pending', 'in', or 'skipped'.
+  lastActionStatus: String, default='pending'
+  ### ISO date string (YYYY-MM-DD) for last action.
+  lastActionDate: String?
+  ### Whether the recurring plan is active.
+  isActive: bool, default=true
+indexes:
+  recurring_ride_plan_rider_idx:
+    fields: riderUserId

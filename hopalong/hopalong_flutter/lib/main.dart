@@ -18,7 +18,7 @@ class MilkarApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Milkar',
+      title: 'HopAlong',
       debugShowCheckedModeBanner: false,
       theme: MilkarTheme.light,
       themeMode: ThemeMode.light,

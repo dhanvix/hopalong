@@ -1,0 +1,7 @@
+### Segment details enriched with relay occupant labels for the Drive timeline.
+class: SegmentDisplayInfo
+fields:
+  ### Underlying route segment.
+  segment: RouteSegment
+  ### Human-readable occupant labels on this segment (e.g. 'Neha: Secunderabad → Bowenpally').
+  occupantLabels: List<String>

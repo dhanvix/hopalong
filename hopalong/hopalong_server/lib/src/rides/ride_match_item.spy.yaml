@@ -1,0 +1,35 @@
+### A single matched route for Tier 1 direct overlap or Tier 2 smart meet-point.
+class: RideMatchItem
+fields:
+  ### Tier key: 'direct_overlap' or 'smart_meet_point'.
+  matchTier: String
+  ### Matched OfferedRoute.
+  route: OfferedRoute
+  ### Driver AppUser record.
+  driver: AppUser
+  ### Exact verified/submitted document badges from Phase 2.
+  documents: List<DocumentBadgeItem>
+  ### Boarding stop name (differs from rider origin for Tier 2).
+  boardingStop: String
+  ### Drop stop name.
+  dropStop: String
+  ### Formatted ETA at boarding stop (e.g. '08:38').
+  pickupTimeLabel: String
+  ### Pickup time in minutes from midnight.
+  pickupMinutes: int
+  ### Matched ride distance in km.
+  distanceKm: double
+  ### Non-commercial fuel cost share estimate in INR.
+  estimatedFareInr: double
+  ### Whether this match uses a relay seat handoff along the same route.
+  isRelaySeat: bool, default=false
+  ### Optional short relay note (e.g. 'Freed at Bowenpally').
+  relayNote: String?
+  ### Approximate distance to reach meet-point (Tier 2 only).
+  meetPointWalkKm: double?
+  ### Approximate travel minutes to reach meet-point (Tier 2 only).
+  meetPointMinutes: int?
+  ### Minimum open seats across the matched slice.
+  availableSeats: int
+  ### Whether the driver is eligible for Women-Only filtering.
+  driverIsWomen: bool, default=false

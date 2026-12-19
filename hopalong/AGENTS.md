@@ -1,16 +1,18 @@
-# Flutter & Serverpod project — Milkar
+# Flutter & Serverpod project — HopAlong
 
-This project is **Milkar**, a minimal, uncluttered daily car and bike pooling app for campus commuters (Hyderabad / MRCET corridor). The frontend is Flutter and the backend is Serverpod with PostgreSQL.
+This project is **HopAlong**, a minimal, uncluttered daily car and bike pooling app for campus commuters (Hyderabad / MRCET corridor). The frontend is Flutter and the backend is Serverpod with PostgreSQL.
 
 Visual style rules:
 - Light theme: `#F7F8FA` background, `#FFFFFF` cards with `#E8ECF1` borders, `#16202A` primary text, `#667085` secondary text, `#0F766E` calm teal accent, `#E6F4F1` soft mint highlight, `#D97706` amber warnings, `#DC2626` coral-red reserved strictly for SOS.
 - Generous whitespace, max 1 primary button per card, and very short text.
 
-Phases 1 & 2 implemented:
-- `AppUser` database model & migration (with `genuinityScore` removed; keeps `reliabilityScore` for ride attendance).
+Phases 1–3 implemented:
+- `AppUser` database model & migration (`genuinityScore` removed; keeps `reliabilityScore` for ride attendance).
 - `VerificationRecord` and `OtpSession` models + migration (`phase-2-verification`), plus DTOs `DocumentBadgeItem`, `OtpRequestResponse`, and `UserTrustProfile`. Stores only masked references and status flags (never raw Aadhaar numbers or ID image bytes).
-- `AppUserEndpoint` (`seedDemoData`, `getDemoUsers`, `getUserByEmail`, `getUserTrustProfile`, `requestOtp`, `verifyOtp`, `submitDigiLockerDemo`, `submitManualVerification`, `updateSafetySettings`, `signInOrCreateByIdentifier`).
-- 4-tab Flutter shell (`Ride`, `Drive`, `Circles`, `Profile`) with top-right Demo Role switcher chip, exact verified/submitted document badge chips, progressive-disclosure verification & safety sheets, and a calm Sign-In Screen preview.
+- Phase 3 smart matching models & migration (`phase-3-smart-matching`): `OfferedRoute`, `RouteSegment`, `RecurringRidePlan`, `RelaySeatHold`, `WaitlistEntry`, plus DTOs `RouteStop`, `SegmentDisplayInfo`, `DriverRouteView`, `RideMatchItem`, `MatchSearchResult`, and `MorningAutopilotView`.
+- `AppUserEndpoint` (idempotent seeding of 4 switcher demo users + 2 quiet background riders Neha & Rohan, 3 daily routes, Neha's relay hold, Arjun's Morning Autopilot plan, and 2 rare-corridor waitlist entries; OTP, DigiLocker demo, manual verification, safety settings).
+- `RideEndpoint` (`getAvailableStops`, `getDriverRoutes`, `saveOfferedRoute`, `getMorningAutopilot`, `respondMorningAutopilot`, `saveRecurringPlan`, `findSmartMatches` 3-Tier Rescue, `joinWaitlist`).
+- 4-tab Flutter shell (`Ride`, `Drive`, `Circles`, `Profile`) with top-right Demo Role switcher chip, Morning Autopilot card, Relay Seat timelines, Smart Meet-Point & Waitlist Rescue UI, exact document badge chips, and Sign-In Screen preview.
 
 Build for multiple users; authentication is already set up in `lib/server.dart` for later phases.
 

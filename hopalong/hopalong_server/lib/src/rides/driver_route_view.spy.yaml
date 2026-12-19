@@ -1,0 +1,11 @@
+### Driver's offered route paired with its ordered relay segment timeline.
+class: DriverRouteView
+fields:
+  ### Underlying offered route.
+  route: OfferedRoute
+  ### Driver display name.
+  driverName: String
+  ### Driver avatar initials.
+  driverInitials: String
+  ### Ordered segments with occupant notes.
+  segments: List<SegmentDisplayInfo>

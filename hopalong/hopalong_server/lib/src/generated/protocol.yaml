@@ -15,6 +15,15 @@ jwtRefresh:
   - refreshAccessToken:
 greeting:
   - hello:
+ride:
+  - getAvailableStops:
+  - getDriverRoutes:
+  - saveOfferedRoute:
+  - getMorningAutopilot:
+  - respondMorningAutopilot:
+  - saveRecurringPlan:
+  - findSmartMatches:
+  - joinWaitlist:
 appUser:
   - seedDemoData:
   - getDemoUsers:

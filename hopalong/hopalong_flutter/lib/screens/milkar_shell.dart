@@ -184,7 +184,7 @@ class _MilkarShellState extends State<MilkarShell> {
             ),
             const SizedBox(width: 8),
             Text(
-              'Milkar',
+              'HopAlong',
               style: Theme.of(context).textTheme.titleLarge,
             ),
           ],
@@ -216,8 +216,11 @@ class _MilkarShellState extends State<MilkarShell> {
             child: IndexedStack(
               index: _currentIndex,
               children: [
-                RideTab(selectedRole: _selectedRole),
-                const DriveTab(),
+                RideTab(
+                  selectedRole: _selectedRole,
+                  activeUser: activeUser,
+                ),
+                DriveTab(activeUser: activeUser),
                 const CirclesTab(),
                 ProfileTab(
                   selectedRole: _selectedRole,

@@ -1,0 +1,11 @@
+### A curated Hyderabad stop with coordinates for local distance math.
+class: RouteStop
+fields:
+  ### Display name of the stop.
+  name: String
+  ### Latitude coordinate.
+  latitude: double
+  ### Longitude coordinate.
+  longitude: double
+  ### Optional sequence index along a route.
+  sequenceIndex: int, default=0

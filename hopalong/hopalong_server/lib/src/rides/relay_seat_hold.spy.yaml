@@ -1,0 +1,23 @@
+### Tracks a rider holding a seat over a slice of segments on an OfferedRoute.
+class: RelaySeatHold
+table: relay_seat_hold
+fields:
+  ### Linked OfferedRoute id.
+  routeId: int, relation(parent=offered_route, onDelete=Cascade)
+  ### Rider holding the seat slice.
+  riderUserId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Boarding stop name.
+  fromStop: String
+  ### Drop stop name.
+  toStop: String
+  ### First held segment index (inclusive).
+  startSegmentIndex: int
+  ### Last held segment index (inclusive).
+  endSegmentIndex: int
+  ### Status: 'confirmed_seed', 'active', or 'cancelled'.
+  status: String, default='active'
+  ### Optional short note for UI timelines.
+  labelNote: String?
+indexes:
+  relay_seat_hold_route_idx:
+    fields: routeId

@@ -11,6 +11,10 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:hopalong_server/src/generated/rides/driver_route_view.dart'
+    as _i2pe7btr;
+import 'package:hopalong_server/src/generated/rides/route_stop.dart'
+    as _i2fa2g0r;
 import 'package:hopalong_server/src/generated/users/app_user.dart' as _i71bfpf7;
 import 'package:serverpod/protocol.dart' as _isp;
 import 'package:serverpod/serverpod.dart' as _is;
@@ -19,6 +23,17 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
 import 'greetings/greeting.dart' as _izw8z7ou;
+import 'rides/driver_route_view.dart' as _i4iguv6r;
+import 'rides/match_search_result.dart' as _i3rzaa82;
+import 'rides/morning_autopilot_view.dart' as _ihpbxkvw;
+import 'rides/offered_route.dart' as _i1r6ffr6;
+import 'rides/recurring_ride_plan.dart' as _iefp6b0w;
+import 'rides/relay_seat_hold.dart' as _i6pijv0f;
+import 'rides/ride_match_item.dart' as _ia6gjjqz;
+import 'rides/route_segment.dart' as _ikdjdm04;
+import 'rides/route_stop.dart' as _iije0fd0;
+import 'rides/segment_display_info.dart' as _ir40jvm9;
+import 'rides/waitlist_entry.dart' as _iiw8pz2m;
 import 'users/app_user.dart' as _iczy18ft;
 import 'users/document_badge_item.dart' as _idk4o8fw;
 import 'users/otp_request_response.dart' as _ini1oq6e;
@@ -27,6 +42,17 @@ import 'users/user_trust_profile.dart' as _inoib9gs;
 import 'users/verification_exception.dart' as _ir3401rk;
 import 'users/verification_record.dart' as _iimqsqho;
 export 'greetings/greeting.dart';
+export 'rides/driver_route_view.dart';
+export 'rides/match_search_result.dart';
+export 'rides/morning_autopilot_view.dart';
+export 'rides/offered_route.dart';
+export 'rides/recurring_ride_plan.dart';
+export 'rides/relay_seat_hold.dart';
+export 'rides/ride_match_item.dart';
+export 'rides/route_segment.dart';
+export 'rides/route_stop.dart';
+export 'rides/segment_display_info.dart';
+export 'rides/waitlist_entry.dart';
 export 'users/app_user.dart';
 export 'users/document_badge_item.dart';
 export 'users/otp_request_response.dart';
@@ -49,6 +75,17 @@ class Protocol extends _is.DatabaseSerializationManager
         this,
         types: const [
           _is.getType<_izw8z7ou.Greeting>,
+          _is.getType<_i4iguv6r.DriverRouteView>,
+          _is.getType<_i3rzaa82.MatchSearchResult>,
+          _is.getType<_ihpbxkvw.MorningAutopilotView>,
+          _is.getType<_i1r6ffr6.OfferedRoute>,
+          _is.getType<_iefp6b0w.RecurringRidePlan>,
+          _is.getType<_i6pijv0f.RelaySeatHold>,
+          _is.getType<_ia6gjjqz.RideMatchItem>,
+          _is.getType<_ikdjdm04.RouteSegment>,
+          _is.getType<_iije0fd0.RouteStop>,
+          _is.getType<_ir40jvm9.SegmentDisplayInfo>,
+          _is.getType<_iiw8pz2m.WaitlistEntry>,
           _is.getType<_iczy18ft.AppUser>,
           _is.getType<_idk4o8fw.DocumentBadgeItem>,
           _is.getType<_ini1oq6e.OtpRequestResponse>,
@@ -57,6 +94,17 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ir3401rk.VerificationException>,
           _is.getType<_iimqsqho.VerificationRecord>,
           _is.getType<_izw8z7ou.Greeting?>,
+          _is.getType<_i4iguv6r.DriverRouteView?>,
+          _is.getType<_i3rzaa82.MatchSearchResult?>,
+          _is.getType<_ihpbxkvw.MorningAutopilotView?>,
+          _is.getType<_i1r6ffr6.OfferedRoute?>,
+          _is.getType<_iefp6b0w.RecurringRidePlan?>,
+          _is.getType<_i6pijv0f.RelaySeatHold?>,
+          _is.getType<_ia6gjjqz.RideMatchItem?>,
+          _is.getType<_ikdjdm04.RouteSegment?>,
+          _is.getType<_iije0fd0.RouteStop?>,
+          _is.getType<_ir40jvm9.SegmentDisplayInfo?>,
+          _is.getType<_iiw8pz2m.WaitlistEntry?>,
           _is.getType<_iczy18ft.AppUser?>,
           _is.getType<_idk4o8fw.DocumentBadgeItem?>,
           _is.getType<_ini1oq6e.OtpRequestResponse?>,
@@ -64,7 +112,13 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_inoib9gs.UserTrustProfile?>,
           _is.getType<_ir3401rk.VerificationException?>,
           _is.getType<_iimqsqho.VerificationRecord?>,
+          _is.getType<List<_ir40jvm9.SegmentDisplayInfo>>,
+          _is.getType<List<_ia6gjjqz.RideMatchItem>>,
           _is.getType<List<_idk4o8fw.DocumentBadgeItem>>,
+          _is.getType<List<String>>,
+          _is.getType<List<_i2fa2g0r.RouteStop>>,
+          _is.getType<List<_i2pe7btr.DriverRouteView>>,
+          _is.getType<List<String>>,
           _is.getType<List<_i71bfpf7.AppUser>>,
         ],
         modules: const [
@@ -74,6 +128,17 @@ class Protocol extends _is.DatabaseSerializationManager
         ],
         classNames: const [
           'Greeting',
+          'DriverRouteView',
+          'MatchSearchResult',
+          'MorningAutopilotView',
+          'OfferedRoute',
+          'RecurringRidePlan',
+          'RelaySeatHold',
+          'RideMatchItem',
+          'RouteSegment',
+          'RouteStop',
+          'SegmentDisplayInfo',
+          'WaitlistEntry',
           'AppUser',
           'DocumentBadgeItem',
           'OtpRequestResponse',
@@ -207,6 +272,111 @@ class Protocol extends _is.DatabaseSerializationManager
       managed: true,
     ),
     _isp.TableDefinition(
+      name: 'offered_route',
+      dartName: 'OfferedRoute',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'driverUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'title',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'vehicleType',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'departureTimeLabel',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'departureMinutes',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'repeatDays',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'totalSeats',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'estimatedBaseFarePerKm',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'womenOnlyOnly',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'false',
+        ),
+        _isp.ColumnDefinition(
+          name: 'isActive',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'true',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'offered_route_fk_0',
+          columns: ['driverUserId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'offered_route_driver_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'driverUserId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
       name: 'otp_session',
       dartName: 'OtpSession',
       schema: 'public',
@@ -258,6 +428,323 @@ class Protocol extends _is.DatabaseSerializationManager
           ],
           type: 'btree',
           isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'recurring_ride_plan',
+      dartName: 'RecurringRidePlan',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'riderUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'fromStop',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'toStop',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'preferredMinutes',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'flexMinutes',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+          columnDefault: '15',
+        ),
+        _isp.ColumnDefinition(
+          name: 'repeatDays',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'vehiclePref',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'any\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'womenOnlyOnly',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'false',
+        ),
+        _isp.ColumnDefinition(
+          name: 'lastActionStatus',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'pending\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'lastActionDate',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'isActive',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'true',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'recurring_ride_plan_fk_0',
+          columns: ['riderUserId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'recurring_ride_plan_rider_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'riderUserId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'relay_seat_hold',
+      dartName: 'RelaySeatHold',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'routeId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'riderUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'fromStop',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'toStop',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'startSegmentIndex',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'endSegmentIndex',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'active\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'labelNote',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'relay_seat_hold_fk_0',
+          columns: ['routeId'],
+          referenceTable: 'offered_route',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'relay_seat_hold_fk_1',
+          columns: ['riderUserId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'relay_seat_hold_route_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'routeId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'route_segment',
+      dartName: 'RouteSegment',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'routeId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'sequenceIndex',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'fromStop',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'toStop',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'distanceKm',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'estimatedMinutes',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'availableSeats',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'totalSeats',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'segmentFareEstimate',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'route_segment_fk_0',
+          columns: ['routeId'],
+          referenceTable: 'offered_route',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'route_segment_route_seq_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'routeId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'sequenceIndex',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
           isPrimary: false,
         ),
       ],
@@ -392,6 +879,90 @@ class Protocol extends _is.DatabaseSerializationManager
       ],
       managed: true,
     ),
+    _isp.TableDefinition(
+      name: 'waitlist_entry',
+      dartName: 'WaitlistEntry',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'userId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'fromStop',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'toStop',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'corridorTag',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'preferredMinutes',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'waitlist_entry_fk_0',
+          columns: ['userId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'waitlist_user_corridor_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'corridorTag',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
   ];
 
   static String? getClassNameFromObjectJson(dynamic data) =>
@@ -421,6 +992,39 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _i4iguv6r.DriverRouteView) {
+      return _i4iguv6r.DriverRouteView.fromJson(data) as T;
+    }
+    if (t == _i3rzaa82.MatchSearchResult) {
+      return _i3rzaa82.MatchSearchResult.fromJson(data) as T;
+    }
+    if (t == _ihpbxkvw.MorningAutopilotView) {
+      return _ihpbxkvw.MorningAutopilotView.fromJson(data) as T;
+    }
+    if (t == _i1r6ffr6.OfferedRoute) {
+      return _i1r6ffr6.OfferedRoute.fromJson(data) as T;
+    }
+    if (t == _iefp6b0w.RecurringRidePlan) {
+      return _iefp6b0w.RecurringRidePlan.fromJson(data) as T;
+    }
+    if (t == _i6pijv0f.RelaySeatHold) {
+      return _i6pijv0f.RelaySeatHold.fromJson(data) as T;
+    }
+    if (t == _ia6gjjqz.RideMatchItem) {
+      return _ia6gjjqz.RideMatchItem.fromJson(data) as T;
+    }
+    if (t == _ikdjdm04.RouteSegment) {
+      return _ikdjdm04.RouteSegment.fromJson(data) as T;
+    }
+    if (t == _iije0fd0.RouteStop) {
+      return _iije0fd0.RouteStop.fromJson(data) as T;
+    }
+    if (t == _ir40jvm9.SegmentDisplayInfo) {
+      return _ir40jvm9.SegmentDisplayInfo.fromJson(data) as T;
+    }
+    if (t == _iiw8pz2m.WaitlistEntry) {
+      return _iiw8pz2m.WaitlistEntry.fromJson(data) as T;
+    }
     if (t == _iczy18ft.AppUser) {
       return _iczy18ft.AppUser.fromJson(data) as T;
     }
@@ -444,6 +1048,49 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _is.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i4iguv6r.DriverRouteView?>()) {
+      return (data != null ? _i4iguv6r.DriverRouteView.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i3rzaa82.MatchSearchResult?>()) {
+      return (data != null ? _i3rzaa82.MatchSearchResult.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ihpbxkvw.MorningAutopilotView?>()) {
+      return (data != null
+              ? _ihpbxkvw.MorningAutopilotView.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_i1r6ffr6.OfferedRoute?>()) {
+      return (data != null ? _i1r6ffr6.OfferedRoute.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_iefp6b0w.RecurringRidePlan?>()) {
+      return (data != null ? _iefp6b0w.RecurringRidePlan.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i6pijv0f.RelaySeatHold?>()) {
+      return (data != null ? _i6pijv0f.RelaySeatHold.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ia6gjjqz.RideMatchItem?>()) {
+      return (data != null ? _ia6gjjqz.RideMatchItem.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ikdjdm04.RouteSegment?>()) {
+      return (data != null ? _ikdjdm04.RouteSegment.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_iije0fd0.RouteStop?>()) {
+      return (data != null ? _iije0fd0.RouteStop.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ir40jvm9.SegmentDisplayInfo?>()) {
+      return (data != null ? _ir40jvm9.SegmentDisplayInfo.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iiw8pz2m.WaitlistEntry?>()) {
+      return (data != null ? _iiw8pz2m.WaitlistEntry.fromJson(data) : null)
+          as T;
     }
     if (t == _is.getType<_iczy18ft.AppUser?>()) {
       return (data != null ? _iczy18ft.AppUser.fromJson(data) : null) as T;
@@ -473,11 +1120,41 @@ class Protocol extends _is.DatabaseSerializationManager
       return (data != null ? _iimqsqho.VerificationRecord.fromJson(data) : null)
           as T;
     }
+    if (t == List<_ir40jvm9.SegmentDisplayInfo>) {
+      return (data as List)
+              .map((e) => deserialize<_ir40jvm9.SegmentDisplayInfo>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ia6gjjqz.RideMatchItem>) {
+      return (data as List)
+              .map((e) => deserialize<_ia6gjjqz.RideMatchItem>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_idk4o8fw.DocumentBadgeItem>) {
       return (data as List)
               .map((e) => deserialize<_idk4o8fw.DocumentBadgeItem>(e))
               .toList()
           as T;
+    }
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
+    if (t == List<_i2fa2g0r.RouteStop>) {
+      return (data as List)
+              .map((e) => deserialize<_i2fa2g0r.RouteStop>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i2pe7btr.DriverRouteView>) {
+      return (data as List)
+              .map((e) => deserialize<_i2pe7btr.DriverRouteView>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
     if (t == List<_i71bfpf7.AppUser>) {
       return (data as List)
@@ -501,6 +1178,17 @@ class Protocol extends _is.DatabaseSerializationManager
   static String? getClassNameForType(Type type) {
     return switch (type) {
       _izw8z7ou.Greeting => 'Greeting',
+      _i4iguv6r.DriverRouteView => 'DriverRouteView',
+      _i3rzaa82.MatchSearchResult => 'MatchSearchResult',
+      _ihpbxkvw.MorningAutopilotView => 'MorningAutopilotView',
+      _i1r6ffr6.OfferedRoute => 'OfferedRoute',
+      _iefp6b0w.RecurringRidePlan => 'RecurringRidePlan',
+      _i6pijv0f.RelaySeatHold => 'RelaySeatHold',
+      _ia6gjjqz.RideMatchItem => 'RideMatchItem',
+      _ikdjdm04.RouteSegment => 'RouteSegment',
+      _iije0fd0.RouteStop => 'RouteStop',
+      _ir40jvm9.SegmentDisplayInfo => 'SegmentDisplayInfo',
+      _iiw8pz2m.WaitlistEntry => 'WaitlistEntry',
       _iczy18ft.AppUser => 'AppUser',
       _idk4o8fw.DocumentBadgeItem => 'DocumentBadgeItem',
       _ini1oq6e.OtpRequestResponse => 'OtpRequestResponse',
@@ -524,6 +1212,28 @@ class Protocol extends _is.DatabaseSerializationManager
     switch (data) {
       case _izw8z7ou.Greeting():
         return 'Greeting';
+      case _i4iguv6r.DriverRouteView():
+        return 'DriverRouteView';
+      case _i3rzaa82.MatchSearchResult():
+        return 'MatchSearchResult';
+      case _ihpbxkvw.MorningAutopilotView():
+        return 'MorningAutopilotView';
+      case _i1r6ffr6.OfferedRoute():
+        return 'OfferedRoute';
+      case _iefp6b0w.RecurringRidePlan():
+        return 'RecurringRidePlan';
+      case _i6pijv0f.RelaySeatHold():
+        return 'RelaySeatHold';
+      case _ia6gjjqz.RideMatchItem():
+        return 'RideMatchItem';
+      case _ikdjdm04.RouteSegment():
+        return 'RouteSegment';
+      case _iije0fd0.RouteStop():
+        return 'RouteStop';
+      case _ir40jvm9.SegmentDisplayInfo():
+        return 'SegmentDisplayInfo';
+      case _iiw8pz2m.WaitlistEntry():
+        return 'WaitlistEntry';
       case _iczy18ft.AppUser():
         return 'AppUser';
       case _idk4o8fw.DocumentBadgeItem():
@@ -566,6 +1276,39 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
+    }
+    if (dataClassName == 'DriverRouteView') {
+      return deserialize<_i4iguv6r.DriverRouteView>(data['data']);
+    }
+    if (dataClassName == 'MatchSearchResult') {
+      return deserialize<_i3rzaa82.MatchSearchResult>(data['data']);
+    }
+    if (dataClassName == 'MorningAutopilotView') {
+      return deserialize<_ihpbxkvw.MorningAutopilotView>(data['data']);
+    }
+    if (dataClassName == 'OfferedRoute') {
+      return deserialize<_i1r6ffr6.OfferedRoute>(data['data']);
+    }
+    if (dataClassName == 'RecurringRidePlan') {
+      return deserialize<_iefp6b0w.RecurringRidePlan>(data['data']);
+    }
+    if (dataClassName == 'RelaySeatHold') {
+      return deserialize<_i6pijv0f.RelaySeatHold>(data['data']);
+    }
+    if (dataClassName == 'RideMatchItem') {
+      return deserialize<_ia6gjjqz.RideMatchItem>(data['data']);
+    }
+    if (dataClassName == 'RouteSegment') {
+      return deserialize<_ikdjdm04.RouteSegment>(data['data']);
+    }
+    if (dataClassName == 'RouteStop') {
+      return deserialize<_iije0fd0.RouteStop>(data['data']);
+    }
+    if (dataClassName == 'SegmentDisplayInfo') {
+      return deserialize<_ir40jvm9.SegmentDisplayInfo>(data['data']);
+    }
+    if (dataClassName == 'WaitlistEntry') {
+      return deserialize<_iiw8pz2m.WaitlistEntry>(data['data']);
     }
     if (dataClassName == 'AppUser') {
       return deserialize<_iczy18ft.AppUser>(data['data']);
@@ -635,6 +1378,16 @@ class Protocol extends _is.DatabaseSerializationManager
       }
     }
     switch (t) {
+      case _i1r6ffr6.OfferedRoute:
+        return _i1r6ffr6.OfferedRoute.t;
+      case _iefp6b0w.RecurringRidePlan:
+        return _iefp6b0w.RecurringRidePlan.t;
+      case _i6pijv0f.RelaySeatHold:
+        return _i6pijv0f.RelaySeatHold.t;
+      case _ikdjdm04.RouteSegment:
+        return _ikdjdm04.RouteSegment.t;
+      case _iiw8pz2m.WaitlistEntry:
+        return _iiw8pz2m.WaitlistEntry.t;
       case _iczy18ft.AppUser:
         return _iczy18ft.AppUser.t;
       case _i90lu3vu.OtpSession:

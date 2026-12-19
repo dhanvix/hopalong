@@ -155,7 +155,7 @@ class _MilkarSignInScreenState extends State<MilkarSignInScreen> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Text('Milkar', style: textTheme.titleLarge),
+                Text('HopAlong', style: textTheme.titleLarge),
               ],
             ),
             const SizedBox(height: 20),

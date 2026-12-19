@@ -1,0 +1,27 @@
+### A daily recurring or one-off route offered by a driver.
+class: OfferedRoute
+table: offered_route
+fields:
+  ### Driver user id.
+  driverUserId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Short human-readable title (e.g. Secunderabad to MRCET).
+  title: String
+  ### Vehicle type: 'car' or 'bike'.
+  vehicleType: String
+  ### Formatted departure label (e.g. '08:30').
+  departureTimeLabel: String
+  ### Departure time expressed as minutes from midnight.
+  departureMinutes: int
+  ### Comma-separated repeat days (e.g. 'Mon,Tue,Wed,Thu,Fri').
+  repeatDays: String
+  ### Total passenger seats offered per segment.
+  totalSeats: int
+  ### Non-commercial fuel cost share per km (e.g. 4.0 car, 2.0 bike).
+  estimatedBaseFarePerKm: double
+  ### Whether this route is restricted to women riders only.
+  womenOnlyOnly: bool, default=false
+  ### Whether this route is currently active for matching.
+  isActive: bool, default=true
+indexes:
+  offered_route_driver_idx:
+    fields: driverUserId
