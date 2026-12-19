@@ -13,6 +13,7 @@ import '../../widgets/compare_drivers_sheet.dart';
 import '../../widgets/document_badge_chip.dart';
 import '../../widgets/match_detail_sheet.dart';
 import '../../widgets/milkar_card.dart';
+import '../active_trip_screen.dart';
 
 /// Ride tab featuring Live Request Funnel / Confirmed Ride card,
 /// Morning Autopilot, Quick Find Ride with Acceptance Probability pills,
@@ -460,57 +461,6 @@ class _RideTabState extends State<RideTab> {
     );
   }
 
-  void _openConfirmedSummary(FunnelRequestItemView item) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Confirmed Ride',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 6),
-              Text(
-                '${item.driver.name} · ${item.vehicleType == 'bike' ? 'Bike' : 'Car'} · ${item.request.pickupTimeLabel}',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                '${item.request.pickupStop} → ${item.request.dropStop} · ₹${item.request.estimatedFare.round()} fuel share',
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-              const SizedBox(height: 14),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: item.documents
-                    .map((d) => DocumentBadgeChip(item: d))
-                    .toList(),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'QR Check-In, Digital ID & SOS arrive in Phase 5.',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              const SizedBox(height: 18),
-              ElevatedButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: const Text('Done'),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   String _formatMinutes(int mins) {
     final h = (mins ~/ 60).toString().padLeft(2, '0');
     final m = (mins % 60).toString().padLeft(2, '0');
@@ -538,24 +488,46 @@ class _RideTabState extends State<RideTab> {
           ];
 
     final funnel = _activeFunnel;
-    final confirmedItem = funnel?.batch.status == 'confirmed'
+    final activeOrCompletedItem = funnel?.batch.status == 'confirmed'
         ? funnel!.requests
-              .where((r) => r.request.status == 'confirmed')
+              .where(
+                (r) =>
+                    r.request.status == 'confirmed' ||
+                    r.request.status == 'completed',
+              )
               .firstOrNull
         : null;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
       children: [
-        // 0. Confirmed Ride card OR Live Request Funnel card
-        if (confirmedItem != null) ...[
+        // 0. Confirmed / Completed Ride card OR Live Request Funnel card
+        if (activeOrCompletedItem != null) ...[
           _ConfirmedRideCard(
-            item: confirmedItem,
+            item: activeOrCompletedItem,
             isCancelling: _isCancelling,
-            onViewSummary: () => _openConfirmedSummary(confirmedItem),
+            onOpenTrip:
+                widget.activeUser == null ||
+                    activeOrCompletedItem.request.id == null
+                ? () {}
+                : () async {
+                    await Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => ActiveTripScreen(
+                          requestId: activeOrCompletedItem.request.id!,
+                          currentUser: widget.activeUser!,
+                        ),
+                      ),
+                    );
+                    if (mounted) _loadActiveFunnel();
+                  },
             onCancel: () {
-              final id = confirmedItem.request.id;
+              final id = activeOrCompletedItem.request.id;
               if (id != null) _cancelConfirmedBooking(id);
+            },
+            onDismissCompleted: () {
+              _cancelFunnelStream();
+              setState(() => _activeFunnel = null);
             },
           ),
           const SizedBox(height: 16),
@@ -1045,20 +1017,23 @@ class _ConfirmedRideCard extends StatelessWidget {
   const _ConfirmedRideCard({
     required this.item,
     required this.isCancelling,
-    required this.onViewSummary,
+    required this.onOpenTrip,
     required this.onCancel,
+    required this.onDismissCompleted,
   });
 
   final FunnelRequestItemView item;
   final bool isCancelling;
-  final VoidCallback onViewSummary;
+  final VoidCallback onOpenTrip;
   final VoidCallback onCancel;
+  final VoidCallback onDismissCompleted;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final req = item.request;
     final vehicleLabel = item.vehicleType == 'bike' ? 'Bike' : 'Car';
+    final isCompleted = req.status == 'completed';
 
     return MilkarCard(
       padding: const EdgeInsets.all(20),
@@ -1067,9 +1042,11 @@ class _ConfirmedRideCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const MilkarPill(
-                label: 'Confirmed',
-                icon: Icons.check_circle_rounded,
+              MilkarPill(
+                label: isCompleted ? 'Completed' : 'Confirmed',
+                icon: isCompleted
+                    ? Icons.verified_user_outlined
+                    : Icons.check_circle_rounded,
               ),
               const Spacer(),
               Text(
@@ -1092,23 +1069,31 @@ class _ConfirmedRideCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'QR Check-In, Digital ID & SOS actions ready for Phase 5.',
+            isCompleted
+                ? 'Privacy closed: chat cleared, masked line expired & QR revoked.'
+                : 'Rotating Pickup QR, Digital ID, live chat & SOS ready.',
             style: textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w400),
           ),
           const SizedBox(height: 14),
           ElevatedButton(
-            onPressed: onViewSummary,
-            child: const Text('View Summary'),
+            onPressed: onOpenTrip,
+            child: Text(isCompleted ? 'Open Summary' : 'Open Active Trip'),
           ),
           const SizedBox(height: 4),
           Center(
             child: TextButton(
-              onPressed: isCancelling ? null : onCancel,
+              onPressed: isCompleted
+                  ? onDismissCompleted
+                  : (isCancelling ? null : onCancel),
               style: TextButton.styleFrom(
                 foregroundColor: MilkarColors.textSecondary,
                 visualDensity: VisualDensity.compact,
               ),
-              child: Text(isCancelling ? 'Cancelling...' : 'Cancel Booking'),
+              child: Text(
+                isCompleted
+                    ? 'Start New Search'
+                    : (isCancelling ? 'Cancelling...' : 'Cancel Booking'),
+              ),
             ),
           ),
         ],

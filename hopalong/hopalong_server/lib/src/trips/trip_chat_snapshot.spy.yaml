@@ -1,0 +1,9 @@
+### Wrapper pushed by watchTripChat stream updates.
+class: TripChatSnapshot
+fields:
+  ### TripSession id.
+  tripId: int
+  ### True when messaging is open.
+  chatActive: bool
+  ### Ordered messages (cleared to empty once trip completes).
+  messages: List<TripChatMessage>

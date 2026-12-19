@@ -33,6 +33,20 @@ import 'package:hopalong_client/src/protocol/rides/recurring_ride_plan.dart'
     as _i7t9zpe8;
 import 'package:hopalong_client/src/protocol/rides/route_stop.dart'
     as _icxlrkqn;
+import 'package:hopalong_client/src/protocol/trips/masked_call_result.dart'
+    as _iw9o1zt0;
+import 'package:hopalong_client/src/protocol/trips/pickup_qr_view.dart'
+    as _iicfjr56;
+import 'package:hopalong_client/src/protocol/trips/safety_alert.dart'
+    as _i8dne1la;
+import 'package:hopalong_client/src/protocol/trips/sos_alert_response.dart'
+    as _idlpv008;
+import 'package:hopalong_client/src/protocol/trips/trip_chat_message.dart'
+    as _ia4adgrl;
+import 'package:hopalong_client/src/protocol/trips/trip_chat_snapshot.dart'
+    as _i8ts207e;
+import 'package:hopalong_client/src/protocol/trips/trip_session_view.dart'
+    as _i3fwb5n7;
 import 'package:hopalong_client/src/protocol/users/app_user.dart' as _i0969ntb;
 import 'package:hopalong_client/src/protocol/users/otp_request_response.dart'
     as _imaqp80e;
@@ -689,6 +703,201 @@ class EndpointRide extends _isc.EndpointRef {
   );
 }
 
+/// Endpoint for Phase 5: Rotating Pickup QR + GPS Check, Mutual Digital ID,
+/// Live Corridor Tracker, Temp Chat, Masked Calling, SOS Alerts & Drop-Off.
+/// {@category Endpoint}
+class EndpointTrip extends _isc.EndpointRef {
+  EndpointTrip(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'trip';
+
+  /// Gets or creates a `TripSession` for any confirmed or completed request.
+  _ida.Future<_i3fwb5n7.TripSessionView> getOrCreateTripForRequest(
+    int requestId,
+    int userId,
+  ) => caller.callServerEndpoint<_i3fwb5n7.TripSessionView>(
+    'trip',
+    'getOrCreateTripForRequest',
+    {
+      'requestId': requestId,
+      'userId': userId,
+    },
+  );
+
+  /// Returns the client-safe `TripSessionView` for a participant.
+  _ida.Future<_i3fwb5n7.TripSessionView> getTripView(
+    int tripId,
+    int userId,
+  ) => caller.callServerEndpoint<_i3fwb5n7.TripSessionView>(
+    'trip',
+    'getTripView',
+    {
+      'tripId': tripId,
+      'userId': userId,
+    },
+  );
+
+  /// Returns the current rotating 30-second pickup QR payload if awaiting pickup.
+  _ida.Future<_iicfjr56.PickupQrView> getPickupQrToken(
+    int tripId,
+    int userId,
+  ) => caller.callServerEndpoint<_iicfjr56.PickupQrView>(
+    'trip',
+    'getPickupQrToken',
+    {
+      'tripId': tripId,
+      'userId': userId,
+    },
+  );
+
+  /// Demo helper to move the driver location without paid map SDKs or GPS spoofing.
+  /// Modes: `'near_pickup'` (~40 m), `'far_pickup'` (~420 m), `'advance_stop'`.
+  _ida.Future<_i3fwb5n7.TripSessionView> updateDemoLocation(
+    int tripId,
+    int userId,
+    String mode,
+  ) => caller.callServerEndpoint<_i3fwb5n7.TripSessionView>(
+    'trip',
+    'updateDemoLocation',
+    {
+      'tripId': tripId,
+      'userId': userId,
+      'mode': mode,
+    },
+  );
+
+  /// Validates the rotating pickup QR code AND pure <=150 m GPS proximity,
+  /// then transitions the trip to `'in_ride'`.
+  _ida.Future<_i3fwb5n7.TripSessionView> verifyPickupQrAndStartRide(
+    int tripId,
+    int driverUserId,
+    String codeOrPayload,
+  ) => caller.callServerEndpoint<_i3fwb5n7.TripSessionView>(
+    'trip',
+    'verifyPickupQrAndStartRide',
+    {
+      'tripId': tripId,
+      'driverUserId': driverUserId,
+      'codeOrPayload': codeOrPayload,
+    },
+  );
+
+  /// Returns ordered chat messages while `chatActive == true`.
+  /// Strictly returns empty list once dropped off ("strangers again").
+  _ida.Future<List<_ia4adgrl.TripChatMessage>> getTripChatMessages(
+    int tripId,
+    int userId,
+  ) => caller.callServerEndpoint<List<_ia4adgrl.TripChatMessage>>(
+    'trip',
+    'getTripChatMessages',
+    {
+      'tripId': tripId,
+      'userId': userId,
+    },
+  );
+
+  /// Sends a temporary in-trip chat message while the trip is active.
+  _ida.Future<_ia4adgrl.TripChatMessage> sendTripChatMessage(
+    int tripId,
+    int senderUserId,
+    String body,
+  ) => caller.callServerEndpoint<_ia4adgrl.TripChatMessage>(
+    'trip',
+    'sendTripChatMessage',
+    {
+      'tripId': tripId,
+      'senderUserId': senderUserId,
+      'body': body,
+    },
+  );
+
+  /// Returns a simulated masked proxy call response while the trip is active.
+  _ida.Future<_iw9o1zt0.MaskedCallResult> logMaskedCallAttempt(
+    int tripId,
+    int callerUserId,
+  ) => caller.callServerEndpoint<_iw9o1zt0.MaskedCallResult>(
+    'trip',
+    'logMaskedCallAttempt',
+    {
+      'tripId': tripId,
+      'callerUserId': callerUserId,
+    },
+  );
+
+  /// Triggers a persisted `SafetyAlert` snapshot with Trusted Contact details
+  /// and emergency helplines (`112`, `181`).
+  _ida.Future<_idlpv008.SosAlertResponse> triggerSosAlert(
+    int tripId,
+    int userId,
+    String? note,
+  ) => caller.callServerEndpoint<_idlpv008.SosAlertResponse>(
+    'trip',
+    'triggerSosAlert',
+    {
+      'tripId': tripId,
+      'userId': userId,
+      'note': note,
+    },
+  );
+
+  /// Marks an active `SafetyAlert` as `'resolved'`.
+  _ida.Future<_i8dne1la.SafetyAlert> resolveSosAlert(
+    int alertId,
+    int userId,
+  ) => caller.callServerEndpoint<_i8dne1la.SafetyAlert>(
+    'trip',
+    'resolveSosAlert',
+    {
+      'alertId': alertId,
+      'userId': userId,
+    },
+  );
+
+  /// Atomically completes drop-off with strict privacy auto-close ("strangers again"):
+  /// 1. Validates `'in_ride'` status (blocks `'awaiting_pickup'`).
+  /// 2. Marks trip `'completed'`, revokes `pickupQrSecret`, expires chat & masked line,
+  ///    moves driver coords to `dropStop`.
+  /// 3. Deletes all `TripChatMessage` rows (keeps `SafetyAlert` rows for audit).
+  /// 4. Marks `RelaySeatHold` as `'completed'` & `RideRequest` as `'completed'`.
+  /// 5. Broadcasts live trip, chat, funnel, and driver updates after commit.
+  _ida.Future<_i3fwb5n7.TripSessionView> completeDropOff(
+    int tripId,
+    int actorUserId,
+  ) => caller.callServerEndpoint<_i3fwb5n7.TripSessionView>(
+    'trip',
+    'completeDropOff',
+    {
+      'tripId': tripId,
+      'actorUserId': actorUserId,
+    },
+  );
+
+  /// Streams live `TripSessionView` updates (yields fresh DB snapshot on subscribe).
+  _ida.Stream<_i3fwb5n7.TripSessionView> watchTripUpdates(int tripId) =>
+      caller.callStreamingServerEndpoint<
+        _ida.Stream<_i3fwb5n7.TripSessionView>,
+        _i3fwb5n7.TripSessionView
+      >(
+        'trip',
+        'watchTripUpdates',
+        {'tripId': tripId},
+        {},
+      );
+
+  /// Streams live `TripChatSnapshot` updates (yields fresh DB snapshot on subscribe).
+  _ida.Stream<_i8ts207e.TripChatSnapshot> watchTripChat(int tripId) =>
+      caller.callStreamingServerEndpoint<
+        _ida.Stream<_i8ts207e.TripChatSnapshot>,
+        _i8ts207e.TripChatSnapshot
+      >(
+        'trip',
+        'watchTripChat',
+        {'tripId': tripId},
+        {},
+      );
+}
+
 /// Endpoint for managing HopAlong user profiles, OTP verification,
 /// two-way document verification, safety preferences, and demo seeding.
 /// {@category Endpoint}
@@ -885,6 +1094,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointRide ride = EndpointRide(this);
 
+  late final EndpointTrip trip = EndpointTrip(this);
+
   late final EndpointAppUser appUser = EndpointAppUser(this);
 
   late final Modules modules = Modules(this);
@@ -896,6 +1107,7 @@ class Client extends _isc.ServerpodClientShared {
     'booking': booking,
     'greeting': greeting,
     'ride': ride,
+    'trip': trip,
     'appUser': appUser,
   };
 

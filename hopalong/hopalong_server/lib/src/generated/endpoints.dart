@@ -22,6 +22,7 @@ import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../bookings/booking_endpoint.dart' as _i7f5j1eo;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 import '../rides/ride_endpoint.dart' as _i0vzvy2z;
+import '../trips/trip_endpoint.dart' as _iwmjb5fq;
 import '../users/app_user_endpoint.dart' as _ijbr3hgg;
 
 class Endpoints extends _is.EndpointDispatch {
@@ -65,6 +66,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'ride',
+          null,
+        ),
+      'trip': _iwmjb5fq.TripEndpoint()
+        ..initialize(
+          server,
+          'trip',
           null,
         ),
       'appUser': _ijbr3hgg.AppUserEndpoint()
@@ -945,6 +952,354 @@ class Endpoints extends _is.EndpointDispatch {
                     params['toStop'],
                     params['preferredMinutes'],
                   ),
+        ),
+      },
+    );
+    connectors['trip'] = _is.EndpointConnector(
+      name: 'trip',
+      endpoint: endpoints['trip']!,
+      methodConnectors: {
+        'getOrCreateTripForRequest': _is.MethodConnector(
+          name: 'getOrCreateTripForRequest',
+          params: {
+            'requestId': _is.ParameterDescription(
+              name: 'requestId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['trip'] as _iwmjb5fq.TripEndpoint)
+                  .getOrCreateTripForRequest(
+                    session,
+                    params['requestId'],
+                    params['userId'],
+                  ),
+        ),
+        'getTripView': _is.MethodConnector(
+          name: 'getTripView',
+          params: {
+            'tripId': _is.ParameterDescription(
+              name: 'tripId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['trip'] as _iwmjb5fq.TripEndpoint).getTripView(
+                    session,
+                    params['tripId'],
+                    params['userId'],
+                  ),
+        ),
+        'getPickupQrToken': _is.MethodConnector(
+          name: 'getPickupQrToken',
+          params: {
+            'tripId': _is.ParameterDescription(
+              name: 'tripId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['trip'] as _iwmjb5fq.TripEndpoint)
+                  .getPickupQrToken(
+                    session,
+                    params['tripId'],
+                    params['userId'],
+                  ),
+        ),
+        'updateDemoLocation': _is.MethodConnector(
+          name: 'updateDemoLocation',
+          params: {
+            'tripId': _is.ParameterDescription(
+              name: 'tripId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'mode': _is.ParameterDescription(
+              name: 'mode',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['trip'] as _iwmjb5fq.TripEndpoint)
+                  .updateDemoLocation(
+                    session,
+                    params['tripId'],
+                    params['userId'],
+                    params['mode'],
+                  ),
+        ),
+        'verifyPickupQrAndStartRide': _is.MethodConnector(
+          name: 'verifyPickupQrAndStartRide',
+          params: {
+            'tripId': _is.ParameterDescription(
+              name: 'tripId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'driverUserId': _is.ParameterDescription(
+              name: 'driverUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'codeOrPayload': _is.ParameterDescription(
+              name: 'codeOrPayload',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['trip'] as _iwmjb5fq.TripEndpoint)
+                  .verifyPickupQrAndStartRide(
+                    session,
+                    params['tripId'],
+                    params['driverUserId'],
+                    params['codeOrPayload'],
+                  ),
+        ),
+        'getTripChatMessages': _is.MethodConnector(
+          name: 'getTripChatMessages',
+          params: {
+            'tripId': _is.ParameterDescription(
+              name: 'tripId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['trip'] as _iwmjb5fq.TripEndpoint)
+                  .getTripChatMessages(
+                    session,
+                    params['tripId'],
+                    params['userId'],
+                  ),
+        ),
+        'sendTripChatMessage': _is.MethodConnector(
+          name: 'sendTripChatMessage',
+          params: {
+            'tripId': _is.ParameterDescription(
+              name: 'tripId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'senderUserId': _is.ParameterDescription(
+              name: 'senderUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'body': _is.ParameterDescription(
+              name: 'body',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['trip'] as _iwmjb5fq.TripEndpoint)
+                  .sendTripChatMessage(
+                    session,
+                    params['tripId'],
+                    params['senderUserId'],
+                    params['body'],
+                  ),
+        ),
+        'logMaskedCallAttempt': _is.MethodConnector(
+          name: 'logMaskedCallAttempt',
+          params: {
+            'tripId': _is.ParameterDescription(
+              name: 'tripId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'callerUserId': _is.ParameterDescription(
+              name: 'callerUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['trip'] as _iwmjb5fq.TripEndpoint)
+                  .logMaskedCallAttempt(
+                    session,
+                    params['tripId'],
+                    params['callerUserId'],
+                  ),
+        ),
+        'triggerSosAlert': _is.MethodConnector(
+          name: 'triggerSosAlert',
+          params: {
+            'tripId': _is.ParameterDescription(
+              name: 'tripId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'note': _is.ParameterDescription(
+              name: 'note',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['trip'] as _iwmjb5fq.TripEndpoint).triggerSosAlert(
+                    session,
+                    params['tripId'],
+                    params['userId'],
+                    params['note'],
+                  ),
+        ),
+        'resolveSosAlert': _is.MethodConnector(
+          name: 'resolveSosAlert',
+          params: {
+            'alertId': _is.ParameterDescription(
+              name: 'alertId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['trip'] as _iwmjb5fq.TripEndpoint).resolveSosAlert(
+                    session,
+                    params['alertId'],
+                    params['userId'],
+                  ),
+        ),
+        'completeDropOff': _is.MethodConnector(
+          name: 'completeDropOff',
+          params: {
+            'tripId': _is.ParameterDescription(
+              name: 'tripId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'actorUserId': _is.ParameterDescription(
+              name: 'actorUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['trip'] as _iwmjb5fq.TripEndpoint).completeDropOff(
+                    session,
+                    params['tripId'],
+                    params['actorUserId'],
+                  ),
+        ),
+        'watchTripUpdates': _is.MethodStreamConnector(
+          name: 'watchTripUpdates',
+          params: {
+            'tripId': _is.ParameterDescription(
+              name: 'tripId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          streamParams: {},
+          returnType: _is.MethodStreamReturnType.streamType,
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+                Map<String, Stream> streamParams,
+              ) => (endpoints['trip'] as _iwmjb5fq.TripEndpoint)
+                  .watchTripUpdates(
+                    session,
+                    params['tripId'],
+                  ),
+        ),
+        'watchTripChat': _is.MethodStreamConnector(
+          name: 'watchTripChat',
+          params: {
+            'tripId': _is.ParameterDescription(
+              name: 'tripId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          streamParams: {},
+          returnType: _is.MethodStreamReturnType.streamType,
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+                Map<String, Stream> streamParams,
+              ) => (endpoints['trip'] as _iwmjb5fq.TripEndpoint).watchTripChat(
+                session,
+                params['tripId'],
+              ),
         ),
       },
     );

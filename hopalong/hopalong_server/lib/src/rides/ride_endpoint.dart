@@ -44,7 +44,9 @@ class RideEndpoint extends Endpoint {
     );
     final activeHolds = await RelaySeatHold.db.find(
       session,
-      where: (t) => t.routeId.inSet(routeIds) & t.status.notEquals('cancelled'),
+      where: (t) =>
+          t.routeId.inSet(routeIds) &
+          t.status.notInSet(const {'cancelled', 'completed'}),
     );
 
     final riderIds = activeHolds.map((h) => h.riderUserId).toSet();
@@ -418,7 +420,9 @@ class RideEndpoint extends Endpoint {
     );
     final activeHolds = await RelaySeatHold.db.find(
       session,
-      where: (t) => t.routeId.inSet(routeIds) & t.status.notEquals('cancelled'),
+      where: (t) =>
+          t.routeId.inSet(routeIds) &
+          t.status.notInSet(const {'cancelled', 'completed'}),
     );
     final drivers = await AppUser.db.find(
       session,

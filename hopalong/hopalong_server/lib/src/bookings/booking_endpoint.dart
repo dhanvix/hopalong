@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:serverpod/serverpod.dart';
 
 import '../generated/protocol.dart';
+import '../trips/trip_endpoint.dart';
 import '../users/trust_profile_helper.dart';
 
 /// Endpoint for Phase 4: Request Funnel, Live Streams, Atomic Seat Booking,
@@ -83,6 +84,7 @@ class BookingEndpoint extends Endpoint {
           seenCount++;
         case 'accepted':
         case 'confirmed':
+        case 'completed':
           acceptedCount++;
         case 'declined':
           declinedCount++;
@@ -242,6 +244,16 @@ class BookingEndpoint extends Endpoint {
       final snapshot = await _buildDriverSnapshot(session, driverId);
       await session.messages.postMessage(_driverChannel(driverId), snapshot);
     }
+  }
+
+  static Future<void> notifyBatchAndDriver(
+    Session session,
+    int batchId,
+    int driverUserId,
+  ) async {
+    final endpoint = BookingEndpoint();
+    await endpoint._broadcastBatch(session, batchId);
+    await endpoint._broadcastDrivers(session, [driverUserId]);
   }
 
   /// Creates a `RideRequestBatch` and one `RideRequest` per target match,
@@ -664,13 +676,18 @@ class BookingEndpoint extends Endpoint {
         transaction: tx,
       );
 
-      await RideRequest.db.updateRow(
+      final confirmedRequest = await RideRequest.db.updateRow(
         session,
         request.copyWith(
           status: 'confirmed',
           relaySeatHoldId: hold.id,
           updatedAt: now,
         ),
+        transaction: tx,
+      );
+      await TripEndpoint.createTripForConfirmedRequest(
+        session,
+        confirmedRequest,
         transaction: tx,
       );
       affectedDrivers.add(request.driverUserId);
@@ -794,6 +811,31 @@ class BookingEndpoint extends Endpoint {
         ),
         transaction: tx,
       );
+
+      final linkedTrip = await TripSession.db.findFirstRow(
+        session,
+        where: (t) => t.requestId.equals(request.id!),
+        transaction: tx,
+      );
+      if (linkedTrip != null) {
+        await TripSession.db.updateRow(
+          session,
+          linkedTrip.copyWith(
+            tripStatus: 'cancelled',
+            chatActive: false,
+            maskedLineActive: false,
+            pickupQrSecret: '',
+            updatedAt: now,
+          ),
+          transaction: tx,
+        );
+        await TripChatMessage.db.deleteWhere(
+          session,
+          where: (t) => t.tripId.equals(linkedTrip.id!),
+          transaction: tx,
+        );
+      }
+
       affectedDrivers.add(request.driverUserId);
 
       batchId = request.batchId;

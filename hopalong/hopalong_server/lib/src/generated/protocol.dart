@@ -19,6 +19,8 @@ import 'package:hopalong_server/src/generated/rides/driver_route_view.dart'
     as _i2pe7btr;
 import 'package:hopalong_server/src/generated/rides/route_stop.dart'
     as _i2fa2g0r;
+import 'package:hopalong_server/src/generated/trips/trip_chat_message.dart'
+    as _ihxace6l;
 import 'package:hopalong_server/src/generated/users/app_user.dart' as _i71bfpf7;
 import 'package:serverpod/protocol.dart' as _isp;
 import 'package:serverpod/serverpod.dart' as _is;
@@ -45,6 +47,14 @@ import 'rides/route_segment.dart' as _ikdjdm04;
 import 'rides/route_stop.dart' as _iije0fd0;
 import 'rides/segment_display_info.dart' as _ir40jvm9;
 import 'rides/waitlist_entry.dart' as _iiw8pz2m;
+import 'trips/masked_call_result.dart' as _i97gew9y;
+import 'trips/pickup_qr_view.dart' as _ilw2yza6;
+import 'trips/safety_alert.dart' as _iujlptpl;
+import 'trips/sos_alert_response.dart' as _i2gjgytw;
+import 'trips/trip_chat_message.dart' as _ix6y8xkm;
+import 'trips/trip_chat_snapshot.dart' as _icrprucn;
+import 'trips/trip_session.dart' as _i2oz3wwa;
+import 'trips/trip_session_view.dart' as _ikiu9wi1;
 import 'users/app_user.dart' as _iczy18ft;
 import 'users/document_badge_item.dart' as _idk4o8fw;
 import 'users/otp_request_response.dart' as _ini1oq6e;
@@ -71,6 +81,14 @@ export 'rides/route_segment.dart';
 export 'rides/route_stop.dart';
 export 'rides/segment_display_info.dart';
 export 'rides/waitlist_entry.dart';
+export 'trips/masked_call_result.dart';
+export 'trips/pickup_qr_view.dart';
+export 'trips/safety_alert.dart';
+export 'trips/sos_alert_response.dart';
+export 'trips/trip_chat_message.dart';
+export 'trips/trip_chat_snapshot.dart';
+export 'trips/trip_session.dart';
+export 'trips/trip_session_view.dart';
 export 'users/app_user.dart';
 export 'users/document_badge_item.dart';
 export 'users/otp_request_response.dart';
@@ -111,6 +129,14 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_iije0fd0.RouteStop>,
           _is.getType<_ir40jvm9.SegmentDisplayInfo>,
           _is.getType<_iiw8pz2m.WaitlistEntry>,
+          _is.getType<_i97gew9y.MaskedCallResult>,
+          _is.getType<_ilw2yza6.PickupQrView>,
+          _is.getType<_iujlptpl.SafetyAlert>,
+          _is.getType<_i2gjgytw.SosAlertResponse>,
+          _is.getType<_ix6y8xkm.TripChatMessage>,
+          _is.getType<_icrprucn.TripChatSnapshot>,
+          _is.getType<_i2oz3wwa.TripSession>,
+          _is.getType<_ikiu9wi1.TripSessionView>,
           _is.getType<_iczy18ft.AppUser>,
           _is.getType<_idk4o8fw.DocumentBadgeItem>,
           _is.getType<_ini1oq6e.OtpRequestResponse>,
@@ -137,6 +163,14 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_iije0fd0.RouteStop?>,
           _is.getType<_ir40jvm9.SegmentDisplayInfo?>,
           _is.getType<_iiw8pz2m.WaitlistEntry?>,
+          _is.getType<_i97gew9y.MaskedCallResult?>,
+          _is.getType<_ilw2yza6.PickupQrView?>,
+          _is.getType<_iujlptpl.SafetyAlert?>,
+          _is.getType<_i2gjgytw.SosAlertResponse?>,
+          _is.getType<_ix6y8xkm.TripChatMessage?>,
+          _is.getType<_icrprucn.TripChatSnapshot?>,
+          _is.getType<_i2oz3wwa.TripSession?>,
+          _is.getType<_ikiu9wi1.TripSessionView?>,
           _is.getType<_iczy18ft.AppUser?>,
           _is.getType<_idk4o8fw.DocumentBadgeItem?>,
           _is.getType<_ini1oq6e.OtpRequestResponse?>,
@@ -150,11 +184,14 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<List<_ir40jvm9.SegmentDisplayInfo>>,
           _is.getType<List<_ia6gjjqz.RideMatchItem>>,
           _is.getType<List<String>>,
+          _is.getType<List<_ix6y8xkm.TripChatMessage>>,
+          _is.getType<List<_iije0fd0.RouteStop>>,
           _is.getType<List<_i8yrj6o4.RideRequestTargetInput>>,
           _is.getType<List<_iz0q75uf.DriverIncomingRequestView>>,
           _is.getType<List<_i2fa2g0r.RouteStop>>,
           _is.getType<List<_i2pe7btr.DriverRouteView>>,
           _is.getType<List<String>>,
+          _is.getType<List<_ihxace6l.TripChatMessage>>,
           _is.getType<List<_i71bfpf7.AppUser>>,
         ],
         modules: const [
@@ -182,6 +219,14 @@ class Protocol extends _is.DatabaseSerializationManager
           'RouteStop',
           'SegmentDisplayInfo',
           'WaitlistEntry',
+          'MaskedCallResult',
+          'PickupQrView',
+          'SafetyAlert',
+          'SosAlertResponse',
+          'TripChatMessage',
+          'TripChatSnapshot',
+          'TripSession',
+          'TripSessionView',
           'AppUser',
           'DocumentBadgeItem',
           'OtpRequestResponse',
@@ -1110,6 +1155,491 @@ class Protocol extends _is.DatabaseSerializationManager
       managed: true,
     ),
     _isp.TableDefinition(
+      name: 'safety_alert',
+      dartName: 'SafetyAlert',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'tripId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'triggeredByUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'alertType',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'sos\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'lat',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'lng',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'nearestStop',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'trustedContactName',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'trustedContactMasked',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'note',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'active\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+        _isp.ColumnDefinition(
+          name: 'resolvedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'safety_alert_fk_0',
+          columns: ['tripId'],
+          referenceTable: 'trip_session',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'safety_alert_fk_1',
+          columns: ['triggeredByUserId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'safety_alert_trip_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'tripId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'trip_chat_message',
+      dartName: 'TripChatMessage',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'tripId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'senderUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'senderRole',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'body',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'trip_chat_message_fk_0',
+          columns: ['tripId'],
+          referenceTable: 'trip_session',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'trip_chat_message_fk_1',
+          columns: ['senderUserId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'trip_chat_message_trip_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'tripId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'trip_session',
+      dartName: 'TripSession',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'requestId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'batchId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'routeId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'driverUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'riderUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'pickupStop',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'dropStop',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'vehicleLabel',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'vehiclePlateMasked',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'tripStatus',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'awaiting_pickup\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'pickupQrSecret',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'currentStopIndex',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+          columnDefault: '0',
+        ),
+        _isp.ColumnDefinition(
+          name: 'driverLat',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'driverLng',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'riderLat',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'riderLng',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'estimatedEtaMinutes',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+          columnDefault: '0',
+        ),
+        _isp.ColumnDefinition(
+          name: 'maskedLineDisplay',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'maskedLineActive',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'true',
+        ),
+        _isp.ColumnDefinition(
+          name: 'chatActive',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'true',
+        ),
+        _isp.ColumnDefinition(
+          name: 'gpsCheckPassed',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'false',
+        ),
+        _isp.ColumnDefinition(
+          name: 'pickupVerifiedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'startedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'completedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+        _isp.ColumnDefinition(
+          name: 'updatedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'trip_session_fk_0',
+          columns: ['requestId'],
+          referenceTable: 'ride_request',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'trip_session_fk_1',
+          columns: ['batchId'],
+          referenceTable: 'ride_request_batch',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'trip_session_fk_2',
+          columns: ['routeId'],
+          referenceTable: 'offered_route',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'trip_session_fk_3',
+          columns: ['driverUserId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'trip_session_fk_4',
+          columns: ['riderUserId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'trip_session_request_id_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'requestId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'trip_session_driver_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'driverUserId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'trip_session_rider_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'riderUserId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
       name: 'verification_record',
       dartName: 'VerificationRecord',
       schema: 'public',
@@ -1405,6 +1935,30 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _iiw8pz2m.WaitlistEntry) {
       return _iiw8pz2m.WaitlistEntry.fromJson(data) as T;
     }
+    if (t == _i97gew9y.MaskedCallResult) {
+      return _i97gew9y.MaskedCallResult.fromJson(data) as T;
+    }
+    if (t == _ilw2yza6.PickupQrView) {
+      return _ilw2yza6.PickupQrView.fromJson(data) as T;
+    }
+    if (t == _iujlptpl.SafetyAlert) {
+      return _iujlptpl.SafetyAlert.fromJson(data) as T;
+    }
+    if (t == _i2gjgytw.SosAlertResponse) {
+      return _i2gjgytw.SosAlertResponse.fromJson(data) as T;
+    }
+    if (t == _ix6y8xkm.TripChatMessage) {
+      return _ix6y8xkm.TripChatMessage.fromJson(data) as T;
+    }
+    if (t == _icrprucn.TripChatSnapshot) {
+      return _icrprucn.TripChatSnapshot.fromJson(data) as T;
+    }
+    if (t == _i2oz3wwa.TripSession) {
+      return _i2oz3wwa.TripSession.fromJson(data) as T;
+    }
+    if (t == _ikiu9wi1.TripSessionView) {
+      return _ikiu9wi1.TripSessionView.fromJson(data) as T;
+    }
     if (t == _iczy18ft.AppUser) {
       return _iczy18ft.AppUser.fromJson(data) as T;
     }
@@ -1507,6 +2061,35 @@ class Protocol extends _is.DatabaseSerializationManager
       return (data != null ? _iiw8pz2m.WaitlistEntry.fromJson(data) : null)
           as T;
     }
+    if (t == _is.getType<_i97gew9y.MaskedCallResult?>()) {
+      return (data != null ? _i97gew9y.MaskedCallResult.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ilw2yza6.PickupQrView?>()) {
+      return (data != null ? _ilw2yza6.PickupQrView.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_iujlptpl.SafetyAlert?>()) {
+      return (data != null ? _iujlptpl.SafetyAlert.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i2gjgytw.SosAlertResponse?>()) {
+      return (data != null ? _i2gjgytw.SosAlertResponse.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ix6y8xkm.TripChatMessage?>()) {
+      return (data != null ? _ix6y8xkm.TripChatMessage.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_icrprucn.TripChatSnapshot?>()) {
+      return (data != null ? _icrprucn.TripChatSnapshot.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i2oz3wwa.TripSession?>()) {
+      return (data != null ? _i2oz3wwa.TripSession.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ikiu9wi1.TripSessionView?>()) {
+      return (data != null ? _ikiu9wi1.TripSessionView.fromJson(data) : null)
+          as T;
+    }
     if (t == _is.getType<_iczy18ft.AppUser?>()) {
       return (data != null ? _iczy18ft.AppUser.fromJson(data) : null) as T;
     }
@@ -1568,6 +2151,18 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
+    if (t == List<_ix6y8xkm.TripChatMessage>) {
+      return (data as List)
+              .map((e) => deserialize<_ix6y8xkm.TripChatMessage>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_iije0fd0.RouteStop>) {
+      return (data as List)
+              .map((e) => deserialize<_iije0fd0.RouteStop>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_i8yrj6o4.RideRequestTargetInput>) {
       return (data as List)
               .map((e) => deserialize<_i8yrj6o4.RideRequestTargetInput>(e))
@@ -1594,6 +2189,12 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
+    if (t == List<_ihxace6l.TripChatMessage>) {
+      return (data as List)
+              .map((e) => deserialize<_ihxace6l.TripChatMessage>(e))
+              .toList()
+          as T;
     }
     if (t == List<_i71bfpf7.AppUser>) {
       return (data as List)
@@ -1635,6 +2236,14 @@ class Protocol extends _is.DatabaseSerializationManager
       _iije0fd0.RouteStop => 'RouteStop',
       _ir40jvm9.SegmentDisplayInfo => 'SegmentDisplayInfo',
       _iiw8pz2m.WaitlistEntry => 'WaitlistEntry',
+      _i97gew9y.MaskedCallResult => 'MaskedCallResult',
+      _ilw2yza6.PickupQrView => 'PickupQrView',
+      _iujlptpl.SafetyAlert => 'SafetyAlert',
+      _i2gjgytw.SosAlertResponse => 'SosAlertResponse',
+      _ix6y8xkm.TripChatMessage => 'TripChatMessage',
+      _icrprucn.TripChatSnapshot => 'TripChatSnapshot',
+      _i2oz3wwa.TripSession => 'TripSession',
+      _ikiu9wi1.TripSessionView => 'TripSessionView',
       _iczy18ft.AppUser => 'AppUser',
       _idk4o8fw.DocumentBadgeItem => 'DocumentBadgeItem',
       _ini1oq6e.OtpRequestResponse => 'OtpRequestResponse',
@@ -1694,6 +2303,22 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'SegmentDisplayInfo';
       case _iiw8pz2m.WaitlistEntry():
         return 'WaitlistEntry';
+      case _i97gew9y.MaskedCallResult():
+        return 'MaskedCallResult';
+      case _ilw2yza6.PickupQrView():
+        return 'PickupQrView';
+      case _iujlptpl.SafetyAlert():
+        return 'SafetyAlert';
+      case _i2gjgytw.SosAlertResponse():
+        return 'SosAlertResponse';
+      case _ix6y8xkm.TripChatMessage():
+        return 'TripChatMessage';
+      case _icrprucn.TripChatSnapshot():
+        return 'TripChatSnapshot';
+      case _i2oz3wwa.TripSession():
+        return 'TripSession';
+      case _ikiu9wi1.TripSessionView():
+        return 'TripSessionView';
       case _iczy18ft.AppUser():
         return 'AppUser';
       case _idk4o8fw.DocumentBadgeItem():
@@ -1791,6 +2416,30 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'WaitlistEntry') {
       return deserialize<_iiw8pz2m.WaitlistEntry>(data['data']);
     }
+    if (dataClassName == 'MaskedCallResult') {
+      return deserialize<_i97gew9y.MaskedCallResult>(data['data']);
+    }
+    if (dataClassName == 'PickupQrView') {
+      return deserialize<_ilw2yza6.PickupQrView>(data['data']);
+    }
+    if (dataClassName == 'SafetyAlert') {
+      return deserialize<_iujlptpl.SafetyAlert>(data['data']);
+    }
+    if (dataClassName == 'SosAlertResponse') {
+      return deserialize<_i2gjgytw.SosAlertResponse>(data['data']);
+    }
+    if (dataClassName == 'TripChatMessage') {
+      return deserialize<_ix6y8xkm.TripChatMessage>(data['data']);
+    }
+    if (dataClassName == 'TripChatSnapshot') {
+      return deserialize<_icrprucn.TripChatSnapshot>(data['data']);
+    }
+    if (dataClassName == 'TripSession') {
+      return deserialize<_i2oz3wwa.TripSession>(data['data']);
+    }
+    if (dataClassName == 'TripSessionView') {
+      return deserialize<_ikiu9wi1.TripSessionView>(data['data']);
+    }
     if (dataClassName == 'AppUser') {
       return deserialize<_iczy18ft.AppUser>(data['data']);
     }
@@ -1873,6 +2522,12 @@ class Protocol extends _is.DatabaseSerializationManager
         return _ikdjdm04.RouteSegment.t;
       case _iiw8pz2m.WaitlistEntry:
         return _iiw8pz2m.WaitlistEntry.t;
+      case _iujlptpl.SafetyAlert:
+        return _iujlptpl.SafetyAlert.t;
+      case _ix6y8xkm.TripChatMessage:
+        return _ix6y8xkm.TripChatMessage.t;
+      case _i2oz3wwa.TripSession:
+        return _i2oz3wwa.TripSession.t;
       case _iczy18ft.AppUser:
         return _iczy18ft.AppUser.t;
       case _i90lu3vu.OtpSession:

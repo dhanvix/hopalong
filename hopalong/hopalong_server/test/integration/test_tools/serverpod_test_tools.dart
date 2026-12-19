@@ -35,6 +35,20 @@ import 'package:hopalong_server/src/generated/rides/recurring_ride_plan.dart'
     as _iyw6ifys;
 import 'package:hopalong_server/src/generated/rides/route_stop.dart'
     as _i2fa2g0r;
+import 'package:hopalong_server/src/generated/trips/masked_call_result.dart'
+    as _imgvkxpt;
+import 'package:hopalong_server/src/generated/trips/pickup_qr_view.dart'
+    as _ip4jrgz6;
+import 'package:hopalong_server/src/generated/trips/safety_alert.dart'
+    as _i8nfm8n9;
+import 'package:hopalong_server/src/generated/trips/sos_alert_response.dart'
+    as _iz91c1nl;
+import 'package:hopalong_server/src/generated/trips/trip_chat_message.dart'
+    as _ihxace6l;
+import 'package:hopalong_server/src/generated/trips/trip_chat_snapshot.dart'
+    as _ih1xcb7f;
+import 'package:hopalong_server/src/generated/trips/trip_session_view.dart'
+    as _ismrd99x;
 import 'package:hopalong_server/src/generated/users/app_user.dart' as _i71bfpf7;
 import 'package:hopalong_server/src/generated/users/otp_request_response.dart'
     as _ief329mi;
@@ -189,6 +203,8 @@ class TestEndpoints {
 
   late final _RideEndpoint ride;
 
+  late final _TripEndpoint trip;
+
   late final _AppUserEndpoint appUser;
 }
 
@@ -216,6 +232,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     ride = _RideEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    trip = _TripEndpoint(
       endpoints,
       serializationManager,
     );
@@ -1387,6 +1407,476 @@ class _RideEndpoint {
         await _localUniqueSession.close();
       }
     });
+  }
+}
+
+class _TripEndpoint {
+  _TripEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_ismrd99x.TripSessionView> getOrCreateTripForRequest(
+    _ist.TestSessionBuilder sessionBuilder,
+    int requestId,
+    int userId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'trip',
+            method: 'getOrCreateTripForRequest',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'trip',
+          methodName: 'getOrCreateTripForRequest',
+          parameters: _ist.testObjectToJson({
+            'requestId': requestId,
+            'userId': userId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ismrd99x.TripSessionView>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ismrd99x.TripSessionView> getTripView(
+    _ist.TestSessionBuilder sessionBuilder,
+    int tripId,
+    int userId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'trip',
+            method: 'getTripView',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'trip',
+          methodName: 'getTripView',
+          parameters: _ist.testObjectToJson({
+            'tripId': tripId,
+            'userId': userId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ismrd99x.TripSessionView>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ip4jrgz6.PickupQrView> getPickupQrToken(
+    _ist.TestSessionBuilder sessionBuilder,
+    int tripId,
+    int userId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'trip',
+            method: 'getPickupQrToken',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'trip',
+          methodName: 'getPickupQrToken',
+          parameters: _ist.testObjectToJson({
+            'tripId': tripId,
+            'userId': userId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ip4jrgz6.PickupQrView>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ismrd99x.TripSessionView> updateDemoLocation(
+    _ist.TestSessionBuilder sessionBuilder,
+    int tripId,
+    int userId,
+    String mode,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'trip',
+            method: 'updateDemoLocation',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'trip',
+          methodName: 'updateDemoLocation',
+          parameters: _ist.testObjectToJson({
+            'tripId': tripId,
+            'userId': userId,
+            'mode': mode,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ismrd99x.TripSessionView>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ismrd99x.TripSessionView> verifyPickupQrAndStartRide(
+    _ist.TestSessionBuilder sessionBuilder,
+    int tripId,
+    int driverUserId,
+    String codeOrPayload,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'trip',
+            method: 'verifyPickupQrAndStartRide',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'trip',
+          methodName: 'verifyPickupQrAndStartRide',
+          parameters: _ist.testObjectToJson({
+            'tripId': tripId,
+            'driverUserId': driverUserId,
+            'codeOrPayload': codeOrPayload,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ismrd99x.TripSessionView>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_ihxace6l.TripChatMessage>> getTripChatMessages(
+    _ist.TestSessionBuilder sessionBuilder,
+    int tripId,
+    int userId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'trip',
+            method: 'getTripChatMessages',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'trip',
+          methodName: 'getTripChatMessages',
+          parameters: _ist.testObjectToJson({
+            'tripId': tripId,
+            'userId': userId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_ihxace6l.TripChatMessage>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ihxace6l.TripChatMessage> sendTripChatMessage(
+    _ist.TestSessionBuilder sessionBuilder,
+    int tripId,
+    int senderUserId,
+    String body,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'trip',
+            method: 'sendTripChatMessage',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'trip',
+          methodName: 'sendTripChatMessage',
+          parameters: _ist.testObjectToJson({
+            'tripId': tripId,
+            'senderUserId': senderUserId,
+            'body': body,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ihxace6l.TripChatMessage>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_imgvkxpt.MaskedCallResult> logMaskedCallAttempt(
+    _ist.TestSessionBuilder sessionBuilder,
+    int tripId,
+    int callerUserId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'trip',
+            method: 'logMaskedCallAttempt',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'trip',
+          methodName: 'logMaskedCallAttempt',
+          parameters: _ist.testObjectToJson({
+            'tripId': tripId,
+            'callerUserId': callerUserId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_imgvkxpt.MaskedCallResult>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iz91c1nl.SosAlertResponse> triggerSosAlert(
+    _ist.TestSessionBuilder sessionBuilder,
+    int tripId,
+    int userId,
+    String? note,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'trip',
+            method: 'triggerSosAlert',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'trip',
+          methodName: 'triggerSosAlert',
+          parameters: _ist.testObjectToJson({
+            'tripId': tripId,
+            'userId': userId,
+            'note': note,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iz91c1nl.SosAlertResponse>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i8nfm8n9.SafetyAlert> resolveSosAlert(
+    _ist.TestSessionBuilder sessionBuilder,
+    int alertId,
+    int userId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'trip',
+            method: 'resolveSosAlert',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'trip',
+          methodName: 'resolveSosAlert',
+          parameters: _ist.testObjectToJson({
+            'alertId': alertId,
+            'userId': userId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i8nfm8n9.SafetyAlert>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ismrd99x.TripSessionView> completeDropOff(
+    _ist.TestSessionBuilder sessionBuilder,
+    int tripId,
+    int actorUserId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'trip',
+            method: 'completeDropOff',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'trip',
+          methodName: 'completeDropOff',
+          parameters: _ist.testObjectToJson({
+            'tripId': tripId,
+            'actorUserId': actorUserId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ismrd99x.TripSessionView>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Stream<_ismrd99x.TripSessionView> watchTripUpdates(
+    _ist.TestSessionBuilder sessionBuilder,
+    int tripId,
+  ) {
+    var _localTestStreamManager =
+        _ist.TestStreamManager<_ismrd99x.TripSessionView>();
+    _ist.callStreamFunctionAndHandleExceptions(
+      () async {
+        var _localUniqueSession =
+            (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+              endpoint: 'trip',
+              method: 'watchTripUpdates',
+            );
+        var _localCallContext = await _endpointDispatch
+            .getMethodStreamCallContext(
+              createSessionCallback: (_) => _localUniqueSession,
+              endpointPath: 'trip',
+              methodName: 'watchTripUpdates',
+              arguments: {'tripId': tripId},
+              requestedInputStreams: [],
+              serializationManager: _serializationManager,
+            );
+        await _localTestStreamManager.callStreamMethod(
+          _localCallContext,
+          _localUniqueSession,
+          {},
+        );
+      },
+      _localTestStreamManager.outputStreamController,
+    );
+    return _localTestStreamManager.outputStreamController.stream;
+  }
+
+  _ida.Stream<_ih1xcb7f.TripChatSnapshot> watchTripChat(
+    _ist.TestSessionBuilder sessionBuilder,
+    int tripId,
+  ) {
+    var _localTestStreamManager =
+        _ist.TestStreamManager<_ih1xcb7f.TripChatSnapshot>();
+    _ist.callStreamFunctionAndHandleExceptions(
+      () async {
+        var _localUniqueSession =
+            (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+              endpoint: 'trip',
+              method: 'watchTripChat',
+            );
+        var _localCallContext = await _endpointDispatch
+            .getMethodStreamCallContext(
+              createSessionCallback: (_) => _localUniqueSession,
+              endpointPath: 'trip',
+              methodName: 'watchTripChat',
+              arguments: {'tripId': tripId},
+              requestedInputStreams: [],
+              serializationManager: _serializationManager,
+            );
+        await _localTestStreamManager.callStreamMethod(
+          _localCallContext,
+          _localUniqueSession,
+          {},
+        );
+      },
+      _localTestStreamManager.outputStreamController,
+    );
+    return _localTestStreamManager.outputStreamController.stream;
   }
 }
 

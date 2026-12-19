@@ -1,0 +1,17 @@
+### Temporary in-trip chat message cleared permanently upon drop-off.
+class: TripChatMessage
+table: trip_chat_message
+fields:
+  ### Linked TripSession id.
+  tripId: int, relation(parent=trip_session, onDelete=Cascade)
+  ### Sender user id.
+  senderUserId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Sender role: 'rider' or 'driver'.
+  senderRole: String
+  ### Short message text (max 400 chars).
+  body: String
+  ### Sent timestamp.
+  createdAt: DateTime, default=now
+indexes:
+  trip_chat_message_trip_idx:
+    fields: tripId

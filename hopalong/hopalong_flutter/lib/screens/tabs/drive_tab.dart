@@ -10,6 +10,7 @@ import '../../theme/milkar_theme.dart';
 import '../../widgets/document_badge_chip.dart';
 import '../../widgets/milkar_card.dart';
 import '../../widgets/offer_route_sheet.dart';
+import '../active_trip_screen.dart';
 
 /// Drive tab displaying live Incoming Requests (via stream) ABOVE the
 /// vertical Relay Seat Timeline and a clean `+ Offer Route` action sheet.
@@ -266,6 +267,20 @@ class _DriveTabState extends State<DriveTab> {
                     final id = item.request.id;
                     if (id != null) _respond(id, 'decline');
                   },
+                  onOpenTrip:
+                      widget.activeUser == null || item.request.id == null
+                      ? null
+                      : () async {
+                          await Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => ActiveTripScreen(
+                                requestId: item.request.id!,
+                                currentUser: widget.activeUser!,
+                              ),
+                            ),
+                          );
+                          if (mounted) _loadData();
+                        },
                 ),
               ),
             ),
@@ -335,6 +350,7 @@ class _IncomingRequestCard extends StatelessWidget {
     required this.onMarkSeen,
     required this.onAccept,
     required this.onDecline,
+    this.onOpenTrip,
   });
 
   final DriverIncomingRequestView item;
@@ -342,6 +358,7 @@ class _IncomingRequestCard extends StatelessWidget {
   final VoidCallback onMarkSeen;
   final VoidCallback onAccept;
   final VoidCallback onDecline;
+  final VoidCallback? onOpenTrip;
 
   @override
   Widget build(BuildContext context) {
@@ -486,6 +503,15 @@ class _IncomingRequestCard extends StatelessWidget {
                       child: const Text('Accept'),
                     ),
                   ],
+                ),
+              ] else if (status == 'confirmed' && onOpenTrip != null) ...[
+                const SizedBox(height: 12),
+                ElevatedButton(
+                  onPressed: onOpenTrip,
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(double.infinity, 42),
+                  ),
+                  child: const Text('Open Active Trip'),
                 ),
               ],
             ],

@@ -1,0 +1,9 @@
+### Response returned when triggering an SOS alert.
+class: SosAlertResponse
+fields:
+  ### Saved SafetyAlert row.
+  alert: SafetyAlert
+  ### Emergency helpline summary (112, 181).
+  helplines: List<String>
+  ### Short confirmation message.
+  message: String

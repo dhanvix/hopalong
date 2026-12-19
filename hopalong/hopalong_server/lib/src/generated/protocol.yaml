@@ -35,6 +35,20 @@ ride:
   - saveRecurringPlan:
   - findSmartMatches:
   - joinWaitlist:
+trip:
+  - getOrCreateTripForRequest:
+  - getTripView:
+  - getPickupQrToken:
+  - updateDemoLocation:
+  - verifyPickupQrAndStartRide:
+  - getTripChatMessages:
+  - sendTripChatMessage:
+  - logMaskedCallAttempt:
+  - triggerSosAlert:
+  - resolveSosAlert:
+  - completeDropOff:
+  - watchTripUpdates:
+  - watchTripChat:
 appUser:
   - seedDemoData:
   - getDemoUsers:

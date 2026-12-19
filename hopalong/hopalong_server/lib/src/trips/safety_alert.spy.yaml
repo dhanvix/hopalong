@@ -1,0 +1,31 @@
+### Safety alert persisted for SOS audit (retained even after chat is cleared).
+class: SafetyAlert
+table: safety_alert
+fields:
+  ### Linked TripSession id.
+  tripId: int, relation(parent=trip_session, onDelete=Cascade)
+  ### User who triggered the alert.
+  triggeredByUserId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Alert type: 'sos' or 'route_deviation_demo'.
+  alertType: String, default='sos'
+  ### Snapshot latitude when triggered.
+  lat: double
+  ### Snapshot longitude when triggered.
+  lng: double
+  ### Nearest corridor stop name.
+  nearestStop: String
+  ### Trusted contact name snapshot (if saved).
+  trustedContactName: String?
+  ### Masked trusted contact phone snapshot (if saved).
+  trustedContactMasked: String?
+  ### Optional short user note.
+  note: String?
+  ### Status: 'active' or 'resolved'.
+  status: String, default='active'
+  ### Created timestamp.
+  createdAt: DateTime, default=now
+  ### Resolved timestamp.
+  resolvedAt: DateTime?
+indexes:
+  safety_alert_trip_idx:
+    fields: tripId

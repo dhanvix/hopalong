@@ -1,0 +1,83 @@
+### Client-safe view of a TripSession (never exposes raw pickupQrSecret).
+class: TripSessionView
+fields:
+  ### TripSession id.
+  tripId: int
+  ### Linked RideRequest id.
+  requestId: int
+  ### Linked RideRequestBatch id.
+  batchId: int
+  ### Linked OfferedRoute id.
+  routeId: int
+  ### Driver user id.
+  driverUserId: int
+  ### Rider user id.
+  riderUserId: int
+  ### Driver display name.
+  driverName: String
+  ### Driver avatar initials.
+  driverInitials: String
+  ### Driver organization label.
+  driverOrgName: String
+  ### Driver ride attendance reliability score.
+  driverReliabilityScore: int
+  ### Exact verified/submitted document badges for the driver (Phase 2 helper).
+  driverDocuments: List<DocumentBadgeItem>
+  ### Rider display name.
+  riderName: String
+  ### Rider avatar initials.
+  riderInitials: String
+  ### Rider organization label.
+  riderOrgName: String
+  ### Rider ride attendance reliability score.
+  riderReliabilityScore: int
+  ### Exact verified/submitted document badges for the rider (Phase 2 helper).
+  riderDocuments: List<DocumentBadgeItem>
+  ### Pickup stop name.
+  pickupStop: String
+  ### Drop stop name.
+  dropStop: String
+  ### Vehicle label ('Car' or 'Bike').
+  vehicleLabel: String
+  ### Masked vehicle plate reference (e.g. 'TS 09 •• 4821').
+  vehiclePlateMasked: String?
+  ### Trip status: 'awaiting_pickup', 'in_ride', 'completed', or 'cancelled'.
+  tripStatus: String
+  ### Current stop index along corridorStops.
+  currentStopIndex: int
+  ### Live driver latitude.
+  driverLat: double
+  ### Live driver longitude.
+  driverLng: double
+  ### Rider pickup latitude.
+  riderLat: double
+  ### Rider pickup longitude.
+  riderLng: double
+  ### Ordered corridor stops (pickupStop .. dropStop) with coordinates.
+  corridorStops: List<RouteStop>
+  ### Estimated minutes remaining to drop-off.
+  estimatedEtaMinutes: int
+  ### Pure straight-line distance in meters between driver and rider/pickup.
+  distanceMeters: int
+  ### True when distanceMeters <= 150.
+  isWithinPickupRange: bool
+  ### Demo masked proxy line display.
+  maskedLineDisplay: String
+  ### Whether masked calling is active.
+  maskedLineActive: bool
+  ### Whether temporary trip chat is active.
+  chatActive: bool
+  ### Whether pickup GPS proximity check passed.
+  gpsCheckPassed: bool
+  ### Current count of stored chat messages (0 after completion purge).
+  chatMessageCount: int
+  ### Latest active SafetyAlert on this trip, if any.
+  activeAlert: SafetyAlert?
+  ### Short note explaining masked calling privacy.
+  counterpartMaskedLineNote: String
+  ### True once pickup QR secret has been revoked/emptied.
+  qrRevoked: bool
+  ### Pickup verification timestamp.
+  pickupVerifiedAt: DateTime?
+  ### Trip completion timestamp.
+  completedAt: DateTime?

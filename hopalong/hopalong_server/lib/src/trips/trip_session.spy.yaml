@@ -1,0 +1,66 @@
+### Active trip session created when a booking is confirmed.
+### Holds live corridor position, rotating QR secret (server-side only),
+### masked proxy state, and completion privacy timestamps.
+class: TripSession
+table: trip_session
+fields:
+  ### Linked confirmed RideRequest id (one trip per request).
+  requestId: int, relation(parent=ride_request, onDelete=Cascade)
+  ### Linked RideRequestBatch id.
+  batchId: int, relation(parent=ride_request_batch, onDelete=Cascade)
+  ### Linked OfferedRoute id.
+  routeId: int, relation(parent=offered_route, onDelete=Cascade)
+  ### Driver user id.
+  driverUserId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Rider user id.
+  riderUserId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Pickup stop name.
+  pickupStop: String
+  ### Drop stop name.
+  dropStop: String
+  ### Vehicle display label (e.g. 'Car' or 'Bike').
+  vehicleLabel: String
+  ### Masked vehicle plate reference (e.g. 'TS 09 •• 4821').
+  vehiclePlateMasked: String?
+  ### Status: 'awaiting_pickup', 'in_ride', 'completed', or 'cancelled'.
+  tripStatus: String, default='awaiting_pickup'
+  ### Random secret for 30s rotating QR (never exposed in client DTOs; cleared on drop-off).
+  pickupQrSecret: String?, scope=serverOnly
+  ### Current stop index along the route stops list.
+  currentStopIndex: int, default=0
+  ### Live driver latitude.
+  driverLat: double
+  ### Live driver longitude.
+  driverLng: double
+  ### Rider pickup latitude.
+  riderLat: double
+  ### Rider pickup longitude.
+  riderLng: double
+  ### Estimated minutes remaining until drop-off.
+  estimatedEtaMinutes: int, default=0
+  ### Demo masked proxy line (e.g. '+91 80-4800-XXXX').
+  maskedLineDisplay: String
+  ### Whether the masked proxy line is active.
+  maskedLineActive: bool, default=true
+  ### Whether temporary trip chat is active.
+  chatActive: bool, default=true
+  ### Whether the GPS proximity check passed at pickup.
+  gpsCheckPassed: bool, default=false
+  ### Timestamp when pickup QR + GPS succeeded.
+  pickupVerifiedAt: DateTime?
+  ### Timestamp when ride transitioned to in_ride.
+  startedAt: DateTime?
+  ### Timestamp when trip completed.
+  completedAt: DateTime?
+  ### Created timestamp.
+  createdAt: DateTime, default=now
+  ### Last updated timestamp.
+  updatedAt: DateTime, default=now
+indexes:
+  trip_session_request_id_idx:
+    fields: requestId
+    unique: true
+  trip_session_driver_idx:
+    fields: driverUserId
+  trip_session_rider_idx:
+    fields: riderUserId

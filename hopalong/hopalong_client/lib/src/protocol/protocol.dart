@@ -19,6 +19,8 @@ import 'package:hopalong_client/src/protocol/rides/driver_route_view.dart'
     as _in5z45h5;
 import 'package:hopalong_client/src/protocol/rides/route_stop.dart'
     as _icxlrkqn;
+import 'package:hopalong_client/src/protocol/trips/trip_chat_message.dart'
+    as _ia4adgrl;
 import 'package:hopalong_client/src/protocol/users/app_user.dart' as _i0969ntb;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _iacc;
@@ -44,6 +46,14 @@ import 'rides/route_segment.dart' as _ikdjdm04;
 import 'rides/route_stop.dart' as _iije0fd0;
 import 'rides/segment_display_info.dart' as _ir40jvm9;
 import 'rides/waitlist_entry.dart' as _iiw8pz2m;
+import 'trips/masked_call_result.dart' as _i97gew9y;
+import 'trips/pickup_qr_view.dart' as _ilw2yza6;
+import 'trips/safety_alert.dart' as _iujlptpl;
+import 'trips/sos_alert_response.dart' as _i2gjgytw;
+import 'trips/trip_chat_message.dart' as _ix6y8xkm;
+import 'trips/trip_chat_snapshot.dart' as _icrprucn;
+import 'trips/trip_session.dart' as _i2oz3wwa;
+import 'trips/trip_session_view.dart' as _ikiu9wi1;
 import 'users/app_user.dart' as _iczy18ft;
 import 'users/document_badge_item.dart' as _idk4o8fw;
 import 'users/otp_request_response.dart' as _ini1oq6e;
@@ -70,6 +80,14 @@ export 'rides/route_segment.dart';
 export 'rides/route_stop.dart';
 export 'rides/segment_display_info.dart';
 export 'rides/waitlist_entry.dart';
+export 'trips/masked_call_result.dart';
+export 'trips/pickup_qr_view.dart';
+export 'trips/safety_alert.dart';
+export 'trips/sos_alert_response.dart';
+export 'trips/trip_chat_message.dart';
+export 'trips/trip_chat_snapshot.dart';
+export 'trips/trip_session.dart';
+export 'trips/trip_session_view.dart';
 export 'users/app_user.dart';
 export 'users/document_badge_item.dart';
 export 'users/otp_request_response.dart';
@@ -111,6 +129,14 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iije0fd0.RouteStop>,
           _isc.getType<_ir40jvm9.SegmentDisplayInfo>,
           _isc.getType<_iiw8pz2m.WaitlistEntry>,
+          _isc.getType<_i97gew9y.MaskedCallResult>,
+          _isc.getType<_ilw2yza6.PickupQrView>,
+          _isc.getType<_iujlptpl.SafetyAlert>,
+          _isc.getType<_i2gjgytw.SosAlertResponse>,
+          _isc.getType<_ix6y8xkm.TripChatMessage>,
+          _isc.getType<_icrprucn.TripChatSnapshot>,
+          _isc.getType<_i2oz3wwa.TripSession>,
+          _isc.getType<_ikiu9wi1.TripSessionView>,
           _isc.getType<_iczy18ft.AppUser>,
           _isc.getType<_idk4o8fw.DocumentBadgeItem>,
           _isc.getType<_ini1oq6e.OtpRequestResponse>,
@@ -137,6 +163,14 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iije0fd0.RouteStop?>,
           _isc.getType<_ir40jvm9.SegmentDisplayInfo?>,
           _isc.getType<_iiw8pz2m.WaitlistEntry?>,
+          _isc.getType<_i97gew9y.MaskedCallResult?>,
+          _isc.getType<_ilw2yza6.PickupQrView?>,
+          _isc.getType<_iujlptpl.SafetyAlert?>,
+          _isc.getType<_i2gjgytw.SosAlertResponse?>,
+          _isc.getType<_ix6y8xkm.TripChatMessage?>,
+          _isc.getType<_icrprucn.TripChatSnapshot?>,
+          _isc.getType<_i2oz3wwa.TripSession?>,
+          _isc.getType<_ikiu9wi1.TripSessionView?>,
           _isc.getType<_iczy18ft.AppUser?>,
           _isc.getType<_idk4o8fw.DocumentBadgeItem?>,
           _isc.getType<_ini1oq6e.OtpRequestResponse?>,
@@ -150,11 +184,14 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<List<_ir40jvm9.SegmentDisplayInfo>>,
           _isc.getType<List<_ia6gjjqz.RideMatchItem>>,
           _isc.getType<List<String>>,
+          _isc.getType<List<_ix6y8xkm.TripChatMessage>>,
+          _isc.getType<List<_iije0fd0.RouteStop>>,
           _isc.getType<List<_ii73xzzi.RideRequestTargetInput>>,
           _isc.getType<List<_ij3d7mkg.DriverIncomingRequestView>>,
           _isc.getType<List<_icxlrkqn.RouteStop>>,
           _isc.getType<List<_in5z45h5.DriverRouteView>>,
           _isc.getType<List<String>>,
+          _isc.getType<List<_ia4adgrl.TripChatMessage>>,
           _isc.getType<List<_i0969ntb.AppUser>>,
         ],
         modules: const [
@@ -181,6 +218,14 @@ class Protocol extends _isc.SerializationManager
           'RouteStop',
           'SegmentDisplayInfo',
           'WaitlistEntry',
+          'MaskedCallResult',
+          'PickupQrView',
+          'SafetyAlert',
+          'SosAlertResponse',
+          'TripChatMessage',
+          'TripChatSnapshot',
+          'TripSession',
+          'TripSessionView',
           'AppUser',
           'DocumentBadgeItem',
           'OtpRequestResponse',
@@ -271,6 +316,30 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _iiw8pz2m.WaitlistEntry) {
       return _iiw8pz2m.WaitlistEntry.fromJson(data) as T;
+    }
+    if (t == _i97gew9y.MaskedCallResult) {
+      return _i97gew9y.MaskedCallResult.fromJson(data) as T;
+    }
+    if (t == _ilw2yza6.PickupQrView) {
+      return _ilw2yza6.PickupQrView.fromJson(data) as T;
+    }
+    if (t == _iujlptpl.SafetyAlert) {
+      return _iujlptpl.SafetyAlert.fromJson(data) as T;
+    }
+    if (t == _i2gjgytw.SosAlertResponse) {
+      return _i2gjgytw.SosAlertResponse.fromJson(data) as T;
+    }
+    if (t == _ix6y8xkm.TripChatMessage) {
+      return _ix6y8xkm.TripChatMessage.fromJson(data) as T;
+    }
+    if (t == _icrprucn.TripChatSnapshot) {
+      return _icrprucn.TripChatSnapshot.fromJson(data) as T;
+    }
+    if (t == _i2oz3wwa.TripSession) {
+      return _i2oz3wwa.TripSession.fromJson(data) as T;
+    }
+    if (t == _ikiu9wi1.TripSessionView) {
+      return _ikiu9wi1.TripSessionView.fromJson(data) as T;
     }
     if (t == _iczy18ft.AppUser) {
       return _iczy18ft.AppUser.fromJson(data) as T;
@@ -374,6 +443,35 @@ class Protocol extends _isc.SerializationManager
       return (data != null ? _iiw8pz2m.WaitlistEntry.fromJson(data) : null)
           as T;
     }
+    if (t == _isc.getType<_i97gew9y.MaskedCallResult?>()) {
+      return (data != null ? _i97gew9y.MaskedCallResult.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ilw2yza6.PickupQrView?>()) {
+      return (data != null ? _ilw2yza6.PickupQrView.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iujlptpl.SafetyAlert?>()) {
+      return (data != null ? _iujlptpl.SafetyAlert.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i2gjgytw.SosAlertResponse?>()) {
+      return (data != null ? _i2gjgytw.SosAlertResponse.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ix6y8xkm.TripChatMessage?>()) {
+      return (data != null ? _ix6y8xkm.TripChatMessage.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_icrprucn.TripChatSnapshot?>()) {
+      return (data != null ? _icrprucn.TripChatSnapshot.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i2oz3wwa.TripSession?>()) {
+      return (data != null ? _i2oz3wwa.TripSession.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ikiu9wi1.TripSessionView?>()) {
+      return (data != null ? _ikiu9wi1.TripSessionView.fromJson(data) : null)
+          as T;
+    }
     if (t == _isc.getType<_iczy18ft.AppUser?>()) {
       return (data != null ? _iczy18ft.AppUser.fromJson(data) : null) as T;
     }
@@ -435,6 +533,18 @@ class Protocol extends _isc.SerializationManager
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
+    if (t == List<_ix6y8xkm.TripChatMessage>) {
+      return (data as List)
+              .map((e) => deserialize<_ix6y8xkm.TripChatMessage>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_iije0fd0.RouteStop>) {
+      return (data as List)
+              .map((e) => deserialize<_iije0fd0.RouteStop>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_ii73xzzi.RideRequestTargetInput>) {
       return (data as List)
               .map((e) => deserialize<_ii73xzzi.RideRequestTargetInput>(e))
@@ -461,6 +571,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
+    if (t == List<_ia4adgrl.TripChatMessage>) {
+      return (data as List)
+              .map((e) => deserialize<_ia4adgrl.TripChatMessage>(e))
+              .toList()
+          as T;
     }
     if (t == List<_i0969ntb.AppUser>) {
       return (data as List)
@@ -502,6 +618,14 @@ class Protocol extends _isc.SerializationManager
       _iije0fd0.RouteStop => 'RouteStop',
       _ir40jvm9.SegmentDisplayInfo => 'SegmentDisplayInfo',
       _iiw8pz2m.WaitlistEntry => 'WaitlistEntry',
+      _i97gew9y.MaskedCallResult => 'MaskedCallResult',
+      _ilw2yza6.PickupQrView => 'PickupQrView',
+      _iujlptpl.SafetyAlert => 'SafetyAlert',
+      _i2gjgytw.SosAlertResponse => 'SosAlertResponse',
+      _ix6y8xkm.TripChatMessage => 'TripChatMessage',
+      _icrprucn.TripChatSnapshot => 'TripChatSnapshot',
+      _i2oz3wwa.TripSession => 'TripSession',
+      _ikiu9wi1.TripSessionView => 'TripSessionView',
       _iczy18ft.AppUser => 'AppUser',
       _idk4o8fw.DocumentBadgeItem => 'DocumentBadgeItem',
       _ini1oq6e.OtpRequestResponse => 'OtpRequestResponse',
@@ -561,6 +685,22 @@ class Protocol extends _isc.SerializationManager
         return 'SegmentDisplayInfo';
       case _iiw8pz2m.WaitlistEntry():
         return 'WaitlistEntry';
+      case _i97gew9y.MaskedCallResult():
+        return 'MaskedCallResult';
+      case _ilw2yza6.PickupQrView():
+        return 'PickupQrView';
+      case _iujlptpl.SafetyAlert():
+        return 'SafetyAlert';
+      case _i2gjgytw.SosAlertResponse():
+        return 'SosAlertResponse';
+      case _ix6y8xkm.TripChatMessage():
+        return 'TripChatMessage';
+      case _icrprucn.TripChatSnapshot():
+        return 'TripChatSnapshot';
+      case _i2oz3wwa.TripSession():
+        return 'TripSession';
+      case _ikiu9wi1.TripSessionView():
+        return 'TripSessionView';
       case _iczy18ft.AppUser():
         return 'AppUser';
       case _idk4o8fw.DocumentBadgeItem():
@@ -653,6 +793,30 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'WaitlistEntry') {
       return deserialize<_iiw8pz2m.WaitlistEntry>(data['data']);
+    }
+    if (dataClassName == 'MaskedCallResult') {
+      return deserialize<_i97gew9y.MaskedCallResult>(data['data']);
+    }
+    if (dataClassName == 'PickupQrView') {
+      return deserialize<_ilw2yza6.PickupQrView>(data['data']);
+    }
+    if (dataClassName == 'SafetyAlert') {
+      return deserialize<_iujlptpl.SafetyAlert>(data['data']);
+    }
+    if (dataClassName == 'SosAlertResponse') {
+      return deserialize<_i2gjgytw.SosAlertResponse>(data['data']);
+    }
+    if (dataClassName == 'TripChatMessage') {
+      return deserialize<_ix6y8xkm.TripChatMessage>(data['data']);
+    }
+    if (dataClassName == 'TripChatSnapshot') {
+      return deserialize<_icrprucn.TripChatSnapshot>(data['data']);
+    }
+    if (dataClassName == 'TripSession') {
+      return deserialize<_i2oz3wwa.TripSession>(data['data']);
+    }
+    if (dataClassName == 'TripSessionView') {
+      return deserialize<_ikiu9wi1.TripSessionView>(data['data']);
     }
     if (dataClassName == 'AppUser') {
       return deserialize<_iczy18ft.AppUser>(data['data']);

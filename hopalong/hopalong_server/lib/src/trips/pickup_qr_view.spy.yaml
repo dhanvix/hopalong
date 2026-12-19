@@ -1,0 +1,17 @@
+### Rotating 30-second pickup QR payload returned to the rider (or demo helper).
+class: PickupQrView
+fields:
+  ### Linked TripSession id.
+  tripId: int
+  ### Encoded URI payload for QR rendering.
+  qrPayload: String
+  ### 6-character uppercase alphanumeric backup code.
+  shortCode: String
+  ### Current 30-second window index.
+  windowIndex: int
+  ### Seconds remaining until rotation.
+  secondsRemaining: int
+  ### True when trip is awaiting pickup and secret is active.
+  valid: bool
+  ### Helpful status or expiry note.
+  note: String

@@ -1,0 +1,11 @@
+### Response returned by logMaskedCallAttempt.
+class: MaskedCallResult
+fields:
+  ### True if masked proxy line is active.
+  allowed: bool
+  ### Virtual proxy number display.
+  proxyNumber: String
+  ### Clear demo disclaimer.
+  disclaimer: String
+  ### User-facing status message.
+  message: String
