@@ -1,0 +1,23 @@
+### Groups a rider's simultaneous ride requests to one or more drivers.
+class: RideRequestBatch
+table: ride_request_batch
+fields:
+  ### Rider user id.
+  riderUserId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Requested pickup stop.
+  fromStop: String
+  ### Requested drop stop.
+  toStop: String
+  ### Preferred pickup time in minutes from midnight.
+  preferredMinutes: int
+  ### Batch status: 'open', 'confirmed', or 'cancelled'.
+  status: String, default='open'
+  ### Winning RideRequest id once confirmed.
+  confirmedRequestId: int?
+  ### Created timestamp.
+  createdAt: DateTime, default=now
+  ### Last updated timestamp.
+  updatedAt: DateTime, default=now
+indexes:
+  ride_request_batch_rider_idx:
+    fields: riderUserId

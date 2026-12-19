@@ -11,6 +11,16 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
+import 'package:hopalong_client/src/protocol/bookings/driver_incoming_request_view.dart'
+    as _ij3d7mkg;
+import 'package:hopalong_client/src/protocol/bookings/driver_requests_snapshot.dart'
+    as _i4vmqjf3;
+import 'package:hopalong_client/src/protocol/bookings/funnel_update_view.dart'
+    as _i19jionq;
+import 'package:hopalong_client/src/protocol/bookings/ride_request.dart'
+    as _ik4lyffg;
+import 'package:hopalong_client/src/protocol/bookings/ride_request_target_input.dart'
+    as _ii73xzzi;
 import 'package:hopalong_client/src/protocol/greetings/greeting.dart'
     as _iju2bze7;
 import 'package:hopalong_client/src/protocol/rides/driver_route_view.dart'
@@ -367,6 +377,155 @@ class EndpointJwtRefresh extends _iacc.EndpointRefreshJwtTokens {
       );
 }
 
+/// Endpoint for Phase 4: Request Funnel, Live Streams, Atomic Seat Booking,
+/// Demo Response Simulation, and Safe Cancellation.
+/// {@category Endpoint}
+class EndpointBooking extends _isc.EndpointRef {
+  EndpointBooking(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'booking';
+
+  /// Creates a `RideRequestBatch` and one `RideRequest` per target match,
+  /// skipping duplicate active requests for the same rider+route.
+  _ida.Future<_i19jionq.FunnelUpdateView> createRideRequests(
+    int riderUserId,
+    String fromStop,
+    String toStop,
+    int preferredMinutes,
+    List<_ii73xzzi.RideRequestTargetInput> targets,
+  ) => caller.callServerEndpoint<_i19jionq.FunnelUpdateView>(
+    'booking',
+    'createRideRequests',
+    {
+      'riderUserId': riderUserId,
+      'fromStop': fromStop,
+      'toStop': toStop,
+      'preferredMinutes': preferredMinutes,
+      'targets': targets,
+    },
+  );
+
+  /// Returns the latest `'open'` or `'confirmed'` `FunnelUpdateView` for a rider.
+  _ida.Future<_i19jionq.FunnelUpdateView?> getActiveRiderFunnel(
+    int riderUserId,
+  ) => caller.callServerEndpoint<_i19jionq.FunnelUpdateView?>(
+    'booking',
+    'getActiveRiderFunnel',
+    {'riderUserId': riderUserId},
+  );
+
+  /// Returns incoming requests (`sent`, `seen`, `accepted`, `confirmed`) for a driver.
+  _ida.Future<List<_ij3d7mkg.DriverIncomingRequestView>>
+  getDriverIncomingRequests(int driverUserId) =>
+      caller.callServerEndpoint<List<_ij3d7mkg.DriverIncomingRequestView>>(
+        'booking',
+        'getDriverIncomingRequests',
+        {'driverUserId': driverUserId},
+      );
+
+  /// Transitions a request from `'sent'` to `'seen'` and broadcasts live updates.
+  _ida.Future<_ik4lyffg.RideRequest> markRequestSeen(
+    int requestId,
+    int driverUserId,
+  ) => caller.callServerEndpoint<_ik4lyffg.RideRequest>(
+    'booking',
+    'markRequestSeen',
+    {
+      'requestId': requestId,
+      'driverUserId': driverUserId,
+    },
+  );
+
+  /// Driver responds with `'accept'` or `'decline'` to an incoming request.
+  _ida.Future<_ik4lyffg.RideRequest> respondToRideRequest(
+    int requestId,
+    int driverUserId,
+    String action,
+    String? note,
+  ) => caller.callServerEndpoint<_ik4lyffg.RideRequest>(
+    'booking',
+    'respondToRideRequest',
+    {
+      'requestId': requestId,
+      'driverUserId': driverUserId,
+      'action': action,
+      'note': note,
+    },
+  );
+
+  /// Clearly labeled hackathon demo helper: steps open `'sent'` / `'seen'`
+  /// requests in the batch to `'seen'` and `'accepted'`, leaving declined,
+  /// confirmed, auto_released, and cancelled rows untouched.
+  _ida.Future<_i19jionq.FunnelUpdateView> simulateDemoResponses(int batchId) =>
+      caller.callServerEndpoint<_i19jionq.FunnelUpdateView>(
+        'booking',
+        'simulateDemoResponses',
+        {'batchId': batchId},
+      );
+
+  /// Atomically confirms the rider's chosen accepted driver:
+  /// 1. Validates ownership & `'accepted'` status.
+  /// 2. Locks and checks `availableSeats >= 1` on ONLY `start..end` segments.
+  /// 3. Decrements `availableSeats` by 1 on those segments only (preserving relay seats).
+  /// 4. Creates an active `RelaySeatHold`.
+  /// 5. Marks chosen request & batch `'confirmed'`.
+  /// 6. Auto-releases all other non-terminal requests in the batch.
+  _ida.Future<_i19jionq.FunnelUpdateView> confirmDriverChoice(
+    int riderUserId,
+    int requestId,
+  ) => caller.callServerEndpoint<_i19jionq.FunnelUpdateView>(
+    'booking',
+    'confirmDriverChoice',
+    {
+      'riderUserId': riderUserId,
+      'requestId': requestId,
+    },
+  );
+
+  /// Safely cancels a confirmed booking, cancels the `RelaySeatHold`, and
+  /// restores `availableSeats` by 1 on ONLY the booked segments.
+  _ida.Future<_i19jionq.FunnelUpdateView> cancelConfirmedBooking(
+    int userId,
+    int requestId,
+  ) => caller.callServerEndpoint<_i19jionq.FunnelUpdateView>(
+    'booking',
+    'cancelConfirmedBooking',
+    {
+      'userId': userId,
+      'requestId': requestId,
+    },
+  );
+
+  /// Streams live `FunnelUpdateView` updates for a rider's request batch.
+  /// Always yields the latest DB state immediately on subscribe.
+  _ida.Stream<_i19jionq.FunnelUpdateView> watchFunnelUpdates(int batchId) =>
+      caller.callStreamingServerEndpoint<
+        _ida.Stream<_i19jionq.FunnelUpdateView>,
+        _i19jionq.FunnelUpdateView
+      >(
+        'booking',
+        'watchFunnelUpdates',
+        {'batchId': batchId},
+        {},
+      );
+
+  /// Streams live incoming request updates for a driver.
+  /// Always yields the latest DB state immediately on subscribe.
+  _ida.Stream<_i4vmqjf3.DriverRequestsSnapshot> watchDriverRequests(
+    int driverUserId,
+  ) =>
+      caller.callStreamingServerEndpoint<
+        _ida.Stream<_i4vmqjf3.DriverRequestsSnapshot>,
+        _i4vmqjf3.DriverRequestsSnapshot
+      >(
+        'booking',
+        'watchDriverRequests',
+        {'driverUserId': driverUserId},
+        {},
+      );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -720,6 +879,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointJwtRefresh jwtRefresh = EndpointJwtRefresh(this);
 
+  late final EndpointBooking booking = EndpointBooking(this);
+
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
   late final EndpointRide ride = EndpointRide(this);
@@ -732,6 +893,7 @@ class Client extends _isc.ServerpodClientShared {
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
+    'booking': booking,
     'greeting': greeting,
     'ride': ride,
     'appUser': appUser,

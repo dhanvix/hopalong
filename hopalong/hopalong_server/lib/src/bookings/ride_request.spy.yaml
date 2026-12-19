@@ -1,0 +1,51 @@
+### An individual ride request sent to a driver within a RideRequestBatch.
+class: RideRequest
+table: ride_request
+fields:
+  ### Linked RideRequestBatch id.
+  batchId: int, relation(parent=ride_request_batch, onDelete=Cascade)
+  ### Target OfferedRoute id.
+  routeId: int, relation(parent=offered_route, onDelete=Cascade)
+  ### Driver user id.
+  driverUserId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Rider user id.
+  riderUserId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Match tier: 'direct_overlap' or 'smart_meet_point'.
+  matchTier: String
+  ### Boarding stop name.
+  pickupStop: String
+  ### Drop stop name.
+  dropStop: String
+  ### First requested segment index (inclusive).
+  startSegmentIndex: int
+  ### Last requested segment index (inclusive).
+  endSegmentIndex: int
+  ### Formatted pickup ETA (e.g. '08:38').
+  pickupTimeLabel: String
+  ### Non-commercial fuel-share fare estimate (INR).
+  estimatedFare: double
+  ### Optional meet-point note for Tier 2 suggestions.
+  meetPointNote: String?
+  ### Rule-based acceptance probability estimate (25-95).
+  acceptanceProbability: int
+  ### Acceptance bucket: 'High', 'Good', or 'Low'.
+  acceptanceLabel: String
+  ### Short plain-English reason for the estimate.
+  acceptanceReason: String
+  ### Status: 'sent', 'seen', 'accepted', 'declined', 'confirmed', 'auto_released', or 'cancelled'.
+  status: String, default='sent'
+  ### Optional short note from the driver.
+  driverNote: String?
+  ### Linked RelaySeatHold id created upon confirmation.
+  relaySeatHoldId: int?
+  ### Created timestamp.
+  createdAt: DateTime, default=now
+  ### Last updated timestamp.
+  updatedAt: DateTime, default=now
+indexes:
+  ride_request_batch_idx:
+    fields: batchId
+  ride_request_driver_idx:
+    fields: driverUserId
+  ride_request_rider_idx:
+    fields: riderUserId

@@ -33,3 +33,13 @@ fields:
   availableSeats: int
   ### Whether the driver is eligible for Women-Only filtering.
   driverIsWomen: bool, default=false
+  ### First matched segment index (inclusive).
+  startSegmentIndex: int, default=0
+  ### Last matched segment index (inclusive).
+  endSegmentIndex: int, default=0
+  ### Rule-based acceptance probability estimate (25-95).
+  acceptanceProbability: int, default=70
+  ### Acceptance label: 'High', 'Good', or 'Low'.
+  acceptanceLabel: String, default='Good'
+  ### Short plain-English reason for the estimate.
+  acceptanceReason: String, default='Verified route match'

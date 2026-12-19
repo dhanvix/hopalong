@@ -1,0 +1,15 @@
+### Live view of a rider's request batch and all driver responses.
+class: FunnelUpdateView
+fields:
+  ### Request batch metadata.
+  batch: RideRequestBatch
+  ### Enriched request items with driver info and document badges.
+  requests: List<FunnelRequestItemView>
+  ### Count of requests currently in 'sent' status.
+  sentCount: int
+  ### Count of requests currently in 'seen' status.
+  seenCount: int
+  ### Count of requests currently in 'accepted' or 'confirmed' status.
+  acceptedCount: int
+  ### Count of requests currently in 'declined' status.
+  declinedCount: int

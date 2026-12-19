@@ -36,8 +36,18 @@ abstract class RideMatchItem
     this.meetPointMinutes,
     required this.availableSeats,
     bool? driverIsWomen,
+    int? startSegmentIndex,
+    int? endSegmentIndex,
+    int? acceptanceProbability,
+    String? acceptanceLabel,
+    String? acceptanceReason,
   }) : isRelaySeat = isRelaySeat ?? false,
-       driverIsWomen = driverIsWomen ?? false;
+       driverIsWomen = driverIsWomen ?? false,
+       startSegmentIndex = startSegmentIndex ?? 0,
+       endSegmentIndex = endSegmentIndex ?? 0,
+       acceptanceProbability = acceptanceProbability ?? 70,
+       acceptanceLabel = acceptanceLabel ?? 'Good',
+       acceptanceReason = acceptanceReason ?? 'Verified route match';
 
   factory RideMatchItem({
     required String matchTier,
@@ -56,6 +66,11 @@ abstract class RideMatchItem
     int? meetPointMinutes,
     required int availableSeats,
     bool? driverIsWomen,
+    int? startSegmentIndex,
+    int? endSegmentIndex,
+    int? acceptanceProbability,
+    String? acceptanceLabel,
+    String? acceptanceReason,
   }) = _RideMatchItemImpl;
 
   factory RideMatchItem.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -89,6 +104,11 @@ abstract class RideMatchItem
       driverIsWomen: jsonSerialization['driverIsWomen'] == null
           ? null
           : _isc.BoolJsonExtension.fromJson(jsonSerialization['driverIsWomen']),
+      startSegmentIndex: jsonSerialization['startSegmentIndex'] as int?,
+      endSegmentIndex: jsonSerialization['endSegmentIndex'] as int?,
+      acceptanceProbability: jsonSerialization['acceptanceProbability'] as int?,
+      acceptanceLabel: jsonSerialization['acceptanceLabel'] as String?,
+      acceptanceReason: jsonSerialization['acceptanceReason'] as String?,
     );
   }
 
@@ -140,6 +160,21 @@ abstract class RideMatchItem
   /// Whether the driver is eligible for Women-Only filtering.
   bool driverIsWomen;
 
+  /// First matched segment index (inclusive).
+  int startSegmentIndex;
+
+  /// Last matched segment index (inclusive).
+  int endSegmentIndex;
+
+  /// Rule-based acceptance probability estimate (25-95).
+  int acceptanceProbability;
+
+  /// Acceptance label: 'High', 'Good', or 'Low'.
+  String acceptanceLabel;
+
+  /// Short plain-English reason for the estimate.
+  String acceptanceReason;
+
   /// Returns a shallow copy of this [RideMatchItem]
   /// with some or all fields replaced by the given arguments.
   @_isc.useResult
@@ -160,6 +195,11 @@ abstract class RideMatchItem
     int? meetPointMinutes,
     int? availableSeats,
     bool? driverIsWomen,
+    int? startSegmentIndex,
+    int? endSegmentIndex,
+    int? acceptanceProbability,
+    String? acceptanceLabel,
+    String? acceptanceReason,
   });
   @override
   Map<String, dynamic> toJson() {
@@ -181,6 +221,11 @@ abstract class RideMatchItem
       if (meetPointMinutes != null) 'meetPointMinutes': meetPointMinutes,
       'availableSeats': availableSeats,
       'driverIsWomen': driverIsWomen,
+      'startSegmentIndex': startSegmentIndex,
+      'endSegmentIndex': endSegmentIndex,
+      'acceptanceProbability': acceptanceProbability,
+      'acceptanceLabel': acceptanceLabel,
+      'acceptanceReason': acceptanceReason,
     };
   }
 
@@ -204,6 +249,11 @@ abstract class RideMatchItem
       if (meetPointMinutes != null) 'meetPointMinutes': meetPointMinutes,
       'availableSeats': availableSeats,
       'driverIsWomen': driverIsWomen,
+      'startSegmentIndex': startSegmentIndex,
+      'endSegmentIndex': endSegmentIndex,
+      'acceptanceProbability': acceptanceProbability,
+      'acceptanceLabel': acceptanceLabel,
+      'acceptanceReason': acceptanceReason,
     };
   }
 
@@ -233,6 +283,11 @@ class _RideMatchItemImpl extends RideMatchItem {
     int? meetPointMinutes,
     required int availableSeats,
     bool? driverIsWomen,
+    int? startSegmentIndex,
+    int? endSegmentIndex,
+    int? acceptanceProbability,
+    String? acceptanceLabel,
+    String? acceptanceReason,
   }) : super._(
          matchTier: matchTier,
          route: route,
@@ -250,6 +305,11 @@ class _RideMatchItemImpl extends RideMatchItem {
          meetPointMinutes: meetPointMinutes,
          availableSeats: availableSeats,
          driverIsWomen: driverIsWomen,
+         startSegmentIndex: startSegmentIndex,
+         endSegmentIndex: endSegmentIndex,
+         acceptanceProbability: acceptanceProbability,
+         acceptanceLabel: acceptanceLabel,
+         acceptanceReason: acceptanceReason,
        );
 
   /// Returns a shallow copy of this [RideMatchItem]
@@ -273,6 +333,11 @@ class _RideMatchItemImpl extends RideMatchItem {
     Object? meetPointMinutes = _Undefined,
     int? availableSeats,
     bool? driverIsWomen,
+    int? startSegmentIndex,
+    int? endSegmentIndex,
+    int? acceptanceProbability,
+    String? acceptanceLabel,
+    String? acceptanceReason,
   }) {
     return RideMatchItem(
       matchTier: matchTier ?? this.matchTier,
@@ -296,6 +361,12 @@ class _RideMatchItemImpl extends RideMatchItem {
           : this.meetPointMinutes,
       availableSeats: availableSeats ?? this.availableSeats,
       driverIsWomen: driverIsWomen ?? this.driverIsWomen,
+      startSegmentIndex: startSegmentIndex ?? this.startSegmentIndex,
+      endSegmentIndex: endSegmentIndex ?? this.endSegmentIndex,
+      acceptanceProbability:
+          acceptanceProbability ?? this.acceptanceProbability,
+      acceptanceLabel: acceptanceLabel ?? this.acceptanceLabel,
+      acceptanceReason: acceptanceReason ?? this.acceptanceReason,
     );
   }
 }

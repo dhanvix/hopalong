@@ -11,6 +11,10 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:hopalong_server/src/generated/bookings/driver_incoming_request_view.dart'
+    as _iz0q75uf;
+import 'package:hopalong_server/src/generated/bookings/ride_request_target_input.dart'
+    as _i8yrj6o4;
 import 'package:hopalong_server/src/generated/rides/driver_route_view.dart'
     as _i2pe7btr;
 import 'package:hopalong_server/src/generated/rides/route_stop.dart'
@@ -22,6 +26,13 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
+import 'bookings/driver_incoming_request_view.dart' as _in9pa99p;
+import 'bookings/driver_requests_snapshot.dart' as _izui0z8t;
+import 'bookings/funnel_request_item_view.dart' as _iinxgpe4;
+import 'bookings/funnel_update_view.dart' as _ihu34pe1;
+import 'bookings/ride_request.dart' as _ibkuwmgx;
+import 'bookings/ride_request_batch.dart' as _itixp0ed;
+import 'bookings/ride_request_target_input.dart' as _io305cse;
 import 'greetings/greeting.dart' as _izw8z7ou;
 import 'rides/driver_route_view.dart' as _i4iguv6r;
 import 'rides/match_search_result.dart' as _i3rzaa82;
@@ -41,6 +52,13 @@ import 'users/otp_session.dart' as _i90lu3vu;
 import 'users/user_trust_profile.dart' as _inoib9gs;
 import 'users/verification_exception.dart' as _ir3401rk;
 import 'users/verification_record.dart' as _iimqsqho;
+export 'bookings/driver_incoming_request_view.dart';
+export 'bookings/driver_requests_snapshot.dart';
+export 'bookings/funnel_request_item_view.dart';
+export 'bookings/funnel_update_view.dart';
+export 'bookings/ride_request.dart';
+export 'bookings/ride_request_batch.dart';
+export 'bookings/ride_request_target_input.dart';
 export 'greetings/greeting.dart';
 export 'rides/driver_route_view.dart';
 export 'rides/match_search_result.dart';
@@ -74,6 +92,13 @@ class Protocol extends _is.DatabaseSerializationManager
       _is.ProtocolDeserialization.cached(
         this,
         types: const [
+          _is.getType<_in9pa99p.DriverIncomingRequestView>,
+          _is.getType<_izui0z8t.DriverRequestsSnapshot>,
+          _is.getType<_iinxgpe4.FunnelRequestItemView>,
+          _is.getType<_ihu34pe1.FunnelUpdateView>,
+          _is.getType<_ibkuwmgx.RideRequest>,
+          _is.getType<_itixp0ed.RideRequestBatch>,
+          _is.getType<_io305cse.RideRequestTargetInput>,
           _is.getType<_izw8z7ou.Greeting>,
           _is.getType<_i4iguv6r.DriverRouteView>,
           _is.getType<_i3rzaa82.MatchSearchResult>,
@@ -93,6 +118,13 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_inoib9gs.UserTrustProfile>,
           _is.getType<_ir3401rk.VerificationException>,
           _is.getType<_iimqsqho.VerificationRecord>,
+          _is.getType<_in9pa99p.DriverIncomingRequestView?>,
+          _is.getType<_izui0z8t.DriverRequestsSnapshot?>,
+          _is.getType<_iinxgpe4.FunnelRequestItemView?>,
+          _is.getType<_ihu34pe1.FunnelUpdateView?>,
+          _is.getType<_ibkuwmgx.RideRequest?>,
+          _is.getType<_itixp0ed.RideRequestBatch?>,
+          _is.getType<_io305cse.RideRequestTargetInput?>,
           _is.getType<_izw8z7ou.Greeting?>,
           _is.getType<_i4iguv6r.DriverRouteView?>,
           _is.getType<_i3rzaa82.MatchSearchResult?>,
@@ -112,10 +144,14 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_inoib9gs.UserTrustProfile?>,
           _is.getType<_ir3401rk.VerificationException?>,
           _is.getType<_iimqsqho.VerificationRecord?>,
+          _is.getType<List<_idk4o8fw.DocumentBadgeItem>>,
+          _is.getType<List<_in9pa99p.DriverIncomingRequestView>>,
+          _is.getType<List<_iinxgpe4.FunnelRequestItemView>>,
           _is.getType<List<_ir40jvm9.SegmentDisplayInfo>>,
           _is.getType<List<_ia6gjjqz.RideMatchItem>>,
-          _is.getType<List<_idk4o8fw.DocumentBadgeItem>>,
           _is.getType<List<String>>,
+          _is.getType<List<_i8yrj6o4.RideRequestTargetInput>>,
+          _is.getType<List<_iz0q75uf.DriverIncomingRequestView>>,
           _is.getType<List<_i2fa2g0r.RouteStop>>,
           _is.getType<List<_i2pe7btr.DriverRouteView>>,
           _is.getType<List<String>>,
@@ -127,6 +163,13 @@ class Protocol extends _is.DatabaseSerializationManager
           _isp.Protocol.new,
         ],
         classNames: const [
+          'DriverIncomingRequestView',
+          'DriverRequestsSnapshot',
+          'FunnelRequestItemView',
+          'FunnelUpdateView',
+          'RideRequest',
+          'RideRequestBatch',
+          'RideRequestTargetInput',
           'Greeting',
           'DriverRouteView',
           'MatchSearchResult',
@@ -650,6 +693,322 @@ class Protocol extends _is.DatabaseSerializationManager
       managed: true,
     ),
     _isp.TableDefinition(
+      name: 'ride_request',
+      dartName: 'RideRequest',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'batchId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'routeId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'driverUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'riderUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'matchTier',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'pickupStop',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'dropStop',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'startSegmentIndex',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'endSegmentIndex',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'pickupTimeLabel',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'estimatedFare',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'meetPointNote',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'acceptanceProbability',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'acceptanceLabel',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'acceptanceReason',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'sent\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'driverNote',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'relaySeatHoldId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+        _isp.ColumnDefinition(
+          name: 'updatedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'ride_request_fk_0',
+          columns: ['batchId'],
+          referenceTable: 'ride_request_batch',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'ride_request_fk_1',
+          columns: ['routeId'],
+          referenceTable: 'offered_route',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'ride_request_fk_2',
+          columns: ['driverUserId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'ride_request_fk_3',
+          columns: ['riderUserId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'ride_request_batch_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'batchId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'ride_request_driver_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'driverUserId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'ride_request_rider_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'riderUserId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'ride_request_batch',
+      dartName: 'RideRequestBatch',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'riderUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'fromStop',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'toStop',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'preferredMinutes',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'open\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'confirmedRequestId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+        _isp.ColumnDefinition(
+          name: 'updatedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'ride_request_batch_fk_0',
+          columns: ['riderUserId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'ride_request_batch_rider_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'riderUserId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
       name: 'route_segment',
       dartName: 'RouteSegment',
       schema: 'public',
@@ -989,6 +1348,27 @@ class Protocol extends _is.DatabaseSerializationManager
       }
     }
 
+    if (t == _in9pa99p.DriverIncomingRequestView) {
+      return _in9pa99p.DriverIncomingRequestView.fromJson(data) as T;
+    }
+    if (t == _izui0z8t.DriverRequestsSnapshot) {
+      return _izui0z8t.DriverRequestsSnapshot.fromJson(data) as T;
+    }
+    if (t == _iinxgpe4.FunnelRequestItemView) {
+      return _iinxgpe4.FunnelRequestItemView.fromJson(data) as T;
+    }
+    if (t == _ihu34pe1.FunnelUpdateView) {
+      return _ihu34pe1.FunnelUpdateView.fromJson(data) as T;
+    }
+    if (t == _ibkuwmgx.RideRequest) {
+      return _ibkuwmgx.RideRequest.fromJson(data) as T;
+    }
+    if (t == _itixp0ed.RideRequestBatch) {
+      return _itixp0ed.RideRequestBatch.fromJson(data) as T;
+    }
+    if (t == _io305cse.RideRequestTargetInput) {
+      return _io305cse.RideRequestTargetInput.fromJson(data) as T;
+    }
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
@@ -1045,6 +1425,41 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _iimqsqho.VerificationRecord) {
       return _iimqsqho.VerificationRecord.fromJson(data) as T;
+    }
+    if (t == _is.getType<_in9pa99p.DriverIncomingRequestView?>()) {
+      return (data != null
+              ? _in9pa99p.DriverIncomingRequestView.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_izui0z8t.DriverRequestsSnapshot?>()) {
+      return (data != null
+              ? _izui0z8t.DriverRequestsSnapshot.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_iinxgpe4.FunnelRequestItemView?>()) {
+      return (data != null
+              ? _iinxgpe4.FunnelRequestItemView.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_ihu34pe1.FunnelUpdateView?>()) {
+      return (data != null ? _ihu34pe1.FunnelUpdateView.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ibkuwmgx.RideRequest?>()) {
+      return (data != null ? _ibkuwmgx.RideRequest.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_itixp0ed.RideRequestBatch?>()) {
+      return (data != null ? _itixp0ed.RideRequestBatch.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_io305cse.RideRequestTargetInput?>()) {
+      return (data != null
+              ? _io305cse.RideRequestTargetInput.fromJson(data)
+              : null)
+          as T;
     }
     if (t == _is.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
@@ -1120,6 +1535,24 @@ class Protocol extends _is.DatabaseSerializationManager
       return (data != null ? _iimqsqho.VerificationRecord.fromJson(data) : null)
           as T;
     }
+    if (t == List<_idk4o8fw.DocumentBadgeItem>) {
+      return (data as List)
+              .map((e) => deserialize<_idk4o8fw.DocumentBadgeItem>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_in9pa99p.DriverIncomingRequestView>) {
+      return (data as List)
+              .map((e) => deserialize<_in9pa99p.DriverIncomingRequestView>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_iinxgpe4.FunnelRequestItemView>) {
+      return (data as List)
+              .map((e) => deserialize<_iinxgpe4.FunnelRequestItemView>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_ir40jvm9.SegmentDisplayInfo>) {
       return (data as List)
               .map((e) => deserialize<_ir40jvm9.SegmentDisplayInfo>(e))
@@ -1132,14 +1565,20 @@ class Protocol extends _is.DatabaseSerializationManager
               .toList()
           as T;
     }
-    if (t == List<_idk4o8fw.DocumentBadgeItem>) {
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
+    if (t == List<_i8yrj6o4.RideRequestTargetInput>) {
       return (data as List)
-              .map((e) => deserialize<_idk4o8fw.DocumentBadgeItem>(e))
+              .map((e) => deserialize<_i8yrj6o4.RideRequestTargetInput>(e))
               .toList()
           as T;
     }
-    if (t == List<String>) {
-      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    if (t == List<_iz0q75uf.DriverIncomingRequestView>) {
+      return (data as List)
+              .map((e) => deserialize<_iz0q75uf.DriverIncomingRequestView>(e))
+              .toList()
+          as T;
     }
     if (t == List<_i2fa2g0r.RouteStop>) {
       return (data as List)
@@ -1177,6 +1616,13 @@ class Protocol extends _is.DatabaseSerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _in9pa99p.DriverIncomingRequestView => 'DriverIncomingRequestView',
+      _izui0z8t.DriverRequestsSnapshot => 'DriverRequestsSnapshot',
+      _iinxgpe4.FunnelRequestItemView => 'FunnelRequestItemView',
+      _ihu34pe1.FunnelUpdateView => 'FunnelUpdateView',
+      _ibkuwmgx.RideRequest => 'RideRequest',
+      _itixp0ed.RideRequestBatch => 'RideRequestBatch',
+      _io305cse.RideRequestTargetInput => 'RideRequestTargetInput',
       _izw8z7ou.Greeting => 'Greeting',
       _i4iguv6r.DriverRouteView => 'DriverRouteView',
       _i3rzaa82.MatchSearchResult => 'MatchSearchResult',
@@ -1210,6 +1656,20 @@ class Protocol extends _is.DatabaseSerializationManager
     }
 
     switch (data) {
+      case _in9pa99p.DriverIncomingRequestView():
+        return 'DriverIncomingRequestView';
+      case _izui0z8t.DriverRequestsSnapshot():
+        return 'DriverRequestsSnapshot';
+      case _iinxgpe4.FunnelRequestItemView():
+        return 'FunnelRequestItemView';
+      case _ihu34pe1.FunnelUpdateView():
+        return 'FunnelUpdateView';
+      case _ibkuwmgx.RideRequest():
+        return 'RideRequest';
+      case _itixp0ed.RideRequestBatch():
+        return 'RideRequestBatch';
+      case _io305cse.RideRequestTargetInput():
+        return 'RideRequestTargetInput';
       case _izw8z7ou.Greeting():
         return 'Greeting';
       case _i4iguv6r.DriverRouteView():
@@ -1273,6 +1733,27 @@ class Protocol extends _is.DatabaseSerializationManager
     var dataClassName = data['className'];
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
+    }
+    if (dataClassName == 'DriverIncomingRequestView') {
+      return deserialize<_in9pa99p.DriverIncomingRequestView>(data['data']);
+    }
+    if (dataClassName == 'DriverRequestsSnapshot') {
+      return deserialize<_izui0z8t.DriverRequestsSnapshot>(data['data']);
+    }
+    if (dataClassName == 'FunnelRequestItemView') {
+      return deserialize<_iinxgpe4.FunnelRequestItemView>(data['data']);
+    }
+    if (dataClassName == 'FunnelUpdateView') {
+      return deserialize<_ihu34pe1.FunnelUpdateView>(data['data']);
+    }
+    if (dataClassName == 'RideRequest') {
+      return deserialize<_ibkuwmgx.RideRequest>(data['data']);
+    }
+    if (dataClassName == 'RideRequestBatch') {
+      return deserialize<_itixp0ed.RideRequestBatch>(data['data']);
+    }
+    if (dataClassName == 'RideRequestTargetInput') {
+      return deserialize<_io305cse.RideRequestTargetInput>(data['data']);
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
@@ -1378,6 +1859,10 @@ class Protocol extends _is.DatabaseSerializationManager
       }
     }
     switch (t) {
+      case _ibkuwmgx.RideRequest:
+        return _ibkuwmgx.RideRequest.t;
+      case _itixp0ed.RideRequestBatch:
+        return _itixp0ed.RideRequestBatch.t;
       case _i1r6ffr6.OfferedRoute:
         return _i1r6ffr6.OfferedRoute.t;
       case _iefp6b0w.RecurringRidePlan:

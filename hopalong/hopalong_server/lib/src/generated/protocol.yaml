@@ -13,6 +13,17 @@ emailIdp:
   - hasAccount:
 jwtRefresh:
   - refreshAccessToken:
+booking:
+  - createRideRequests:
+  - getActiveRiderFunnel:
+  - getDriverIncomingRequests:
+  - markRequestSeen:
+  - respondToRideRequest:
+  - simulateDemoResponses:
+  - confirmDriverChoice:
+  - cancelConfirmedBooking:
+  - watchFunnelUpdates:
+  - watchDriverRequests:
 greeting:
   - hello:
 ride:

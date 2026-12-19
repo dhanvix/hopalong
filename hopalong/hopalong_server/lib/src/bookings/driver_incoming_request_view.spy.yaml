@@ -1,0 +1,15 @@
+### Incoming request card payload for the Drive tab.
+class: DriverIncomingRequestView
+fields:
+  ### Underlying RideRequest row.
+  request: RideRequest
+  ### Rider user info.
+  rider: AppUser
+  ### Exact verified or submitted document badges for the rider.
+  riderDocuments: List<DocumentBadgeItem>
+  ### Optional relay note if the seat was used before or after this slice.
+  relayNote: String?
+  ### Route title (e.g. Secunderabad -> MRCET).
+  routeTitle: String
+  ### Vehicle type: 'car' or 'bike'.
+  vehicleType: String

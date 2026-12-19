@@ -1,0 +1,27 @@
+### Target match input when creating one or more ride requests.
+class: RideRequestTargetInput
+fields:
+  ### Target OfferedRoute id.
+  routeId: int
+  ### Match tier: 'direct_overlap' or 'smart_meet_point'.
+  matchTier: String
+  ### Boarding stop name.
+  pickupStop: String
+  ### Drop stop name.
+  dropStop: String
+  ### First segment index (inclusive).
+  startSegmentIndex: int
+  ### Last segment index (inclusive).
+  endSegmentIndex: int
+  ### Formatted pickup ETA label.
+  pickupTimeLabel: String
+  ### Estimated fuel-share fare (INR).
+  estimatedFare: double
+  ### Optional meet-point note for Tier 2 suggestions.
+  meetPointNote: String?
+  ### Pre-computed acceptance probability estimate.
+  acceptanceProbability: int
+  ### Pre-computed acceptance label ('High', 'Good', 'Low').
+  acceptanceLabel: String
+  ### Pre-computed short plain-English reason.
+  acceptanceReason: String

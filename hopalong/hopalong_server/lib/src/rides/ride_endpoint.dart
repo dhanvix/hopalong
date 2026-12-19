@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:serverpod/serverpod.dart';
 
+import '../bookings/acceptance_probability.dart';
 import '../generated/protocol.dart';
 import '../users/trust_profile_helper.dart';
 import 'ride_catalog.dart';
@@ -530,6 +531,14 @@ class RideEndpoint extends Endpoint {
               relayNote = 'Handover at ${stopNames[dropIndex]}';
             }
 
+            final estimate = AcceptanceProbability.compute(
+              matchTier: 'direct_overlap',
+              timeDiffMinutes: timeDiff,
+              driver: driver,
+              verification: record,
+              availableSeats: minSeats,
+            );
+
             directMatches.add(
               RideMatchItem(
                 matchTier: 'direct_overlap',
@@ -546,6 +555,11 @@ class RideEndpoint extends Endpoint {
                 relayNote: relayNote,
                 availableSeats: minSeats,
                 driverIsWomen: driverIsWoman,
+                startSegmentIndex: boardIndex,
+                endSegmentIndex: dropIndex - 1,
+                acceptanceProbability: estimate.probability,
+                acceptanceLabel: estimate.label,
+                acceptanceReason: estimate.reason,
               ),
             );
             continue;
@@ -671,6 +685,14 @@ class RideEndpoint extends Endpoint {
                 updatedAt: DateTime.now().toUtc(),
               );
 
+          final estimate = AcceptanceProbability.compute(
+            matchTier: 'smart_meet_point',
+            timeDiffMinutes: (stopMinutes[bestIndex] - preferredMinutes).abs(),
+            driver: driver,
+            verification: record,
+            availableSeats: minSeats,
+          );
+
           meetPointMatches.add(
             RideMatchItem(
               matchTier: 'smart_meet_point',
@@ -696,6 +718,11 @@ class RideEndpoint extends Endpoint {
               meetPointMinutes: meetMins,
               availableSeats: minSeats,
               driverIsWomen: driverIsWoman,
+              startSegmentIndex: bestIndex,
+              endSegmentIndex: dropIndex - 1,
+              acceptanceProbability: estimate.probability,
+              acceptanceLabel: estimate.label,
+              acceptanceReason: estimate.reason,
             ),
           );
         }

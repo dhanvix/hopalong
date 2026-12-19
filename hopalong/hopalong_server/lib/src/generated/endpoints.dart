@@ -10,6 +10,8 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:hopalong_server/src/generated/bookings/ride_request_target_input.dart'
+    as _i8yrj6o4;
 import 'package:serverpod/serverpod.dart' as _is;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
@@ -17,6 +19,7 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
+import '../bookings/booking_endpoint.dart' as _i7f5j1eo;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 import '../rides/ride_endpoint.dart' as _i0vzvy2z;
 import '../users/app_user_endpoint.dart' as _ijbr3hgg;
@@ -44,6 +47,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'jwtRefresh',
+          null,
+        ),
+      'booking': _i7f5j1eo.BookingEndpoint()
+        ..initialize(
+          server,
+          'booking',
           null,
         ),
       'greeting': _il624ik7.GreetingEndpoint()
@@ -356,6 +365,268 @@ class Endpoints extends _is.EndpointDispatch {
                         session,
                         refreshToken: params['refreshToken'],
                       ),
+        ),
+      },
+    );
+    connectors['booking'] = _is.EndpointConnector(
+      name: 'booking',
+      endpoint: endpoints['booking']!,
+      methodConnectors: {
+        'createRideRequests': _is.MethodConnector(
+          name: 'createRideRequests',
+          params: {
+            'riderUserId': _is.ParameterDescription(
+              name: 'riderUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'fromStop': _is.ParameterDescription(
+              name: 'fromStop',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'toStop': _is.ParameterDescription(
+              name: 'toStop',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'preferredMinutes': _is.ParameterDescription(
+              name: 'preferredMinutes',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'targets': _is.ParameterDescription(
+              name: 'targets',
+              type: _is.getType<List<_i8yrj6o4.RideRequestTargetInput>>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['booking'] as _i7f5j1eo.BookingEndpoint)
+                  .createRideRequests(
+                    session,
+                    params['riderUserId'],
+                    params['fromStop'],
+                    params['toStop'],
+                    params['preferredMinutes'],
+                    params['targets'],
+                  ),
+        ),
+        'getActiveRiderFunnel': _is.MethodConnector(
+          name: 'getActiveRiderFunnel',
+          params: {
+            'riderUserId': _is.ParameterDescription(
+              name: 'riderUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['booking'] as _i7f5j1eo.BookingEndpoint)
+                  .getActiveRiderFunnel(
+                    session,
+                    params['riderUserId'],
+                  ),
+        ),
+        'getDriverIncomingRequests': _is.MethodConnector(
+          name: 'getDriverIncomingRequests',
+          params: {
+            'driverUserId': _is.ParameterDescription(
+              name: 'driverUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['booking'] as _i7f5j1eo.BookingEndpoint)
+                  .getDriverIncomingRequests(
+                    session,
+                    params['driverUserId'],
+                  ),
+        ),
+        'markRequestSeen': _is.MethodConnector(
+          name: 'markRequestSeen',
+          params: {
+            'requestId': _is.ParameterDescription(
+              name: 'requestId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'driverUserId': _is.ParameterDescription(
+              name: 'driverUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['booking'] as _i7f5j1eo.BookingEndpoint)
+                  .markRequestSeen(
+                    session,
+                    params['requestId'],
+                    params['driverUserId'],
+                  ),
+        ),
+        'respondToRideRequest': _is.MethodConnector(
+          name: 'respondToRideRequest',
+          params: {
+            'requestId': _is.ParameterDescription(
+              name: 'requestId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'driverUserId': _is.ParameterDescription(
+              name: 'driverUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'action': _is.ParameterDescription(
+              name: 'action',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'note': _is.ParameterDescription(
+              name: 'note',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['booking'] as _i7f5j1eo.BookingEndpoint)
+                  .respondToRideRequest(
+                    session,
+                    params['requestId'],
+                    params['driverUserId'],
+                    params['action'],
+                    params['note'],
+                  ),
+        ),
+        'simulateDemoResponses': _is.MethodConnector(
+          name: 'simulateDemoResponses',
+          params: {
+            'batchId': _is.ParameterDescription(
+              name: 'batchId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['booking'] as _i7f5j1eo.BookingEndpoint)
+                  .simulateDemoResponses(
+                    session,
+                    params['batchId'],
+                  ),
+        ),
+        'confirmDriverChoice': _is.MethodConnector(
+          name: 'confirmDriverChoice',
+          params: {
+            'riderUserId': _is.ParameterDescription(
+              name: 'riderUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'requestId': _is.ParameterDescription(
+              name: 'requestId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['booking'] as _i7f5j1eo.BookingEndpoint)
+                  .confirmDriverChoice(
+                    session,
+                    params['riderUserId'],
+                    params['requestId'],
+                  ),
+        ),
+        'cancelConfirmedBooking': _is.MethodConnector(
+          name: 'cancelConfirmedBooking',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'requestId': _is.ParameterDescription(
+              name: 'requestId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['booking'] as _i7f5j1eo.BookingEndpoint)
+                  .cancelConfirmedBooking(
+                    session,
+                    params['userId'],
+                    params['requestId'],
+                  ),
+        ),
+        'watchFunnelUpdates': _is.MethodStreamConnector(
+          name: 'watchFunnelUpdates',
+          params: {
+            'batchId': _is.ParameterDescription(
+              name: 'batchId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          streamParams: {},
+          returnType: _is.MethodStreamReturnType.streamType,
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+                Map<String, Stream> streamParams,
+              ) => (endpoints['booking'] as _i7f5j1eo.BookingEndpoint)
+                  .watchFunnelUpdates(
+                    session,
+                    params['batchId'],
+                  ),
+        ),
+        'watchDriverRequests': _is.MethodStreamConnector(
+          name: 'watchDriverRequests',
+          params: {
+            'driverUserId': _is.ParameterDescription(
+              name: 'driverUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          streamParams: {},
+          returnType: _is.MethodStreamReturnType.streamType,
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+                Map<String, Stream> streamParams,
+              ) => (endpoints['booking'] as _i7f5j1eo.BookingEndpoint)
+                  .watchDriverRequests(
+                    session,
+                    params['driverUserId'],
+                  ),
         ),
       },
     );

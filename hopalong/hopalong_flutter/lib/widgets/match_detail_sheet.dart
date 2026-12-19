@@ -7,21 +7,26 @@ import '../theme/milkar_theme.dart';
 import 'document_badge_chip.dart';
 import 'milkar_card.dart';
 
-/// Calm bottom sheet displaying full match details and all exact verified /
-/// submitted document badges (ready for Phase 4 Request Funnel).
+/// Calm bottom sheet displaying full match details, acceptance estimate,
+/// exact verified/submitted document badges, and optional Request Seat CTA.
 class MatchDetailSheet extends StatelessWidget {
   const MatchDetailSheet({
     super.key,
     required this.match,
+    this.onRequestSeat,
+    this.isRequesting = false,
   });
 
   final RideMatchItem match;
+  final VoidCallback? onRequestSeat;
+  final bool isRequesting;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final isMeetPoint = match.matchTier == 'smart_meet_point';
     final vehicleLabel = match.route.vehicleType == 'bike' ? 'Bike' : 'Car';
+    final isHigh = match.acceptanceLabel == 'High';
 
     return SafeArea(
       child: SingleChildScrollView(
@@ -77,7 +82,47 @@ class MatchDetailSheet extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 16),
+
+            // Acceptance probability card
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              decoration: BoxDecoration(
+                color: isHigh
+                    ? MilkarColors.mint.withValues(alpha: 0.7)
+                    : MilkarColors.warning.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: isHigh
+                      ? MilkarColors.primary.withValues(alpha: 0.16)
+                      : MilkarColors.warning.withValues(alpha: 0.25),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Estimated acceptance: ${match.acceptanceProbability}% · ${match.acceptanceLabel}',
+                    style: textTheme.bodySmall?.copyWith(
+                      color: isHigh
+                          ? MilkarColors.primary
+                          : MilkarColors.warning,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    match.acceptanceReason,
+                    style: textTheme.bodySmall?.copyWith(
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 14),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(14),
@@ -147,17 +192,11 @@ class MatchDetailSheet extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 18),
-            Text(
-              'Documents & Checks',
-              style: textTheme.titleSmall,
-            ),
+            const SizedBox(height: 16),
+            Text('Documents & Checks', style: textTheme.titleSmall),
             const SizedBox(height: 10),
             if (match.documents.isEmpty)
-              Text(
-                'No documents submitted yet.',
-                style: textTheme.bodyMedium,
-              )
+              Text('No documents submitted yet.', style: textTheme.bodyMedium)
             else
               Wrap(
                 spacing: 8,
@@ -173,8 +212,19 @@ class MatchDetailSheet extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             ElevatedButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Close'),
+              onPressed: isRequesting
+                  ? null
+                  : (onRequestSeat != null
+                        ? () {
+                            Navigator.of(context).pop();
+                            onRequestSeat!();
+                          }
+                        : () => Navigator.of(context).pop()),
+              child: Text(
+                onRequestSeat != null
+                    ? (isRequesting ? 'Sending...' : 'Request Seat')
+                    : 'Close',
+              ),
             ),
           ],
         ),

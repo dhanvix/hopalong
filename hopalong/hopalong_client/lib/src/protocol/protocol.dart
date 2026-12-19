@@ -11,6 +11,10 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:hopalong_client/src/protocol/bookings/driver_incoming_request_view.dart'
+    as _ij3d7mkg;
+import 'package:hopalong_client/src/protocol/bookings/ride_request_target_input.dart'
+    as _ii73xzzi;
 import 'package:hopalong_client/src/protocol/rides/driver_route_view.dart'
     as _in5z45h5;
 import 'package:hopalong_client/src/protocol/rides/route_stop.dart'
@@ -21,6 +25,13 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'bookings/driver_incoming_request_view.dart' as _in9pa99p;
+import 'bookings/driver_requests_snapshot.dart' as _izui0z8t;
+import 'bookings/funnel_request_item_view.dart' as _iinxgpe4;
+import 'bookings/funnel_update_view.dart' as _ihu34pe1;
+import 'bookings/ride_request.dart' as _ibkuwmgx;
+import 'bookings/ride_request_batch.dart' as _itixp0ed;
+import 'bookings/ride_request_target_input.dart' as _io305cse;
 import 'greetings/greeting.dart' as _izw8z7ou;
 import 'rides/driver_route_view.dart' as _i4iguv6r;
 import 'rides/match_search_result.dart' as _i3rzaa82;
@@ -40,6 +51,13 @@ import 'users/otp_session.dart' as _i90lu3vu;
 import 'users/user_trust_profile.dart' as _inoib9gs;
 import 'users/verification_exception.dart' as _ir3401rk;
 import 'users/verification_record.dart' as _iimqsqho;
+export 'bookings/driver_incoming_request_view.dart';
+export 'bookings/driver_requests_snapshot.dart';
+export 'bookings/funnel_request_item_view.dart';
+export 'bookings/funnel_update_view.dart';
+export 'bookings/ride_request.dart';
+export 'bookings/ride_request_batch.dart';
+export 'bookings/ride_request_target_input.dart';
 export 'greetings/greeting.dart';
 export 'rides/driver_route_view.dart';
 export 'rides/match_search_result.dart';
@@ -74,6 +92,13 @@ class Protocol extends _isc.SerializationManager
       _isc.ProtocolDeserialization.cached(
         this,
         types: const [
+          _isc.getType<_in9pa99p.DriverIncomingRequestView>,
+          _isc.getType<_izui0z8t.DriverRequestsSnapshot>,
+          _isc.getType<_iinxgpe4.FunnelRequestItemView>,
+          _isc.getType<_ihu34pe1.FunnelUpdateView>,
+          _isc.getType<_ibkuwmgx.RideRequest>,
+          _isc.getType<_itixp0ed.RideRequestBatch>,
+          _isc.getType<_io305cse.RideRequestTargetInput>,
           _isc.getType<_izw8z7ou.Greeting>,
           _isc.getType<_i4iguv6r.DriverRouteView>,
           _isc.getType<_i3rzaa82.MatchSearchResult>,
@@ -93,6 +118,13 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_inoib9gs.UserTrustProfile>,
           _isc.getType<_ir3401rk.VerificationException>,
           _isc.getType<_iimqsqho.VerificationRecord>,
+          _isc.getType<_in9pa99p.DriverIncomingRequestView?>,
+          _isc.getType<_izui0z8t.DriverRequestsSnapshot?>,
+          _isc.getType<_iinxgpe4.FunnelRequestItemView?>,
+          _isc.getType<_ihu34pe1.FunnelUpdateView?>,
+          _isc.getType<_ibkuwmgx.RideRequest?>,
+          _isc.getType<_itixp0ed.RideRequestBatch?>,
+          _isc.getType<_io305cse.RideRequestTargetInput?>,
           _isc.getType<_izw8z7ou.Greeting?>,
           _isc.getType<_i4iguv6r.DriverRouteView?>,
           _isc.getType<_i3rzaa82.MatchSearchResult?>,
@@ -112,10 +144,14 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_inoib9gs.UserTrustProfile?>,
           _isc.getType<_ir3401rk.VerificationException?>,
           _isc.getType<_iimqsqho.VerificationRecord?>,
+          _isc.getType<List<_idk4o8fw.DocumentBadgeItem>>,
+          _isc.getType<List<_in9pa99p.DriverIncomingRequestView>>,
+          _isc.getType<List<_iinxgpe4.FunnelRequestItemView>>,
           _isc.getType<List<_ir40jvm9.SegmentDisplayInfo>>,
           _isc.getType<List<_ia6gjjqz.RideMatchItem>>,
-          _isc.getType<List<_idk4o8fw.DocumentBadgeItem>>,
           _isc.getType<List<String>>,
+          _isc.getType<List<_ii73xzzi.RideRequestTargetInput>>,
+          _isc.getType<List<_ij3d7mkg.DriverIncomingRequestView>>,
           _isc.getType<List<_icxlrkqn.RouteStop>>,
           _isc.getType<List<_in5z45h5.DriverRouteView>>,
           _isc.getType<List<String>>,
@@ -126,6 +162,13 @@ class Protocol extends _isc.SerializationManager
           _iacc.Protocol.new,
         ],
         classNames: const [
+          'DriverIncomingRequestView',
+          'DriverRequestsSnapshot',
+          'FunnelRequestItemView',
+          'FunnelUpdateView',
+          'RideRequest',
+          'RideRequestBatch',
+          'RideRequestTargetInput',
           'Greeting',
           'DriverRouteView',
           'MatchSearchResult',
@@ -172,6 +215,27 @@ class Protocol extends _isc.SerializationManager
       }
     }
 
+    if (t == _in9pa99p.DriverIncomingRequestView) {
+      return _in9pa99p.DriverIncomingRequestView.fromJson(data) as T;
+    }
+    if (t == _izui0z8t.DriverRequestsSnapshot) {
+      return _izui0z8t.DriverRequestsSnapshot.fromJson(data) as T;
+    }
+    if (t == _iinxgpe4.FunnelRequestItemView) {
+      return _iinxgpe4.FunnelRequestItemView.fromJson(data) as T;
+    }
+    if (t == _ihu34pe1.FunnelUpdateView) {
+      return _ihu34pe1.FunnelUpdateView.fromJson(data) as T;
+    }
+    if (t == _ibkuwmgx.RideRequest) {
+      return _ibkuwmgx.RideRequest.fromJson(data) as T;
+    }
+    if (t == _itixp0ed.RideRequestBatch) {
+      return _itixp0ed.RideRequestBatch.fromJson(data) as T;
+    }
+    if (t == _io305cse.RideRequestTargetInput) {
+      return _io305cse.RideRequestTargetInput.fromJson(data) as T;
+    }
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
@@ -228,6 +292,41 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _iimqsqho.VerificationRecord) {
       return _iimqsqho.VerificationRecord.fromJson(data) as T;
+    }
+    if (t == _isc.getType<_in9pa99p.DriverIncomingRequestView?>()) {
+      return (data != null
+              ? _in9pa99p.DriverIncomingRequestView.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_izui0z8t.DriverRequestsSnapshot?>()) {
+      return (data != null
+              ? _izui0z8t.DriverRequestsSnapshot.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_iinxgpe4.FunnelRequestItemView?>()) {
+      return (data != null
+              ? _iinxgpe4.FunnelRequestItemView.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_ihu34pe1.FunnelUpdateView?>()) {
+      return (data != null ? _ihu34pe1.FunnelUpdateView.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ibkuwmgx.RideRequest?>()) {
+      return (data != null ? _ibkuwmgx.RideRequest.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_itixp0ed.RideRequestBatch?>()) {
+      return (data != null ? _itixp0ed.RideRequestBatch.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_io305cse.RideRequestTargetInput?>()) {
+      return (data != null
+              ? _io305cse.RideRequestTargetInput.fromJson(data)
+              : null)
+          as T;
     }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
@@ -303,6 +402,24 @@ class Protocol extends _isc.SerializationManager
       return (data != null ? _iimqsqho.VerificationRecord.fromJson(data) : null)
           as T;
     }
+    if (t == List<_idk4o8fw.DocumentBadgeItem>) {
+      return (data as List)
+              .map((e) => deserialize<_idk4o8fw.DocumentBadgeItem>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_in9pa99p.DriverIncomingRequestView>) {
+      return (data as List)
+              .map((e) => deserialize<_in9pa99p.DriverIncomingRequestView>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_iinxgpe4.FunnelRequestItemView>) {
+      return (data as List)
+              .map((e) => deserialize<_iinxgpe4.FunnelRequestItemView>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_ir40jvm9.SegmentDisplayInfo>) {
       return (data as List)
               .map((e) => deserialize<_ir40jvm9.SegmentDisplayInfo>(e))
@@ -315,14 +432,20 @@ class Protocol extends _isc.SerializationManager
               .toList()
           as T;
     }
-    if (t == List<_idk4o8fw.DocumentBadgeItem>) {
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
+    if (t == List<_ii73xzzi.RideRequestTargetInput>) {
       return (data as List)
-              .map((e) => deserialize<_idk4o8fw.DocumentBadgeItem>(e))
+              .map((e) => deserialize<_ii73xzzi.RideRequestTargetInput>(e))
               .toList()
           as T;
     }
-    if (t == List<String>) {
-      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    if (t == List<_ij3d7mkg.DriverIncomingRequestView>) {
+      return (data as List)
+              .map((e) => deserialize<_ij3d7mkg.DriverIncomingRequestView>(e))
+              .toList()
+          as T;
     }
     if (t == List<_icxlrkqn.RouteStop>) {
       return (data as List)
@@ -360,6 +483,13 @@ class Protocol extends _isc.SerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _in9pa99p.DriverIncomingRequestView => 'DriverIncomingRequestView',
+      _izui0z8t.DriverRequestsSnapshot => 'DriverRequestsSnapshot',
+      _iinxgpe4.FunnelRequestItemView => 'FunnelRequestItemView',
+      _ihu34pe1.FunnelUpdateView => 'FunnelUpdateView',
+      _ibkuwmgx.RideRequest => 'RideRequest',
+      _itixp0ed.RideRequestBatch => 'RideRequestBatch',
+      _io305cse.RideRequestTargetInput => 'RideRequestTargetInput',
       _izw8z7ou.Greeting => 'Greeting',
       _i4iguv6r.DriverRouteView => 'DriverRouteView',
       _i3rzaa82.MatchSearchResult => 'MatchSearchResult',
@@ -393,6 +523,20 @@ class Protocol extends _isc.SerializationManager
     }
 
     switch (data) {
+      case _in9pa99p.DriverIncomingRequestView():
+        return 'DriverIncomingRequestView';
+      case _izui0z8t.DriverRequestsSnapshot():
+        return 'DriverRequestsSnapshot';
+      case _iinxgpe4.FunnelRequestItemView():
+        return 'FunnelRequestItemView';
+      case _ihu34pe1.FunnelUpdateView():
+        return 'FunnelUpdateView';
+      case _ibkuwmgx.RideRequest():
+        return 'RideRequest';
+      case _itixp0ed.RideRequestBatch():
+        return 'RideRequestBatch';
+      case _io305cse.RideRequestTargetInput():
+        return 'RideRequestTargetInput';
       case _izw8z7ou.Greeting():
         return 'Greeting';
       case _i4iguv6r.DriverRouteView():
@@ -452,6 +596,27 @@ class Protocol extends _isc.SerializationManager
     var dataClassName = data['className'];
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
+    }
+    if (dataClassName == 'DriverIncomingRequestView') {
+      return deserialize<_in9pa99p.DriverIncomingRequestView>(data['data']);
+    }
+    if (dataClassName == 'DriverRequestsSnapshot') {
+      return deserialize<_izui0z8t.DriverRequestsSnapshot>(data['data']);
+    }
+    if (dataClassName == 'FunnelRequestItemView') {
+      return deserialize<_iinxgpe4.FunnelRequestItemView>(data['data']);
+    }
+    if (dataClassName == 'FunnelUpdateView') {
+      return deserialize<_ihu34pe1.FunnelUpdateView>(data['data']);
+    }
+    if (dataClassName == 'RideRequest') {
+      return deserialize<_ibkuwmgx.RideRequest>(data['data']);
+    }
+    if (dataClassName == 'RideRequestBatch') {
+      return deserialize<_itixp0ed.RideRequestBatch>(data['data']);
+    }
+    if (dataClassName == 'RideRequestTargetInput') {
+      return deserialize<_io305cse.RideRequestTargetInput>(data['data']);
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);

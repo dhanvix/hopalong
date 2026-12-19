@@ -1,0 +1,7 @@
+### Wrapper returned by watchDriverRequests stream updates.
+class: DriverRequestsSnapshot
+fields:
+  ### Driver user id.
+  driverUserId: int
+  ### Current incoming requests ordered newest first.
+  requests: List<DriverIncomingRequestView>

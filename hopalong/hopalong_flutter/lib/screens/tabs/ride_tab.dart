@@ -1,3 +1,5 @@
+import 'dart:async';
+
 // Serverpod's Flutter packages still build on package:flutter/material.dart.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -7,12 +9,14 @@ import '../../client.dart';
 import '../../models/demo_role.dart';
 import '../../theme/milkar_theme.dart';
 import '../../widgets/autopilot_plan_sheet.dart';
+import '../../widgets/compare_drivers_sheet.dart';
 import '../../widgets/document_badge_chip.dart';
 import '../../widgets/match_detail_sheet.dart';
 import '../../widgets/milkar_card.dart';
 
-/// Ride tab featuring Morning Autopilot, Quick Find Ride with 3-Tier
-/// Rare-Route Rescue, Relay Seat badges, and subtle demo route presets.
+/// Ride tab featuring Live Request Funnel / Confirmed Ride card,
+/// Morning Autopilot, Quick Find Ride with Acceptance Probability pills,
+/// 3-Tier Rare-Route Rescue, and Compare & Confirm sheet.
 class RideTab extends StatefulWidget {
   const RideTab({
     super.key,
@@ -30,8 +34,14 @@ class RideTab extends StatefulWidget {
 class _RideTabState extends State<RideTab> {
   List<RouteStop> _stops = const [];
   MorningAutopilotView? _autopilot;
-  bool _isLoadingAutopilot = false;
   bool _isRespondingAutopilot = false;
+
+  FunnelUpdateView? _activeFunnel;
+  StreamSubscription<FunnelUpdateView>? _funnelSubscription;
+  int? _subscribedBatchId;
+  bool _isRequesting = false;
+  bool _isSimulating = false;
+  bool _isCancelling = false;
 
   String _fromStop = 'Bowenpally';
   String _toStop = 'MRCET';
@@ -62,6 +72,7 @@ class _RideTabState extends State<RideTab> {
         widget.activeUser?.womenOnlyPreference ?? widget.selectedRole.womenOnly;
     _loadStops();
     _loadAutopilot();
+    _loadActiveFunnel();
   }
 
   @override
@@ -69,16 +80,56 @@ class _RideTabState extends State<RideTab> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.activeUser?.id != widget.activeUser?.id ||
         oldWidget.selectedRole != widget.selectedRole) {
+      _cancelFunnelStream();
       setState(() {
         _womenOnly =
             widget.activeUser?.womenOnlyPreference ??
             widget.selectedRole.womenOnly;
         _searchResult = null;
+        _activeFunnel = null;
         _errorText = null;
         _expandedDocRouteIds.clear();
       });
       _loadAutopilot();
+      _loadActiveFunnel();
     }
+  }
+
+  @override
+  void dispose() {
+    _cancelFunnelStream();
+    super.dispose();
+  }
+
+  void _cancelFunnelStream() {
+    _funnelSubscription?.cancel();
+    _funnelSubscription = null;
+    _subscribedBatchId = null;
+  }
+
+  void _subscribeFunnel(int batchId) {
+    if (_subscribedBatchId == batchId && _funnelSubscription != null) return;
+    _cancelFunnelStream();
+    _subscribedBatchId = batchId;
+
+    _funnelSubscription = client.booking
+        .watchFunnelUpdates(batchId)
+        .listen(
+          (update) {
+            if (!mounted) return;
+            setState(() {
+              if (update.batch.status == 'cancelled') {
+                _activeFunnel = null;
+                _cancelFunnelStream();
+              } else {
+                _activeFunnel = update;
+              }
+            });
+          },
+          onError: (_) {
+            // Keep last DB snapshot visible if stream drops temporarily.
+          },
+        );
   }
 
   Future<void> _loadStops() async {
@@ -87,7 +138,7 @@ class _RideTabState extends State<RideTab> {
       if (!mounted) return;
       setState(() => _stops = stops);
     } catch (_) {
-      // Keep calm fallback state if server is briefly unavailable.
+      // Keep calm fallback list.
     }
   }
 
@@ -98,20 +149,29 @@ class _RideTabState extends State<RideTab> {
       return;
     }
 
-    setState(() => _isLoadingAutopilot = true);
     try {
       final view = await client.ride.getMorningAutopilot(userId);
       if (!mounted) return;
-      setState(() {
-        _autopilot = view;
-        _isLoadingAutopilot = false;
-      });
+      setState(() => _autopilot = view);
     } catch (_) {
       if (!mounted) return;
-      setState(() {
-        _autopilot = null;
-        _isLoadingAutopilot = false;
-      });
+      setState(() => _autopilot = null);
+    }
+  }
+
+  Future<void> _loadActiveFunnel() async {
+    final userId = widget.activeUser?.id;
+    if (userId == null) return;
+
+    try {
+      final funnel = await client.booking.getActiveRiderFunnel(userId);
+      if (!mounted) return;
+      setState(() => _activeFunnel = funnel);
+      if (funnel?.batch.id != null) {
+        _subscribeFunnel(funnel!.batch.id!);
+      }
+    } catch (_) {
+      // Keep calm UI without intrusive error on cold load.
     }
   }
 
@@ -178,6 +238,133 @@ class _RideTabState extends State<RideTab> {
       setState(() {
         _isSearching = false;
         _errorText = 'Could not search rides right now.';
+      });
+    }
+  }
+
+  RideRequestTargetInput _toTargetInput(RideMatchItem match) {
+    final meetNote =
+        match.matchTier == 'smart_meet_point' && match.meetPointWalkKm != null
+        ? 'Meet at ${match.boardingStop} (~${match.meetPointWalkKm} km)'
+        : null;
+    return RideRequestTargetInput(
+      routeId: match.route.id!,
+      matchTier: match.matchTier,
+      pickupStop: match.boardingStop,
+      dropStop: match.dropStop,
+      startSegmentIndex: match.startSegmentIndex,
+      endSegmentIndex: match.endSegmentIndex,
+      pickupTimeLabel: match.pickupTimeLabel,
+      estimatedFare: match.estimatedFareInr,
+      meetPointNote: meetNote,
+      acceptanceProbability: match.acceptanceProbability,
+      acceptanceLabel: match.acceptanceLabel,
+      acceptanceReason: match.acceptanceReason,
+    );
+  }
+
+  Future<void> _requestMatches(List<RideMatchItem> matches) async {
+    final userId = widget.activeUser?.id;
+    if (userId == null || matches.isEmpty || _isRequesting) return;
+
+    setState(() {
+      _isRequesting = true;
+      _errorText = null;
+    });
+    try {
+      final funnel = await client.booking.createRideRequests(
+        userId,
+        _fromStop,
+        _toStop,
+        _preferredMinutes,
+        matches.map(_toTargetInput).toList(),
+      );
+      if (!mounted) return;
+      setState(() {
+        _activeFunnel = funnel;
+        _isRequesting = false;
+      });
+      if (funnel.batch.id != null) {
+        _subscribeFunnel(funnel.batch.id!);
+      }
+    } on VerificationException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _isRequesting = false;
+        _errorText = e.message;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _isRequesting = false;
+        _errorText = 'Could not send ride request right now.';
+      });
+    }
+  }
+
+  Future<void> _simulateDemoResponses() async {
+    final batchId = _activeFunnel?.batch.id;
+    if (batchId == null || _isSimulating) return;
+
+    setState(() {
+      _isSimulating = true;
+      _errorText = null;
+    });
+    try {
+      final updated = await client.booking.simulateDemoResponses(batchId);
+      if (!mounted) return;
+      setState(() {
+        _activeFunnel = updated;
+        _isSimulating = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _isSimulating = false;
+        _errorText = 'Could not simulate responses.';
+      });
+    }
+  }
+
+  Future<void> _confirmDriver(int requestId) async {
+    final userId = widget.activeUser?.id;
+    if (userId == null) return;
+
+    final updated = await client.booking.confirmDriverChoice(userId, requestId);
+    if (!mounted) return;
+    setState(() {
+      _activeFunnel = updated;
+      _searchResult = null;
+    });
+  }
+
+  Future<void> _cancelConfirmedBooking(int requestId) async {
+    final userId = widget.activeUser?.id;
+    if (userId == null || _isCancelling) return;
+
+    setState(() {
+      _isCancelling = true;
+      _errorText = null;
+    });
+    try {
+      await client.booking.cancelConfirmedBooking(userId, requestId);
+      if (!mounted) return;
+      _cancelFunnelStream();
+      setState(() {
+        _activeFunnel = null;
+        _isCancelling = false;
+      });
+    } on VerificationException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _isCancelling = false;
+        _errorText = e.message;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _isCancelling = false;
+        _errorText = 'Could not cancel booking.';
       });
     }
   }
@@ -251,7 +438,76 @@ class _RideTabState extends State<RideTab> {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (_) => MatchDetailSheet(match: match),
+      builder: (_) => MatchDetailSheet(
+        match: match,
+        isRequesting: _isRequesting,
+        onRequestSeat: widget.activeUser?.id != null
+            ? () => _requestMatches([match])
+            : null,
+      ),
+    );
+  }
+
+  void _openCompareSheet(FunnelUpdateView funnel) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => CompareDriversSheet(
+        funnel: funnel,
+        onConfirm: _confirmDriver,
+      ),
+    );
+  }
+
+  void _openConfirmedSummary(FunnelRequestItemView item) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Confirmed Ride',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 6),
+              Text(
+                '${item.driver.name} · ${item.vehicleType == 'bike' ? 'Bike' : 'Car'} · ${item.request.pickupTimeLabel}',
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                '${item.request.pickupStop} → ${item.request.dropStop} · ₹${item.request.estimatedFare.round()} fuel share',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              const SizedBox(height: 14),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: item.documents
+                    .map((d) => DocumentBadgeChip(item: d))
+                    .toList(),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'QR Check-In, Digital ID & SOS arrive in Phase 5.',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 18),
+              ElevatedButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: const Text('Done'),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -281,9 +537,40 @@ class _RideTabState extends State<RideTab> {
             'Madhapur',
           ];
 
+    final funnel = _activeFunnel;
+    final confirmedItem = funnel?.batch.status == 'confirmed'
+        ? funnel!.requests
+              .where((r) => r.request.status == 'confirmed')
+              .firstOrNull
+        : null;
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
       children: [
+        // 0. Confirmed Ride card OR Live Request Funnel card
+        if (confirmedItem != null) ...[
+          _ConfirmedRideCard(
+            item: confirmedItem,
+            isCancelling: _isCancelling,
+            onViewSummary: () => _openConfirmedSummary(confirmedItem),
+            onCancel: () {
+              final id = confirmedItem.request.id;
+              if (id != null) _cancelConfirmedBooking(id);
+            },
+          ),
+          const SizedBox(height: 16),
+        ] else if (funnel != null &&
+            funnel.batch.status == 'open' &&
+            funnel.requests.isNotEmpty) ...[
+          _LiveFunnelCard(
+            funnel: funnel,
+            isSimulating: _isSimulating,
+            onSimulate: _simulateDemoResponses,
+            onCompare: () => _openCompareSheet(funnel),
+          ),
+          const SizedBox(height: 16),
+        ],
+
         // 1. Morning Autopilot card (only when user has an active recurring plan)
         if (_autopilot != null) ...[
           _MorningAutopilotCard(
@@ -295,8 +582,6 @@ class _RideTabState extends State<RideTab> {
                 : null,
           ),
           const SizedBox(height: 16),
-        ] else if (_isLoadingAutopilot) ...[
-          const SizedBox(height: 4),
         ],
 
         // 2. Quick Find Ride card
@@ -500,11 +785,29 @@ class _RideTabState extends State<RideTab> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            '${result.directMatches.length} verified match${result.directMatches.length == 1 ? '' : 'es'}',
-            style: textTheme.titleSmall,
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '${result.directMatches.length} verified match${result.directMatches.length == 1 ? '' : 'es'}',
+                  style: textTheme.titleSmall,
+                ),
+              ),
+              if (result.directMatches.length >= 2)
+                TextButton(
+                  onPressed: _isRequesting
+                      ? null
+                      : () => _requestMatches(result.directMatches),
+                  style: TextButton.styleFrom(
+                    foregroundColor: MilkarColors.primary,
+                  ),
+                  child: Text(
+                    _isRequesting ? 'Sending...' : 'Request All Matches',
+                  ),
+                ),
+            ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           ...result.directMatches.map(
             (match) => Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -534,8 +837,26 @@ class _RideTabState extends State<RideTab> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Smart Meet-Point', style: textTheme.titleSmall),
-          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: Text('Smart Meet-Point', style: textTheme.titleSmall),
+              ),
+              if (result.meetPointMatches.length >= 2)
+                TextButton(
+                  onPressed: _isRequesting
+                      ? null
+                      : () => _requestMatches(result.meetPointMatches),
+                  style: TextButton.styleFrom(
+                    foregroundColor: MilkarColors.primary,
+                  ),
+                  child: Text(
+                    _isRequesting ? 'Sending...' : 'Request All Matches',
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 8),
           ...result.meetPointMatches.map(
             (match) => Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -555,6 +876,238 @@ class _RideTabState extends State<RideTab> {
       result: result,
       isJoining: _isJoiningWaitlist,
       onJoin: _joinWaitlist,
+    );
+  }
+}
+
+class _LiveFunnelCard extends StatelessWidget {
+  const _LiveFunnelCard({
+    required this.funnel,
+    required this.isSimulating,
+    required this.onSimulate,
+    required this.onCompare,
+  });
+
+  final FunnelUpdateView funnel;
+  final bool isSimulating;
+  final VoidCallback onSimulate;
+  final VoidCallback onCompare;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final hasAccepted = funnel.acceptedCount >= 1;
+
+    return MilkarCard(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const MilkarPill(
+                label: 'Live Request Funnel',
+                icon: Icons.bolt_rounded,
+              ),
+              const Spacer(),
+              Text(
+                '${funnel.batch.fromStop} → ${funnel.batch.toStop}',
+                style: textTheme.bodySmall,
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: _FunnelCountPill(
+                  label: 'Sent',
+                  count: funnel.sentCount,
+                ),
+              ),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 4),
+                child: Icon(
+                  Icons.arrow_forward_rounded,
+                  size: 14,
+                  color: MilkarColors.textSecondary,
+                ),
+              ),
+              Expanded(
+                child: _FunnelCountPill(
+                  label: 'Seen',
+                  count: funnel.seenCount,
+                  isWarning: funnel.seenCount > 0,
+                ),
+              ),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 4),
+                child: Icon(
+                  Icons.arrow_forward_rounded,
+                  size: 14,
+                  color: MilkarColors.textSecondary,
+                ),
+              ),
+              Expanded(
+                child: _FunnelCountPill(
+                  label: 'Accepted',
+                  count: funnel.acceptedCount,
+                  isHighlighted: hasAccepted,
+                ),
+              ),
+            ],
+          ),
+          if (hasAccepted) ...[
+            const SizedBox(height: 14),
+            ElevatedButton(
+              onPressed: onCompare,
+              child: Text(
+                'Compare & Confirm (${funnel.acceptedCount})',
+              ),
+            ),
+          ],
+          const SizedBox(height: 6),
+          Center(
+            child: TextButton(
+              onPressed: isSimulating ? null : onSimulate,
+              style: TextButton.styleFrom(
+                foregroundColor: MilkarColors.textSecondary,
+                visualDensity: VisualDensity.compact,
+              ),
+              child: Text(
+                isSimulating
+                    ? 'Simulating responses...'
+                    : 'Demo: Advance Responses',
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FunnelCountPill extends StatelessWidget {
+  const _FunnelCountPill({
+    required this.label,
+    required this.count,
+    this.isHighlighted = false,
+    this.isWarning = false,
+  });
+
+  final String label;
+  final int count;
+  final bool isHighlighted;
+  final bool isWarning;
+
+  @override
+  Widget build(BuildContext context) {
+    final bg = isHighlighted
+        ? MilkarColors.mint
+        : (isWarning
+              ? MilkarColors.warning.withValues(alpha: 0.1)
+              : MilkarColors.background);
+    final fg = isHighlighted
+        ? MilkarColors.primary
+        : (isWarning ? MilkarColors.warning : MilkarColors.textSecondary);
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: isHighlighted
+              ? MilkarColors.primary.withValues(alpha: 0.2)
+              : MilkarColors.border,
+        ),
+      ),
+      child: Center(
+        child: Text(
+          '$label · $count',
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: fg,
+            fontWeight: FontWeight.w700,
+          ),
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
+    );
+  }
+}
+
+class _ConfirmedRideCard extends StatelessWidget {
+  const _ConfirmedRideCard({
+    required this.item,
+    required this.isCancelling,
+    required this.onViewSummary,
+    required this.onCancel,
+  });
+
+  final FunnelRequestItemView item;
+  final bool isCancelling;
+  final VoidCallback onViewSummary;
+  final VoidCallback onCancel;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final req = item.request;
+    final vehicleLabel = item.vehicleType == 'bike' ? 'Bike' : 'Car';
+
+    return MilkarCard(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const MilkarPill(
+                label: 'Confirmed',
+                icon: Icons.check_circle_rounded,
+              ),
+              const Spacer(),
+              Text(
+                '₹${req.estimatedFare.round()}',
+                style: textTheme.titleMedium?.copyWith(
+                  color: MilkarColors.primary,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            '${item.driver.name} · $vehicleLabel',
+            style: textTheme.titleLarge,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '${req.pickupStop} → ${req.dropStop} · Pickup ${req.pickupTimeLabel}',
+            style: textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'QR Check-In, Digital ID & SOS actions ready for Phase 5.',
+            style: textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w400),
+          ),
+          const SizedBox(height: 14),
+          ElevatedButton(
+            onPressed: onViewSummary,
+            child: const Text('View Summary'),
+          ),
+          const SizedBox(height: 4),
+          Center(
+            child: TextButton(
+              onPressed: isCancelling ? null : onCancel,
+              style: TextButton.styleFrom(
+                foregroundColor: MilkarColors.textSecondary,
+                visualDensity: VisualDensity.compact,
+              ),
+              child: Text(isCancelling ? 'Cancelling...' : 'Cancel Booking'),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -671,9 +1224,6 @@ class _MorningAutopilotCard extends StatelessWidget {
                   onPressed: isBusy ? null : () => onRespond('in'),
                   style: ElevatedButton.styleFrom(
                     minimumSize: const Size(0, 42),
-                    backgroundColor: status == 'in'
-                        ? MilkarColors.primary
-                        : MilkarColors.primary,
                   ),
                   child: const Text("I'm In"),
                 ),
@@ -722,6 +1272,7 @@ class _MatchResultCard extends StatelessWidget {
         ? match.documents
         : match.documents.take(2).toList();
     final hiddenCount = match.documents.length - visibleDocs.length;
+    final isHighProb = match.acceptanceLabel == 'High';
 
     return MilkarCard(
       padding: const EdgeInsets.all(18),
@@ -781,6 +1332,16 @@ class _MatchResultCard extends StatelessWidget {
             spacing: 6,
             runSpacing: 6,
             children: [
+              MilkarPill(
+                label:
+                    '${match.acceptanceProbability}% · ${match.acceptanceLabel}',
+                backgroundColor: isHighProb
+                    ? MilkarColors.mint
+                    : MilkarColors.warning.withValues(alpha: 0.1),
+                foregroundColor: isHighProb
+                    ? MilkarColors.primary
+                    : MilkarColors.warning,
+              ),
               if (match.isRelaySeat)
                 MilkarPill(
                   label: match.relayNote != null
@@ -863,6 +1424,7 @@ class _MeetPointCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final isHighProb = match.acceptanceLabel == 'High';
 
     return Container(
       width: double.infinity,
@@ -877,12 +1439,28 @@ class _MeetPointCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          MilkarPill(
-            label:
-                'Smart Meet-Point · ~${match.meetPointWalkKm ?? 3.0} km away',
-            icon: Icons.place_outlined,
-            backgroundColor: MilkarColors.warning.withValues(alpha: 0.1),
-            foregroundColor: MilkarColors.warning,
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              MilkarPill(
+                label:
+                    'Smart Meet-Point · ~${match.meetPointWalkKm ?? 3.0} km away',
+                icon: Icons.place_outlined,
+                backgroundColor: MilkarColors.warning.withValues(alpha: 0.1),
+                foregroundColor: MilkarColors.warning,
+              ),
+              MilkarPill(
+                label:
+                    '${match.acceptanceProbability}% · ${match.acceptanceLabel}',
+                backgroundColor: isHighProb
+                    ? MilkarColors.mint
+                    : MilkarColors.warning.withValues(alpha: 0.1),
+                foregroundColor: isHighProb
+                    ? MilkarColors.primary
+                    : MilkarColors.warning,
+              ),
+            ],
           ),
           const SizedBox(height: 12),
           Text(

@@ -1,0 +1,15 @@
+### A single enriched RideRequest item inside a rider's FunnelUpdateView.
+class: FunnelRequestItemView
+fields:
+  ### Underlying RideRequest row.
+  request: RideRequest
+  ### Driver user info.
+  driver: AppUser
+  ### Vehicle type: 'car' or 'bike'.
+  vehicleType: String
+  ### Exact verified or submitted document badges from Phase 2.
+  documents: List<DocumentBadgeItem>
+  ### True when the slice involves a relay seat handoff.
+  isRelaySeat: bool, default=false
+  ### Optional relay note (e.g. 'Freed at Bowenpally').
+  relayNote: String?
