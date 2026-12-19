@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import '../generated/protocol.dart';
+import '../settlements/cost_split_helper.dart';
 
 /// Curated Hyderabad stop catalog and local haversine/time math helpers.
 /// Runs 100% locally with zero paid map APIs.
@@ -123,15 +124,21 @@ abstract final class RideCatalog {
     return max(4, (distanceKm * 1.75).round());
   }
 
-  /// Non-commercial fuel cost share per km for vehicle type.
+  /// Total vehicle baseline cost per km (delegated to [CostSplitHelper]).
   static double baseFarePerKm(String vehicleType) {
-    return vehicleType == 'bike' ? bikeFarePerKm : carFarePerKm;
+    return vehicleType == 'bike'
+        ? CostSplitHelper.defaultBikeCostPerKm
+        : CostSplitHelper.carTotalCostPerKm;
   }
 
-  /// Rounded INR fare share estimate for a segment or matched slice.
+  /// Single-source-of-truth fare estimate per passenger (1 driver + 1 passenger
+  /// baseline) using [CostSplitHelper.calculateRideFare].
   static double fareEstimate(double distanceKm, String vehicleType) {
-    final raw = distanceKm * baseFarePerKm(vehicleType);
-    return max(10.0, (raw / 5.0).round() * 5.0);
+    return CostSplitHelper.calculateRideFare(
+      vehicleType: vehicleType,
+      distanceKm: max(distanceKm, 0.5),
+      passengerCount: 1,
+    ).totalTripFarePerPassenger;
   }
 
   /// Builds a normalized corridor key (e.g. `Sainikpuri -> Financial District`).

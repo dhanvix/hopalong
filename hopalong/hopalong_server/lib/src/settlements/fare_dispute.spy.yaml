@@ -1,0 +1,31 @@
+### GPS distance fare dispute attached to a CostSplitSettlement.
+class: FareDispute
+table: fare_dispute
+fields:
+  ### Linked CostSplitSettlement id.
+  settlementId: int, relation(parent=cost_split_settlement, onDelete=Cascade)
+  ### Linked TripSession id.
+  tripId: int, relation(parent=trip_session, onDelete=Cascade)
+  ### User who raised the dispute.
+  raisedByUserId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Short reason label.
+  reason: String
+  ### Planned distance in km.
+  plannedDistanceKm: double
+  ### GPS/claimed actual distance in km.
+  actualDistanceKm: double
+  ### Whether pickup GPS proximity check passed.
+  gpsCheckPassed: bool
+  ### Status: 'open', 'resolved_adjusted', or 'resolved_no_change'.
+  status: String, default='open'
+  ### Optional adjusted total fare per passenger (INR).
+  adjustedFare: double?
+  ### Short resolution note.
+  resolutionNote: String?
+  ### Created timestamp.
+  createdAt: DateTime, default=now
+  ### Resolved timestamp.
+  resolvedAt: DateTime?
+indexes:
+  fare_dispute_settlement_idx:
+    fields: settlementId

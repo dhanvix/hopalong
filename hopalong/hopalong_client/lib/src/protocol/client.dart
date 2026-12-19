@@ -21,6 +21,10 @@ import 'package:hopalong_client/src/protocol/bookings/ride_request.dart'
     as _ik4lyffg;
 import 'package:hopalong_client/src/protocol/bookings/ride_request_target_input.dart'
     as _ii73xzzi;
+import 'package:hopalong_client/src/protocol/community/circles_overview_view.dart'
+    as _i2lv4ynl;
+import 'package:hopalong_client/src/protocol/community/user_habit_profile.dart'
+    as _ivcnqjg3;
 import 'package:hopalong_client/src/protocol/greetings/greeting.dart'
     as _iju2bze7;
 import 'package:hopalong_client/src/protocol/rides/driver_route_view.dart'
@@ -33,6 +37,12 @@ import 'package:hopalong_client/src/protocol/rides/recurring_ride_plan.dart'
     as _i7t9zpe8;
 import 'package:hopalong_client/src/protocol/rides/route_stop.dart'
     as _icxlrkqn;
+import 'package:hopalong_client/src/protocol/settlements/backup_swap_view.dart'
+    as _iv925iyr;
+import 'package:hopalong_client/src/protocol/settlements/cost_split_view.dart'
+    as _i7sns8wg;
+import 'package:hopalong_client/src/protocol/settlements/driver_cancellation_event.dart'
+    as _i8abua9u;
 import 'package:hopalong_client/src/protocol/trips/masked_call_result.dart'
     as _iw9o1zt0;
 import 'package:hopalong_client/src/protocol/trips/pickup_qr_view.dart'
@@ -540,6 +550,51 @@ class EndpointBooking extends _isc.EndpointRef {
       );
 }
 
+/// Endpoint for Phase 6: Verified Community Circles, Referrals, Leaderboard
+/// (privacy-safe: zero emails or phone numbers), and Weekday Ride Streaks.
+/// {@category Endpoint}
+class EndpointCommunity extends _isc.EndpointRef {
+  EndpointCommunity(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'community';
+
+  /// Returns the full Circles overview for [userId].
+  _ida.Future<_i2lv4ynl.CirclesOverviewView> getCirclesOverview(int userId) =>
+      caller.callServerEndpoint<_i2lv4ynl.CirclesOverviewView>(
+        'community',
+        'getCirclesOverview',
+        {'userId': userId},
+      );
+
+  /// Redeems a peer referral code, awarding +50 bonus points to BOTH users.
+  /// Blocks invalid codes, self-referrals, and duplicate redemptions.
+  _ida.Future<_i2lv4ynl.CirclesOverviewView> redeemReferralCode(
+    int userId,
+    String code,
+  ) => caller.callServerEndpoint<_i2lv4ynl.CirclesOverviewView>(
+    'community',
+    'redeemReferralCode',
+    {
+      'userId': userId,
+      'code': code,
+    },
+  );
+
+  /// Persists tomorrow's repeat commute reminder preference.
+  _ida.Future<_ivcnqjg3.UserHabitProfile> updateRepeatReminder(
+    int userId,
+    bool enabled,
+  ) => caller.callServerEndpoint<_ivcnqjg3.UserHabitProfile>(
+    'community',
+    'updateRepeatReminder',
+    {
+      'userId': userId,
+      'enabled': enabled,
+    },
+  );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -699,6 +754,139 @@ class EndpointRide extends _isc.EndpointRef {
       'fromStop': fromStop,
       'toStop': toStop,
       'preferredMinutes': preferredMinutes,
+    },
+  );
+}
+
+/// Endpoint for Phase 6: Dynamic Car/Bike Cost Splitting, P2P UPI QR,
+/// GPS Fare Disputes, and Late Driver Cancel + Backup Swap.
+/// {@category Endpoint}
+class EndpointSettlement extends _isc.EndpointRef {
+  EndpointSettlement(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'settlement';
+
+  /// Gets or creates the `CostSplitSettlement` view for a completed trip.
+  _ida.Future<_i7sns8wg.CostSplitView> getOrCreateSettlement(
+    int tripId,
+    int userId,
+  ) => caller.callServerEndpoint<_i7sns8wg.CostSplitView>(
+    'settlement',
+    'getOrCreateSettlement',
+    {
+      'tripId': tripId,
+      'userId': userId,
+    },
+  );
+
+  /// Hackathon demo helper: simulates another passenger joining a **car** trip
+  /// so judges watch everyone's fare drop dynamically (1→2→3→4 passengers).
+  /// Strictly rejects bikes (max 1 passenger + 1 rider).
+  _ida.Future<_i7sns8wg.CostSplitView> simulateAddPassenger(
+    int settlementId,
+    int userId,
+  ) => caller.callServerEndpoint<_i7sns8wg.CostSplitView>(
+    'settlement',
+    'simulateAddPassenger',
+    {
+      'settlementId': settlementId,
+      'userId': userId,
+    },
+  );
+
+  /// Rider marks their share as paid with an optional sanitized 4-digit ref ID.
+  _ida.Future<_i7sns8wg.CostSplitView> markSettlementPaid(
+    int settlementId,
+    int riderUserId,
+    String? refLast4,
+  ) => caller.callServerEndpoint<_i7sns8wg.CostSplitView>(
+    'settlement',
+    'markSettlementPaid',
+    {
+      'settlementId': settlementId,
+      'riderUserId': riderUserId,
+      'refLast4': refLast4,
+    },
+  );
+
+  /// Driver confirms receiving the rider's P2P UPI transfer.
+  _ida.Future<_i7sns8wg.CostSplitView> confirmSettlementReceived(
+    int settlementId,
+    int driverUserId,
+  ) => caller.callServerEndpoint<_i7sns8wg.CostSplitView>(
+    'settlement',
+    'confirmSettlementReceived',
+    {
+      'settlementId': settlementId,
+      'driverUserId': driverUserId,
+    },
+  );
+
+  /// Raises a GPS distance dispute on a settlement.
+  _ida.Future<_i7sns8wg.CostSplitView> raiseFareDispute(
+    int settlementId,
+    int userId,
+    String reason,
+    double? claimedDistanceKm,
+  ) => caller.callServerEndpoint<_i7sns8wg.CostSplitView>(
+    'settlement',
+    'raiseFareDispute',
+    {
+      'settlementId': settlementId,
+      'userId': userId,
+      'reason': reason,
+      'claimedDistanceKm': claimedDistanceKm,
+    },
+  );
+
+  /// Resolves an open `FareDispute` with `'adjust'` or `'no_change'`.
+  _ida.Future<_i7sns8wg.CostSplitView> resolveFareDispute(
+    int disputeId,
+    int userId,
+    String outcome,
+    String? note,
+  ) => caller.callServerEndpoint<_i7sns8wg.CostSplitView>(
+    'settlement',
+    'resolveFareDispute',
+    {
+      'disputeId': disputeId,
+      'userId': userId,
+      'outcome': outcome,
+      'note': note,
+    },
+  );
+
+  /// Transaction-safe late driver cancellation:
+  /// cancels trip & request, revokes QR/chat/masked line, restores seat count,
+  /// applies `-5` to driver `reliabilityScore`, records `DriverCancellationEvent`,
+  /// and returns backup match options excluding the cancelled driver.
+  _ida.Future<_iv925iyr.BackupSwapView> triggerLateDriverCancelAndBackup(
+    int tripId,
+    int actorUserId,
+    String? reason,
+  ) => caller.callServerEndpoint<_iv925iyr.BackupSwapView>(
+    'settlement',
+    'triggerLateDriverCancelAndBackup',
+    {
+      'tripId': tripId,
+      'actorUserId': actorUserId,
+      'reason': reason,
+    },
+  );
+
+  /// Creates a backup ride request (or waitlists) after a late cancellation.
+  _ida.Future<_i8abua9u.DriverCancellationEvent> requestBackupMatch(
+    int cancellationEventId,
+    int riderUserId,
+    int backupRouteId,
+  ) => caller.callServerEndpoint<_i8abua9u.DriverCancellationEvent>(
+    'settlement',
+    'requestBackupMatch',
+    {
+      'cancellationEventId': cancellationEventId,
+      'riderUserId': riderUserId,
+      'backupRouteId': backupRouteId,
     },
   );
 }
@@ -1090,9 +1278,13 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointBooking booking = EndpointBooking(this);
 
+  late final EndpointCommunity community = EndpointCommunity(this);
+
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
   late final EndpointRide ride = EndpointRide(this);
+
+  late final EndpointSettlement settlement = EndpointSettlement(this);
 
   late final EndpointTrip trip = EndpointTrip(this);
 
@@ -1105,8 +1297,10 @@ class Client extends _isc.ServerpodClientShared {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
     'booking': booking,
+    'community': community,
     'greeting': greeting,
     'ride': ride,
+    'settlement': settlement,
     'trip': trip,
     'appUser': appUser,
   };

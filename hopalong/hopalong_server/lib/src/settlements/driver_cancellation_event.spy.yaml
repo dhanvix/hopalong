@@ -1,0 +1,29 @@
+### Audit record of a late driver cancellation and backup swap offer.
+class: DriverCancellationEvent
+table: driver_cancellation_event
+fields:
+  ### Linked TripSession id, if trip existed.
+  tripId: int?
+  ### Linked RideRequest id.
+  requestId: int
+  ### Driver who cancelled.
+  cancelledDriverId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Affected rider.
+  riderUserId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Short cancellation reason.
+  reason: String
+  ### True when cancelled late (e.g. awaiting pickup).
+  isLateCancel: bool, default=true
+  ### Reliability delta applied (e.g. -5).
+  reliabilityDelta: int, default=-5
+  ### Optional selected backup OfferedRoute id.
+  backupRouteId: int?
+  ### Optional selected backup driver display name.
+  backupDriverName: String?
+  ### Status: 'offered', 'requested', 'waitlisted', or 'none'.
+  backupStatus: String, default='none'
+  ### Created timestamp.
+  createdAt: DateTime, default=now
+indexes:
+  driver_cancel_trip_idx:
+    fields: tripId

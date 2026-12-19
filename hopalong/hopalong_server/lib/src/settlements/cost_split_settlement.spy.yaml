@@ -1,0 +1,58 @@
+### Post-trip cost-split settlement and P2P UPI payment tracking.
+class: CostSplitSettlement
+table: cost_split_settlement
+fields:
+  ### Linked TripSession id (unique per trip).
+  tripId: int, relation(parent=trip_session, onDelete=Cascade)
+  ### Linked RideRequest id.
+  requestId: int, relation(parent=ride_request, onDelete=Cascade)
+  ### Driver user id.
+  driverUserId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Rider user id.
+  riderUserId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Vehicle type: 'car' or 'bike'.
+  vehicleType: String
+  ### Bike category ('average', 'commuter', 'scooter', 'cruiser') or null for car.
+  bikeCategory: String?
+  ### Trip distance in km.
+  distanceKm: double
+  ### Paying passenger count (excluding driver).
+  passengerCount: int
+  ### Total people sharing vehicle cost (1 driver + passengerCount).
+  totalPeople: int
+  ### Fixed vehicle total cost per km (e.g. 14.0 car, 4.71 avg bike).
+  vehicleCostPerKm: double
+  ### Base share per person per km (excluding platform fee).
+  baseCostPerKm: double
+  ### 10% platform fee per passenger per km.
+  platformFeePerKm: double
+  ### Total per passenger per km (base + 10% fee).
+  totalPerPassengerPerKm: double
+  ### Total trip fare per paying passenger (INR).
+  totalTripFarePerPassenger: double
+  ### Total platform fee across all paying passengers (INR).
+  totalPlatformFee: double
+  ### Total amount received by the driver from all passengers (INR).
+  totalDriverPayout: double
+  ### For cars with < 4 passengers: fare per passenger if 1 more joins.
+  nextPassengerPreviewFare: double?
+  ### Demo P2P UPI handle.
+  upiIdDemo: String
+  ### Standard upi://pay URI.
+  upiPayUri: String
+  ### Status: 'pending', 'marked_paid', 'confirmed', or 'disputed'.
+  paymentStatus: String, default='pending'
+  ### Optional sanitized last 4 digits of UPI reference ID.
+  upiRefLast4: String?
+  ### Timestamp when rider tapped I've Paid.
+  markedPaidAt: DateTime?
+  ### Timestamp when driver tapped Confirm Received.
+  confirmedAt: DateTime?
+  ### Created timestamp.
+  createdAt: DateTime, default=now
+  ### Updated timestamp.
+  updatedAt: DateTime, default=now
+indexes:
+  cost_split_settlement_trip_idx:
+    fields: tripId
+    unique: true

@@ -7,6 +7,8 @@ import 'package:hopalong_client/hopalong_client.dart';
 
 import '../client.dart';
 import '../theme/milkar_theme.dart';
+import '../widgets/backup_swap_sheet.dart';
+import '../widgets/cost_split_sheet.dart';
 import '../widgets/digital_id_sheet.dart';
 import '../widgets/milkar_card.dart';
 import '../widgets/qr_code_view.dart';
@@ -374,6 +376,64 @@ class _ActiveTripScreenState extends State<ActiveTripScreen> {
     }
   }
 
+  void _openCostSplit(TripSessionView trip) {
+    final userId = widget.currentUser.id;
+    if (userId == null) return;
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => CostSplitSheet(
+        tripId: trip.tripId,
+        currentUserId: userId,
+      ),
+    );
+  }
+
+  Future<void> _simulateLateCancel() async {
+    final trip = _trip;
+    final userId = widget.currentUser.id;
+    if (trip == null || userId == null || _isDemoBusy) return;
+
+    setState(() {
+      _isDemoBusy = true;
+      _errorText = null;
+    });
+    try {
+      final backupView = await client.settlement
+          .triggerLateDriverCancelAndBackup(
+            trip.tripId,
+            userId,
+            'Demo late driver cancellation.',
+          );
+      if (!mounted) return;
+      setState(() => _isDemoBusy = false);
+      await showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: (_) => BackupSwapSheet(
+          backupView: backupView,
+          riderUserId: trip.riderUserId,
+          onSwapComplete: () {},
+        ),
+      );
+      if (mounted) Navigator.of(context).pop();
+    } on VerificationException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _isDemoBusy = false;
+        _errorText = e.message;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _isDemoBusy = false;
+        _errorText = 'Could not simulate late cancellation.';
+      });
+    }
+  }
+
   void _openDigitalId(TripSessionView trip) {
     showModalBottomSheet<void>(
       context: context,
@@ -537,12 +597,14 @@ class _ActiveTripScreenState extends State<ActiveTripScreen> {
                   onFarPickup: () => _runDemoLocation('far_pickup'),
                   onAdvanceStop: () => _runDemoLocation('advance_stop'),
                   onDropOff: _confirmAndCompleteDropOff,
+                  onLateCancel: _simulateLateCancel,
                 ),
                 const SizedBox(height: 16),
 
                 // 2. Completed Privacy Summary OR Pickup Check-In + 4-Tile Strip
                 if (isCompleted) ...[
                   _CompletedPrivacyCard(
+                    onOpenCostSplit: () => _openCostSplit(trip),
                     onDone: () => Navigator.of(context).pop(),
                   ),
                 ] else ...[
@@ -601,6 +663,7 @@ class _CorridorTrackerCard extends StatelessWidget {
     required this.onFarPickup,
     required this.onAdvanceStop,
     required this.onDropOff,
+    required this.onLateCancel,
   });
 
   final TripSessionView trip;
@@ -611,6 +674,7 @@ class _CorridorTrackerCard extends StatelessWidget {
   final VoidCallback onFarPickup;
   final VoidCallback onAdvanceStop;
   final VoidCallback onDropOff;
+  final VoidCallback onLateCancel;
 
   @override
   Widget build(BuildContext context) {
@@ -819,6 +883,21 @@ class _CorridorTrackerCard extends StatelessWidget {
                       onPressed: isBusy ? null : onDropOff,
                       backgroundColor: MilkarColors.background,
                       side: const BorderSide(color: MilkarColors.border),
+                    ),
+                  if (trip.tripStatus == 'awaiting_pickup')
+                    ActionChip(
+                      label: const Text('Simulate Late Cancel'),
+                      onPressed: isBusy ? null : onLateCancel,
+                      backgroundColor: MilkarColors.warning.withValues(
+                        alpha: 0.1,
+                      ),
+                      side: BorderSide(
+                        color: MilkarColors.warning.withValues(alpha: 0.25),
+                      ),
+                      labelStyle: textTheme.bodySmall?.copyWith(
+                        color: MilkarColors.warning,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                 ],
               ),
@@ -1155,8 +1234,12 @@ class _StripTile extends StatelessWidget {
 }
 
 class _CompletedPrivacyCard extends StatelessWidget {
-  const _CompletedPrivacyCard({required this.onDone});
+  const _CompletedPrivacyCard({
+    required this.onOpenCostSplit,
+    required this.onDone,
+  });
 
+  final VoidCallback onOpenCostSplit;
   final VoidCallback onDone;
 
   @override
@@ -1180,15 +1263,21 @@ class _CompletedPrivacyCard extends StatelessWidget {
           const _PrivacyCheckRow(text: 'Masked proxy line expired'),
           const SizedBox(height: 8),
           const _PrivacyCheckRow(text: 'Pickup QR permanently revoked'),
-          const SizedBox(height: 14),
-          Text(
-            'Phase 6 ready: Fair UPI Cost Split & Ride Streak.',
-            style: textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w400),
-          ),
           const SizedBox(height: 18),
           ElevatedButton(
-            onPressed: onDone,
-            child: const Text('Done'),
+            onPressed: onOpenCostSplit,
+            child: const Text('Cost Split & UPI'),
+          ),
+          const SizedBox(height: 4),
+          Center(
+            child: TextButton(
+              onPressed: onDone,
+              style: TextButton.styleFrom(
+                foregroundColor: MilkarColors.textSecondary,
+                visualDensity: VisualDensity.compact,
+              ),
+              child: const Text('Done'),
+            ),
           ),
         ],
       ),

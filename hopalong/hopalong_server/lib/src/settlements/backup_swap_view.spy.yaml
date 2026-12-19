@@ -1,0 +1,11 @@
+### Response returned when a driver cancels late and backup options are prepared.
+class: BackupSwapView
+fields:
+  ### Saved DriverCancellationEvent row.
+  event: DriverCancellationEvent
+  ### Clear reliability impact message (e.g. 'Driver cancelled late — reliability dipped (-5).').
+  message: String
+  ### Backup match options excluding the cancelled driver.
+  backupOptions: List<RideMatchItem>
+  ### Waitlist fallback note when no backup route is available.
+  waitlistFallbackNote: String

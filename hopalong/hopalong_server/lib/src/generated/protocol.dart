@@ -35,6 +35,12 @@ import 'bookings/funnel_update_view.dart' as _ihu34pe1;
 import 'bookings/ride_request.dart' as _ibkuwmgx;
 import 'bookings/ride_request_batch.dart' as _itixp0ed;
 import 'bookings/ride_request_target_input.dart' as _io305cse;
+import 'community/circle_membership.dart' as _iett3sjy;
+import 'community/circles_overview_view.dart' as _iywdsyka;
+import 'community/community_circle.dart' as _ii8pub81;
+import 'community/leaderboard_row.dart' as _iubf8uc1;
+import 'community/referral_redemption.dart' as _iortcm8x;
+import 'community/user_habit_profile.dart' as _iosl8b9k;
 import 'greetings/greeting.dart' as _izw8z7ou;
 import 'rides/driver_route_view.dart' as _i4iguv6r;
 import 'rides/match_search_result.dart' as _i3rzaa82;
@@ -47,6 +53,11 @@ import 'rides/route_segment.dart' as _ikdjdm04;
 import 'rides/route_stop.dart' as _iije0fd0;
 import 'rides/segment_display_info.dart' as _ir40jvm9;
 import 'rides/waitlist_entry.dart' as _iiw8pz2m;
+import 'settlements/backup_swap_view.dart' as _icb1vjjk;
+import 'settlements/cost_split_settlement.dart' as _iaao5ap5;
+import 'settlements/cost_split_view.dart' as _ir3gs379;
+import 'settlements/driver_cancellation_event.dart' as _ia9eey38;
+import 'settlements/fare_dispute.dart' as _isebeltq;
 import 'trips/masked_call_result.dart' as _i97gew9y;
 import 'trips/pickup_qr_view.dart' as _ilw2yza6;
 import 'trips/safety_alert.dart' as _iujlptpl;
@@ -69,6 +80,12 @@ export 'bookings/funnel_update_view.dart';
 export 'bookings/ride_request.dart';
 export 'bookings/ride_request_batch.dart';
 export 'bookings/ride_request_target_input.dart';
+export 'community/circle_membership.dart';
+export 'community/circles_overview_view.dart';
+export 'community/community_circle.dart';
+export 'community/leaderboard_row.dart';
+export 'community/referral_redemption.dart';
+export 'community/user_habit_profile.dart';
 export 'greetings/greeting.dart';
 export 'rides/driver_route_view.dart';
 export 'rides/match_search_result.dart';
@@ -81,6 +98,11 @@ export 'rides/route_segment.dart';
 export 'rides/route_stop.dart';
 export 'rides/segment_display_info.dart';
 export 'rides/waitlist_entry.dart';
+export 'settlements/backup_swap_view.dart';
+export 'settlements/cost_split_settlement.dart';
+export 'settlements/cost_split_view.dart';
+export 'settlements/driver_cancellation_event.dart';
+export 'settlements/fare_dispute.dart';
 export 'trips/masked_call_result.dart';
 export 'trips/pickup_qr_view.dart';
 export 'trips/safety_alert.dart';
@@ -117,6 +139,12 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ibkuwmgx.RideRequest>,
           _is.getType<_itixp0ed.RideRequestBatch>,
           _is.getType<_io305cse.RideRequestTargetInput>,
+          _is.getType<_iett3sjy.CircleMembership>,
+          _is.getType<_iywdsyka.CirclesOverviewView>,
+          _is.getType<_ii8pub81.CommunityCircle>,
+          _is.getType<_iubf8uc1.LeaderboardRow>,
+          _is.getType<_iortcm8x.ReferralRedemption>,
+          _is.getType<_iosl8b9k.UserHabitProfile>,
           _is.getType<_izw8z7ou.Greeting>,
           _is.getType<_i4iguv6r.DriverRouteView>,
           _is.getType<_i3rzaa82.MatchSearchResult>,
@@ -129,6 +157,11 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_iije0fd0.RouteStop>,
           _is.getType<_ir40jvm9.SegmentDisplayInfo>,
           _is.getType<_iiw8pz2m.WaitlistEntry>,
+          _is.getType<_icb1vjjk.BackupSwapView>,
+          _is.getType<_iaao5ap5.CostSplitSettlement>,
+          _is.getType<_ir3gs379.CostSplitView>,
+          _is.getType<_ia9eey38.DriverCancellationEvent>,
+          _is.getType<_isebeltq.FareDispute>,
           _is.getType<_i97gew9y.MaskedCallResult>,
           _is.getType<_ilw2yza6.PickupQrView>,
           _is.getType<_iujlptpl.SafetyAlert>,
@@ -151,6 +184,12 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ibkuwmgx.RideRequest?>,
           _is.getType<_itixp0ed.RideRequestBatch?>,
           _is.getType<_io305cse.RideRequestTargetInput?>,
+          _is.getType<_iett3sjy.CircleMembership?>,
+          _is.getType<_iywdsyka.CirclesOverviewView?>,
+          _is.getType<_ii8pub81.CommunityCircle?>,
+          _is.getType<_iubf8uc1.LeaderboardRow?>,
+          _is.getType<_iortcm8x.ReferralRedemption?>,
+          _is.getType<_iosl8b9k.UserHabitProfile?>,
           _is.getType<_izw8z7ou.Greeting?>,
           _is.getType<_i4iguv6r.DriverRouteView?>,
           _is.getType<_i3rzaa82.MatchSearchResult?>,
@@ -163,6 +202,11 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_iije0fd0.RouteStop?>,
           _is.getType<_ir40jvm9.SegmentDisplayInfo?>,
           _is.getType<_iiw8pz2m.WaitlistEntry?>,
+          _is.getType<_icb1vjjk.BackupSwapView?>,
+          _is.getType<_iaao5ap5.CostSplitSettlement?>,
+          _is.getType<_ir3gs379.CostSplitView?>,
+          _is.getType<_ia9eey38.DriverCancellationEvent?>,
+          _is.getType<_isebeltq.FareDispute?>,
           _is.getType<_i97gew9y.MaskedCallResult?>,
           _is.getType<_ilw2yza6.PickupQrView?>,
           _is.getType<_iujlptpl.SafetyAlert?>,
@@ -181,9 +225,11 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<List<_idk4o8fw.DocumentBadgeItem>>,
           _is.getType<List<_in9pa99p.DriverIncomingRequestView>>,
           _is.getType<List<_iinxgpe4.FunnelRequestItemView>>,
+          _is.getType<List<_ii8pub81.CommunityCircle>>,
+          _is.getType<List<String>>,
+          _is.getType<List<_iubf8uc1.LeaderboardRow>>,
           _is.getType<List<_ir40jvm9.SegmentDisplayInfo>>,
           _is.getType<List<_ia6gjjqz.RideMatchItem>>,
-          _is.getType<List<String>>,
           _is.getType<List<_ix6y8xkm.TripChatMessage>>,
           _is.getType<List<_iije0fd0.RouteStop>>,
           _is.getType<List<_i8yrj6o4.RideRequestTargetInput>>,
@@ -207,6 +253,12 @@ class Protocol extends _is.DatabaseSerializationManager
           'RideRequest',
           'RideRequestBatch',
           'RideRequestTargetInput',
+          'CircleMembership',
+          'CirclesOverviewView',
+          'CommunityCircle',
+          'LeaderboardRow',
+          'ReferralRedemption',
+          'UserHabitProfile',
           'Greeting',
           'DriverRouteView',
           'MatchSearchResult',
@@ -219,6 +271,11 @@ class Protocol extends _is.DatabaseSerializationManager
           'RouteStop',
           'SegmentDisplayInfo',
           'WaitlistEntry',
+          'BackupSwapView',
+          'CostSplitSettlement',
+          'CostSplitView',
+          'DriverCancellationEvent',
+          'FareDispute',
           'MaskedCallResult',
           'PickupQrView',
           'SafetyAlert',
@@ -354,6 +411,672 @@ class Protocol extends _is.DatabaseSerializationManager
           ],
           type: 'btree',
           isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'circle_membership',
+      dartName: 'CircleMembership',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'circleId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'userId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'roleLabel',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'member\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'referralCode',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'circle_membership_fk_0',
+          columns: ['circleId'],
+          referenceTable: 'community_circle',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'circle_membership_fk_1',
+          columns: ['userId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'circle_membership__referralCode__unique_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'referralCode',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'circle_membership_user_circle_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'circleId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'community_circle',
+      dartName: 'CommunityCircle',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'name',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'domainSuffix',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'circleType',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'totalRides',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+          columnDefault: '0',
+        ),
+        _isp.ColumnDefinition(
+          name: 'estimatedCo2SavedKg',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+          columnDefault: '0.0',
+        ),
+        _isp.ColumnDefinition(
+          name: 'verifiedMemberCount',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+          columnDefault: '0',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'community_circle__domainSuffix__unique_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'domainSuffix',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'cost_split_settlement',
+      dartName: 'CostSplitSettlement',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'tripId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'requestId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'driverUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'riderUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'vehicleType',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'bikeCategory',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'distanceKm',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'passengerCount',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'totalPeople',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'vehicleCostPerKm',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'baseCostPerKm',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'platformFeePerKm',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'totalPerPassengerPerKm',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'totalTripFarePerPassenger',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'totalPlatformFee',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'totalDriverPayout',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'nextPassengerPreviewFare',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: true,
+          dartType: 'double?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'upiIdDemo',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'upiPayUri',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'paymentStatus',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'pending\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'upiRefLast4',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'markedPaidAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'confirmedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+        _isp.ColumnDefinition(
+          name: 'updatedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'cost_split_settlement_fk_0',
+          columns: ['tripId'],
+          referenceTable: 'trip_session',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'cost_split_settlement_fk_1',
+          columns: ['requestId'],
+          referenceTable: 'ride_request',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'cost_split_settlement_fk_2',
+          columns: ['driverUserId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'cost_split_settlement_fk_3',
+          columns: ['riderUserId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'cost_split_settlement_trip_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'tripId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'driver_cancellation_event',
+      dartName: 'DriverCancellationEvent',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'tripId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'requestId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'cancelledDriverId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'riderUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'reason',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'isLateCancel',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'true',
+        ),
+        _isp.ColumnDefinition(
+          name: 'reliabilityDelta',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+          columnDefault: '-5',
+        ),
+        _isp.ColumnDefinition(
+          name: 'backupRouteId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'backupDriverName',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'backupStatus',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'none\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'driver_cancellation_event_fk_0',
+          columns: ['cancelledDriverId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'driver_cancellation_event_fk_1',
+          columns: ['riderUserId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'driver_cancel_trip_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'tripId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'fare_dispute',
+      dartName: 'FareDispute',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'settlementId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'tripId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'raisedByUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'reason',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'plannedDistanceKm',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'actualDistanceKm',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _isp.ColumnDefinition(
+          name: 'gpsCheckPassed',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'open\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'adjustedFare',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: true,
+          dartType: 'double?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'resolutionNote',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+        _isp.ColumnDefinition(
+          name: 'resolvedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'fare_dispute_fk_0',
+          columns: ['settlementId'],
+          referenceTable: 'cost_split_settlement',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'fare_dispute_fk_1',
+          columns: ['tripId'],
+          referenceTable: 'trip_session',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'fare_dispute_fk_2',
+          columns: ['raisedByUserId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'fare_dispute_settlement_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'settlementId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
           isPrimary: false,
         ),
       ],
@@ -630,6 +1353,107 @@ class Protocol extends _is.DatabaseSerializationManager
           ],
           type: 'btree',
           isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'referral_redemption',
+      dartName: 'ReferralRedemption',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'referrerUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'referredUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'circleId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'codeUsed',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'bonusPoints',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+          columnDefault: '50',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'referral_redemption_fk_0',
+          columns: ['referrerUserId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'referral_redemption_fk_1',
+          columns: ['referredUserId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'referral_redemption_fk_2',
+          columns: ['circleId'],
+          referenceTable: 'community_circle',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'referral_redemption_referred_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'referredUserId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
           isPrimary: false,
         ),
       ],
@@ -1640,6 +2464,135 @@ class Protocol extends _is.DatabaseSerializationManager
       managed: true,
     ),
     _isp.TableDefinition(
+      name: 'user_habit_profile',
+      dartName: 'UserHabitProfile',
+      schema: 'public',
+      module: 'hopalong',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'userId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'currentWeekdayStreak',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+          columnDefault: '0',
+        ),
+        _isp.ColumnDefinition(
+          name: 'longestWeekdayStreak',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+          columnDefault: '0',
+        ),
+        _isp.ColumnDefinition(
+          name: 'totalCompletedRides',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+          columnDefault: '0',
+        ),
+        _isp.ColumnDefinition(
+          name: 'totalPoints',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+          columnDefault: '0',
+        ),
+        _isp.ColumnDefinition(
+          name: 'estimatedCo2SavedKg',
+          columnType: _isp.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+          columnDefault: '0.0',
+        ),
+        _isp.ColumnDefinition(
+          name: 'badgesCsv',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+          columnDefault: '\'\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'lastCompletedTripId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'lastRideDateKey',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'repeatReminderEnabled',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'true',
+        ),
+        _isp.ColumnDefinition(
+          name: 'repeatRouteLabel',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'repeatTimeLabel',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'updatedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'user_habit_profile_fk_0',
+          columns: ['userId'],
+          referenceTable: 'app_user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.cascade,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'user_habit_profile_user_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
       name: 'verification_record',
       dartName: 'VerificationRecord',
       schema: 'public',
@@ -1899,6 +2852,24 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _io305cse.RideRequestTargetInput) {
       return _io305cse.RideRequestTargetInput.fromJson(data) as T;
     }
+    if (t == _iett3sjy.CircleMembership) {
+      return _iett3sjy.CircleMembership.fromJson(data) as T;
+    }
+    if (t == _iywdsyka.CirclesOverviewView) {
+      return _iywdsyka.CirclesOverviewView.fromJson(data) as T;
+    }
+    if (t == _ii8pub81.CommunityCircle) {
+      return _ii8pub81.CommunityCircle.fromJson(data) as T;
+    }
+    if (t == _iubf8uc1.LeaderboardRow) {
+      return _iubf8uc1.LeaderboardRow.fromJson(data) as T;
+    }
+    if (t == _iortcm8x.ReferralRedemption) {
+      return _iortcm8x.ReferralRedemption.fromJson(data) as T;
+    }
+    if (t == _iosl8b9k.UserHabitProfile) {
+      return _iosl8b9k.UserHabitProfile.fromJson(data) as T;
+    }
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
@@ -1934,6 +2905,21 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _iiw8pz2m.WaitlistEntry) {
       return _iiw8pz2m.WaitlistEntry.fromJson(data) as T;
+    }
+    if (t == _icb1vjjk.BackupSwapView) {
+      return _icb1vjjk.BackupSwapView.fromJson(data) as T;
+    }
+    if (t == _iaao5ap5.CostSplitSettlement) {
+      return _iaao5ap5.CostSplitSettlement.fromJson(data) as T;
+    }
+    if (t == _ir3gs379.CostSplitView) {
+      return _ir3gs379.CostSplitView.fromJson(data) as T;
+    }
+    if (t == _ia9eey38.DriverCancellationEvent) {
+      return _ia9eey38.DriverCancellationEvent.fromJson(data) as T;
+    }
+    if (t == _isebeltq.FareDispute) {
+      return _isebeltq.FareDispute.fromJson(data) as T;
     }
     if (t == _i97gew9y.MaskedCallResult) {
       return _i97gew9y.MaskedCallResult.fromJson(data) as T;
@@ -2015,6 +3001,32 @@ class Protocol extends _is.DatabaseSerializationManager
               : null)
           as T;
     }
+    if (t == _is.getType<_iett3sjy.CircleMembership?>()) {
+      return (data != null ? _iett3sjy.CircleMembership.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iywdsyka.CirclesOverviewView?>()) {
+      return (data != null
+              ? _iywdsyka.CirclesOverviewView.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_ii8pub81.CommunityCircle?>()) {
+      return (data != null ? _ii8pub81.CommunityCircle.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iubf8uc1.LeaderboardRow?>()) {
+      return (data != null ? _iubf8uc1.LeaderboardRow.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iortcm8x.ReferralRedemption?>()) {
+      return (data != null ? _iortcm8x.ReferralRedemption.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iosl8b9k.UserHabitProfile?>()) {
+      return (data != null ? _iosl8b9k.UserHabitProfile.fromJson(data) : null)
+          as T;
+    }
     if (t == _is.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
     }
@@ -2060,6 +3072,29 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _is.getType<_iiw8pz2m.WaitlistEntry?>()) {
       return (data != null ? _iiw8pz2m.WaitlistEntry.fromJson(data) : null)
           as T;
+    }
+    if (t == _is.getType<_icb1vjjk.BackupSwapView?>()) {
+      return (data != null ? _icb1vjjk.BackupSwapView.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iaao5ap5.CostSplitSettlement?>()) {
+      return (data != null
+              ? _iaao5ap5.CostSplitSettlement.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_ir3gs379.CostSplitView?>()) {
+      return (data != null ? _ir3gs379.CostSplitView.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ia9eey38.DriverCancellationEvent?>()) {
+      return (data != null
+              ? _ia9eey38.DriverCancellationEvent.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _is.getType<_isebeltq.FareDispute?>()) {
+      return (data != null ? _isebeltq.FareDispute.fromJson(data) : null) as T;
     }
     if (t == _is.getType<_i97gew9y.MaskedCallResult?>()) {
       return (data != null ? _i97gew9y.MaskedCallResult.fromJson(data) : null)
@@ -2136,6 +3171,21 @@ class Protocol extends _is.DatabaseSerializationManager
               .toList()
           as T;
     }
+    if (t == List<_ii8pub81.CommunityCircle>) {
+      return (data as List)
+              .map((e) => deserialize<_ii8pub81.CommunityCircle>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
+    if (t == List<_iubf8uc1.LeaderboardRow>) {
+      return (data as List)
+              .map((e) => deserialize<_iubf8uc1.LeaderboardRow>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_ir40jvm9.SegmentDisplayInfo>) {
       return (data as List)
               .map((e) => deserialize<_ir40jvm9.SegmentDisplayInfo>(e))
@@ -2147,9 +3197,6 @@ class Protocol extends _is.DatabaseSerializationManager
               .map((e) => deserialize<_ia6gjjqz.RideMatchItem>(e))
               .toList()
           as T;
-    }
-    if (t == List<String>) {
-      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
     if (t == List<_ix6y8xkm.TripChatMessage>) {
       return (data as List)
@@ -2224,6 +3271,12 @@ class Protocol extends _is.DatabaseSerializationManager
       _ibkuwmgx.RideRequest => 'RideRequest',
       _itixp0ed.RideRequestBatch => 'RideRequestBatch',
       _io305cse.RideRequestTargetInput => 'RideRequestTargetInput',
+      _iett3sjy.CircleMembership => 'CircleMembership',
+      _iywdsyka.CirclesOverviewView => 'CirclesOverviewView',
+      _ii8pub81.CommunityCircle => 'CommunityCircle',
+      _iubf8uc1.LeaderboardRow => 'LeaderboardRow',
+      _iortcm8x.ReferralRedemption => 'ReferralRedemption',
+      _iosl8b9k.UserHabitProfile => 'UserHabitProfile',
       _izw8z7ou.Greeting => 'Greeting',
       _i4iguv6r.DriverRouteView => 'DriverRouteView',
       _i3rzaa82.MatchSearchResult => 'MatchSearchResult',
@@ -2236,6 +3289,11 @@ class Protocol extends _is.DatabaseSerializationManager
       _iije0fd0.RouteStop => 'RouteStop',
       _ir40jvm9.SegmentDisplayInfo => 'SegmentDisplayInfo',
       _iiw8pz2m.WaitlistEntry => 'WaitlistEntry',
+      _icb1vjjk.BackupSwapView => 'BackupSwapView',
+      _iaao5ap5.CostSplitSettlement => 'CostSplitSettlement',
+      _ir3gs379.CostSplitView => 'CostSplitView',
+      _ia9eey38.DriverCancellationEvent => 'DriverCancellationEvent',
+      _isebeltq.FareDispute => 'FareDispute',
       _i97gew9y.MaskedCallResult => 'MaskedCallResult',
       _ilw2yza6.PickupQrView => 'PickupQrView',
       _iujlptpl.SafetyAlert => 'SafetyAlert',
@@ -2279,6 +3337,18 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'RideRequestBatch';
       case _io305cse.RideRequestTargetInput():
         return 'RideRequestTargetInput';
+      case _iett3sjy.CircleMembership():
+        return 'CircleMembership';
+      case _iywdsyka.CirclesOverviewView():
+        return 'CirclesOverviewView';
+      case _ii8pub81.CommunityCircle():
+        return 'CommunityCircle';
+      case _iubf8uc1.LeaderboardRow():
+        return 'LeaderboardRow';
+      case _iortcm8x.ReferralRedemption():
+        return 'ReferralRedemption';
+      case _iosl8b9k.UserHabitProfile():
+        return 'UserHabitProfile';
       case _izw8z7ou.Greeting():
         return 'Greeting';
       case _i4iguv6r.DriverRouteView():
@@ -2303,6 +3373,16 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'SegmentDisplayInfo';
       case _iiw8pz2m.WaitlistEntry():
         return 'WaitlistEntry';
+      case _icb1vjjk.BackupSwapView():
+        return 'BackupSwapView';
+      case _iaao5ap5.CostSplitSettlement():
+        return 'CostSplitSettlement';
+      case _ir3gs379.CostSplitView():
+        return 'CostSplitView';
+      case _ia9eey38.DriverCancellationEvent():
+        return 'DriverCancellationEvent';
+      case _isebeltq.FareDispute():
+        return 'FareDispute';
       case _i97gew9y.MaskedCallResult():
         return 'MaskedCallResult';
       case _ilw2yza6.PickupQrView():
@@ -2380,6 +3460,24 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'RideRequestTargetInput') {
       return deserialize<_io305cse.RideRequestTargetInput>(data['data']);
     }
+    if (dataClassName == 'CircleMembership') {
+      return deserialize<_iett3sjy.CircleMembership>(data['data']);
+    }
+    if (dataClassName == 'CirclesOverviewView') {
+      return deserialize<_iywdsyka.CirclesOverviewView>(data['data']);
+    }
+    if (dataClassName == 'CommunityCircle') {
+      return deserialize<_ii8pub81.CommunityCircle>(data['data']);
+    }
+    if (dataClassName == 'LeaderboardRow') {
+      return deserialize<_iubf8uc1.LeaderboardRow>(data['data']);
+    }
+    if (dataClassName == 'ReferralRedemption') {
+      return deserialize<_iortcm8x.ReferralRedemption>(data['data']);
+    }
+    if (dataClassName == 'UserHabitProfile') {
+      return deserialize<_iosl8b9k.UserHabitProfile>(data['data']);
+    }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
     }
@@ -2415,6 +3513,21 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'WaitlistEntry') {
       return deserialize<_iiw8pz2m.WaitlistEntry>(data['data']);
+    }
+    if (dataClassName == 'BackupSwapView') {
+      return deserialize<_icb1vjjk.BackupSwapView>(data['data']);
+    }
+    if (dataClassName == 'CostSplitSettlement') {
+      return deserialize<_iaao5ap5.CostSplitSettlement>(data['data']);
+    }
+    if (dataClassName == 'CostSplitView') {
+      return deserialize<_ir3gs379.CostSplitView>(data['data']);
+    }
+    if (dataClassName == 'DriverCancellationEvent') {
+      return deserialize<_ia9eey38.DriverCancellationEvent>(data['data']);
+    }
+    if (dataClassName == 'FareDispute') {
+      return deserialize<_isebeltq.FareDispute>(data['data']);
     }
     if (dataClassName == 'MaskedCallResult') {
       return deserialize<_i97gew9y.MaskedCallResult>(data['data']);
@@ -2512,6 +3625,14 @@ class Protocol extends _is.DatabaseSerializationManager
         return _ibkuwmgx.RideRequest.t;
       case _itixp0ed.RideRequestBatch:
         return _itixp0ed.RideRequestBatch.t;
+      case _iett3sjy.CircleMembership:
+        return _iett3sjy.CircleMembership.t;
+      case _ii8pub81.CommunityCircle:
+        return _ii8pub81.CommunityCircle.t;
+      case _iortcm8x.ReferralRedemption:
+        return _iortcm8x.ReferralRedemption.t;
+      case _iosl8b9k.UserHabitProfile:
+        return _iosl8b9k.UserHabitProfile.t;
       case _i1r6ffr6.OfferedRoute:
         return _i1r6ffr6.OfferedRoute.t;
       case _iefp6b0w.RecurringRidePlan:
@@ -2522,6 +3643,12 @@ class Protocol extends _is.DatabaseSerializationManager
         return _ikdjdm04.RouteSegment.t;
       case _iiw8pz2m.WaitlistEntry:
         return _iiw8pz2m.WaitlistEntry.t;
+      case _iaao5ap5.CostSplitSettlement:
+        return _iaao5ap5.CostSplitSettlement.t;
+      case _ia9eey38.DriverCancellationEvent:
+        return _ia9eey38.DriverCancellationEvent.t;
+      case _isebeltq.FareDispute:
+        return _isebeltq.FareDispute.t;
       case _iujlptpl.SafetyAlert:
         return _iujlptpl.SafetyAlert.t;
       case _ix6y8xkm.TripChatMessage:

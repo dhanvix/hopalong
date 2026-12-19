@@ -1,0 +1,15 @@
+### Enriched cost-split settlement view for the Cost Split & UPI sheet.
+class: CostSplitView
+fields:
+  ### Underlying CostSplitSettlement row.
+  settlement: CostSplitSettlement
+  ### Driver display name.
+  driverName: String
+  ### Rider display name.
+  riderName: String
+  ### Route label (e.g. Bowenpally -> MRCET).
+  routeLabel: String
+  ### Short pricing formula explanation.
+  formulaExplanation: String
+  ### Latest FareDispute attached to this settlement, if any.
+  latestDispute: FareDispute?

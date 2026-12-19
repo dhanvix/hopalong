@@ -5,6 +5,7 @@ import 'package:serverpod/serverpod.dart';
 import '../bookings/booking_endpoint.dart';
 import '../generated/protocol.dart';
 import '../rides/ride_catalog.dart';
+import '../settlements/settlement_endpoint.dart';
 import '../users/trust_profile_helper.dart';
 import 'trip_crypto_helper.dart';
 
@@ -740,7 +741,7 @@ class TripEndpoint extends Endpoint {
           ? (request.endSegmentIndex - request.startSegmentIndex + 1)
           : trip.currentStopIndex;
 
-      await TripSession.db.updateRow(
+      final completedTrip = await TripSession.db.updateRow(
         session,
         trip.copyWith(
           tripStatus: 'completed',
@@ -789,6 +790,13 @@ class TripEndpoint extends Endpoint {
           }
         }
       }
+
+      // Create idempotent CostSplitSettlement + update habits & circle totals.
+      await SettlementEndpoint.ensureSettlementAndHabitsForTrip(
+        session,
+        completedTrip,
+        transaction: tx,
+      );
 
       final batch = await RideRequestBatch.db.findById(
         session,

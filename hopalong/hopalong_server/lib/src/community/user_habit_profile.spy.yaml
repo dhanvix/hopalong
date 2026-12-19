@@ -1,0 +1,34 @@
+### Habit streaks, eco-savings, points, badges, and repeat reminders per user.
+class: UserHabitProfile
+table: user_habit_profile
+fields:
+  ### Linked AppUser id (unique).
+  userId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Active consecutive weekday ride streak.
+  currentWeekdayStreak: int, default=0
+  ### All-time longest weekday streak.
+  longestWeekdayStreak: int, default=0
+  ### Total completed shared rides.
+  totalCompletedRides: int, default=0
+  ### Total reward points (rides + streaks + referrals).
+  totalPoints: int, default=0
+  ### Approximate CO2 saved in kg (~0.12 kg/km per solo seat replaced).
+  estimatedCo2SavedKg: double, default=0.0
+  ### Comma-separated unlocked badge labels.
+  badgesCsv: String, default=''
+  ### Last completed TripSession id (guards idempotency).
+  lastCompletedTripId: int?
+  ### Last ride date key in IST (YYYY-MM-DD).
+  lastRideDateKey: String?
+  ### Whether tomorrow's repeat commute reminder is enabled.
+  repeatReminderEnabled: bool, default=true
+  ### Saved repeat route summary (e.g. Bowenpally -> MRCET).
+  repeatRouteLabel: String?
+  ### Saved repeat pickup time label (e.g. 08:30).
+  repeatTimeLabel: String?
+  ### Last updated timestamp.
+  updatedAt: DateTime, default=now
+indexes:
+  user_habit_profile_user_idx:
+    fields: userId
+    unique: true

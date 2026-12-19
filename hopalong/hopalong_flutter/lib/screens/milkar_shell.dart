@@ -27,6 +27,7 @@ class _MilkarShellState extends State<MilkarShell> {
 
   Map<String, AppUser> _usersByEmail = const {};
   Map<int, UserTrustProfile> _profilesByUserId = const {};
+  Map<int, UserHabitProfile> _habitsByUserId = const {};
   bool _isLoadingUsers = false;
   bool _isUpdatingSafety = false;
   String? _loadError;
@@ -61,10 +62,19 @@ class _MilkarShellState extends State<MilkarShell> {
           .where((u) => u.email == _selectedRole.email)
           .firstOrNull;
       UserTrustProfile? activeProfile;
+      UserHabitProfile? activeHabit;
       if (activeUser?.id != null) {
         activeProfile = await client.appUser.getUserTrustProfile(
           activeUser!.id!,
         );
+        try {
+          final circles = await client.community.getCirclesOverview(
+            activeUser.id!,
+          );
+          activeHabit = circles.habitProfile;
+        } catch (_) {
+          // Optional stats strip.
+        }
       }
 
       if (!mounted) return;
@@ -74,6 +84,12 @@ class _MilkarShellState extends State<MilkarShell> {
           _profilesByUserId = {
             ..._profilesByUserId,
             activeProfile.user.id!: activeProfile,
+          };
+        }
+        if (activeHabit != null && activeUser?.id != null) {
+          _habitsByUserId = {
+            ..._habitsByUserId,
+            activeUser!.id!: activeHabit,
           };
         }
         _isLoadingUsers = false;
@@ -101,10 +117,20 @@ class _MilkarShellState extends State<MilkarShell> {
     });
     try {
       final profile = await client.appUser.getUserTrustProfile(userId);
+      UserHabitProfile? habit;
+      try {
+        final circles = await client.community.getCirclesOverview(userId);
+        habit = circles.habitProfile;
+      } catch (_) {
+        // Optional stats strip.
+      }
       if (!mounted) return;
       setState(() {
         _usersByEmail = {..._usersByEmail, profile.user.email: profile.user};
         _profilesByUserId = {..._profilesByUserId, userId: profile};
+        if (habit != null) {
+          _habitsByUserId = {..._habitsByUserId, userId: habit};
+        }
         _isLoadingUsers = false;
       });
     } catch (_) {
@@ -219,12 +245,16 @@ class _MilkarShellState extends State<MilkarShell> {
                 RideTab(
                   selectedRole: _selectedRole,
                   activeUser: activeUser,
+                  onRetryLoadUser: () => _syncDemoUsers(autoSeed: true),
                 ),
                 DriveTab(activeUser: activeUser),
-                const CirclesTab(),
+                CirclesTab(activeUser: activeUser),
                 ProfileTab(
                   selectedRole: _selectedRole,
                   profile: activeProfile,
+                  habitProfile: activeUser?.id != null
+                      ? _habitsByUserId[activeUser!.id!]
+                      : null,
                   isLoading: _isLoadingUsers,
                   isUpdatingSafety: _isUpdatingSafety,
                   errorMessage: _loadError,

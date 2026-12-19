@@ -23,10 +23,12 @@ class RideTab extends StatefulWidget {
     super.key,
     required this.selectedRole,
     required this.activeUser,
+    this.onRetryLoadUser,
   });
 
   final DemoRole selectedRole;
   final AppUser? activeUser;
+  final Future<void> Function()? onRetryLoadUser;
 
   @override
   State<RideTab> createState() => _RideTabState();
@@ -204,8 +206,24 @@ class _RideTabState extends State<RideTab> {
   }
 
   Future<void> _runSearch() async {
-    final userId = widget.activeUser?.id;
-    if (userId == null) {
+    var userId = widget.activeUser?.id;
+    if (userId == null && widget.onRetryLoadUser != null) {
+      setState(() {
+        _isSearching = true;
+        _errorText = null;
+      });
+      await widget.onRetryLoadUser!();
+      if (!mounted) return;
+      userId = widget.activeUser?.id;
+      if (userId == null) {
+        setState(() {
+          _isSearching = false;
+          _errorText =
+              'Could not load demo user from server (localhost:8080). Tap Find Rides to retry.';
+        });
+        return;
+      }
+    } else if (userId == null) {
       setState(() => _errorText = 'Loading demo user. Try again in a moment.');
       return;
     }
@@ -896,35 +914,29 @@ class _LiveFunnelCard extends StatelessWidget {
           const SizedBox(height: 14),
           Row(
             children: [
-              Expanded(
-                child: _FunnelCountPill(
-                  label: 'Sent',
-                  count: funnel.sentCount,
-                ),
+              _FunnelCountPill(
+                label: 'Sent',
+                count: funnel.sentCount,
               ),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 4),
-                child: Icon(
-                  Icons.arrow_forward_rounded,
-                  size: 14,
-                  color: MilkarColors.textSecondary,
-                ),
+              const SizedBox(width: 4),
+              const Icon(
+                Icons.arrow_forward_rounded,
+                size: 13,
+                color: MilkarColors.textSecondary,
               ),
-              Expanded(
-                child: _FunnelCountPill(
-                  label: 'Seen',
-                  count: funnel.seenCount,
-                  isWarning: funnel.seenCount > 0,
-                ),
+              const SizedBox(width: 4),
+              _FunnelCountPill(
+                label: 'Seen',
+                count: funnel.seenCount,
+                isWarning: funnel.seenCount > 0,
               ),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 4),
-                child: Icon(
-                  Icons.arrow_forward_rounded,
-                  size: 14,
-                  color: MilkarColors.textSecondary,
-                ),
+              const SizedBox(width: 4),
+              const Icon(
+                Icons.arrow_forward_rounded,
+                size: 13,
+                color: MilkarColors.textSecondary,
               ),
+              const SizedBox(width: 4),
               Expanded(
                 child: _FunnelCountPill(
                   label: 'Accepted',
@@ -989,7 +1001,7 @@ class _FunnelCountPill extends StatelessWidget {
         : (isWarning ? MilkarColors.warning : MilkarColors.textSecondary);
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 7),
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(10),
@@ -1000,13 +1012,17 @@ class _FunnelCountPill extends StatelessWidget {
         ),
       ),
       child: Center(
-        child: Text(
-          '$label · $count',
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: fg,
-            fontWeight: FontWeight.w700,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            '$label · $count',
+            maxLines: 1,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: fg,
+              fontWeight: FontWeight.w700,
+              fontSize: 11.5,
+            ),
           ),
-          overflow: TextOverflow.ellipsis,
         ),
       ),
     );

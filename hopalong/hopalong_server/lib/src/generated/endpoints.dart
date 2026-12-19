@@ -20,8 +20,10 @@ import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../bookings/booking_endpoint.dart' as _i7f5j1eo;
+import '../community/community_endpoint.dart' as _ishdpybd;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 import '../rides/ride_endpoint.dart' as _i0vzvy2z;
+import '../settlements/settlement_endpoint.dart' as _ivsv63fx;
 import '../trips/trip_endpoint.dart' as _iwmjb5fq;
 import '../users/app_user_endpoint.dart' as _ijbr3hgg;
 
@@ -56,6 +58,12 @@ class Endpoints extends _is.EndpointDispatch {
           'booking',
           null,
         ),
+      'community': _ishdpybd.CommunityEndpoint()
+        ..initialize(
+          server,
+          'community',
+          null,
+        ),
       'greeting': _il624ik7.GreetingEndpoint()
         ..initialize(
           server,
@@ -66,6 +74,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'ride',
+          null,
+        ),
+      'settlement': _ivsv63fx.SettlementEndpoint()
+        ..initialize(
+          server,
+          'settlement',
           null,
         ),
       'trip': _iwmjb5fq.TripEndpoint()
@@ -637,6 +651,81 @@ class Endpoints extends _is.EndpointDispatch {
         ),
       },
     );
+    connectors['community'] = _is.EndpointConnector(
+      name: 'community',
+      endpoint: endpoints['community']!,
+      methodConnectors: {
+        'getCirclesOverview': _is.MethodConnector(
+          name: 'getCirclesOverview',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['community'] as _ishdpybd.CommunityEndpoint)
+                  .getCirclesOverview(
+                    session,
+                    params['userId'],
+                  ),
+        ),
+        'redeemReferralCode': _is.MethodConnector(
+          name: 'redeemReferralCode',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'code': _is.ParameterDescription(
+              name: 'code',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['community'] as _ishdpybd.CommunityEndpoint)
+                  .redeemReferralCode(
+                    session,
+                    params['userId'],
+                    params['code'],
+                  ),
+        ),
+        'updateRepeatReminder': _is.MethodConnector(
+          name: 'updateRepeatReminder',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'enabled': _is.ParameterDescription(
+              name: 'enabled',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['community'] as _ishdpybd.CommunityEndpoint)
+                  .updateRepeatReminder(
+                    session,
+                    params['userId'],
+                    params['enabled'],
+                  ),
+        ),
+      },
+    );
     connectors['greeting'] = _is.EndpointConnector(
       name: 'greeting',
       endpoint: endpoints['greeting']!,
@@ -952,6 +1041,262 @@ class Endpoints extends _is.EndpointDispatch {
                     params['toStop'],
                     params['preferredMinutes'],
                   ),
+        ),
+      },
+    );
+    connectors['settlement'] = _is.EndpointConnector(
+      name: 'settlement',
+      endpoint: endpoints['settlement']!,
+      methodConnectors: {
+        'getOrCreateSettlement': _is.MethodConnector(
+          name: 'getOrCreateSettlement',
+          params: {
+            'tripId': _is.ParameterDescription(
+              name: 'tripId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['settlement'] as _ivsv63fx.SettlementEndpoint)
+                      .getOrCreateSettlement(
+                        session,
+                        params['tripId'],
+                        params['userId'],
+                      ),
+        ),
+        'simulateAddPassenger': _is.MethodConnector(
+          name: 'simulateAddPassenger',
+          params: {
+            'settlementId': _is.ParameterDescription(
+              name: 'settlementId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['settlement'] as _ivsv63fx.SettlementEndpoint)
+                      .simulateAddPassenger(
+                        session,
+                        params['settlementId'],
+                        params['userId'],
+                      ),
+        ),
+        'markSettlementPaid': _is.MethodConnector(
+          name: 'markSettlementPaid',
+          params: {
+            'settlementId': _is.ParameterDescription(
+              name: 'settlementId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'riderUserId': _is.ParameterDescription(
+              name: 'riderUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'refLast4': _is.ParameterDescription(
+              name: 'refLast4',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['settlement'] as _ivsv63fx.SettlementEndpoint)
+                      .markSettlementPaid(
+                        session,
+                        params['settlementId'],
+                        params['riderUserId'],
+                        params['refLast4'],
+                      ),
+        ),
+        'confirmSettlementReceived': _is.MethodConnector(
+          name: 'confirmSettlementReceived',
+          params: {
+            'settlementId': _is.ParameterDescription(
+              name: 'settlementId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'driverUserId': _is.ParameterDescription(
+              name: 'driverUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['settlement'] as _ivsv63fx.SettlementEndpoint)
+                      .confirmSettlementReceived(
+                        session,
+                        params['settlementId'],
+                        params['driverUserId'],
+                      ),
+        ),
+        'raiseFareDispute': _is.MethodConnector(
+          name: 'raiseFareDispute',
+          params: {
+            'settlementId': _is.ParameterDescription(
+              name: 'settlementId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'reason': _is.ParameterDescription(
+              name: 'reason',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'claimedDistanceKm': _is.ParameterDescription(
+              name: 'claimedDistanceKm',
+              type: _is.getType<double?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['settlement'] as _ivsv63fx.SettlementEndpoint)
+                      .raiseFareDispute(
+                        session,
+                        params['settlementId'],
+                        params['userId'],
+                        params['reason'],
+                        params['claimedDistanceKm'],
+                      ),
+        ),
+        'resolveFareDispute': _is.MethodConnector(
+          name: 'resolveFareDispute',
+          params: {
+            'disputeId': _is.ParameterDescription(
+              name: 'disputeId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'outcome': _is.ParameterDescription(
+              name: 'outcome',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'note': _is.ParameterDescription(
+              name: 'note',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['settlement'] as _ivsv63fx.SettlementEndpoint)
+                      .resolveFareDispute(
+                        session,
+                        params['disputeId'],
+                        params['userId'],
+                        params['outcome'],
+                        params['note'],
+                      ),
+        ),
+        'triggerLateDriverCancelAndBackup': _is.MethodConnector(
+          name: 'triggerLateDriverCancelAndBackup',
+          params: {
+            'tripId': _is.ParameterDescription(
+              name: 'tripId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'actorUserId': _is.ParameterDescription(
+              name: 'actorUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'reason': _is.ParameterDescription(
+              name: 'reason',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['settlement'] as _ivsv63fx.SettlementEndpoint)
+                      .triggerLateDriverCancelAndBackup(
+                        session,
+                        params['tripId'],
+                        params['actorUserId'],
+                        params['reason'],
+                      ),
+        ),
+        'requestBackupMatch': _is.MethodConnector(
+          name: 'requestBackupMatch',
+          params: {
+            'cancellationEventId': _is.ParameterDescription(
+              name: 'cancellationEventId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'riderUserId': _is.ParameterDescription(
+              name: 'riderUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'backupRouteId': _is.ParameterDescription(
+              name: 'backupRouteId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['settlement'] as _ivsv63fx.SettlementEndpoint)
+                      .requestBackupMatch(
+                        session,
+                        params['cancellationEventId'],
+                        params['riderUserId'],
+                        params['backupRouteId'],
+                      ),
         ),
       },
     );

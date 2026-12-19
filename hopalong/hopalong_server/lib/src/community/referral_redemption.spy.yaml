@@ -1,0 +1,20 @@
+### Tracks redeemed referral codes so bonus points are awarded once per user.
+class: ReferralRedemption
+table: referral_redemption
+fields:
+  ### User who owns the referral code.
+  referrerUserId: int, relation(parent=app_user, onDelete=Cascade)
+  ### User who redeemed the code.
+  referredUserId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Linked circle id.
+  circleId: int, relation(parent=community_circle, onDelete=Cascade)
+  ### Code redeemed.
+  codeUsed: String
+  ### Points awarded to each user.
+  bonusPoints: int, default=50
+  ### Created timestamp.
+  createdAt: DateTime, default=now
+indexes:
+  referral_redemption_referred_idx:
+    fields: referredUserId
+    unique: true

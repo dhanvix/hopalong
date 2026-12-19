@@ -1,0 +1,21 @@
+### Privacy-safe leaderboard row (ZERO emails or phone numbers).
+class: LeaderboardRow
+fields:
+  ### Rank starting at 1.
+  rank: int
+  ### User id.
+  userId: int
+  ### Display name.
+  name: String
+  ### Avatar initials.
+  initials: String
+  ### Organization / circle label.
+  orgName: String
+  ### Completed shared rides.
+  sharedRides: int
+  ### Approximate CO2 saved in kg.
+  estimatedCo2SavedKg: double
+  ### Active weekday streak count.
+  streakDays: int
+  ### True when this row belongs to the requesting user.
+  isCurrentUser: bool

@@ -1,0 +1,18 @@
+### Links an AppUser to a verified CommunityCircle with a unique referral code.
+class: CircleMembership
+table: circle_membership
+fields:
+  ### Linked CommunityCircle id.
+  circleId: int, relation(parent=community_circle, onDelete=Cascade)
+  ### Linked AppUser id.
+  userId: int, relation(parent=app_user, onDelete=Cascade)
+  ### Role label: 'member' or 'ambassador'.
+  roleLabel: String, default='member'
+  ### Unique referral code for inviting peers.
+  referralCode: String, unique
+  ### Created timestamp.
+  createdAt: DateTime, default=now
+indexes:
+  circle_membership_user_circle_idx:
+    fields: userId, circleId
+    unique: true

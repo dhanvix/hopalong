@@ -24,6 +24,10 @@ booking:
   - cancelConfirmedBooking:
   - watchFunnelUpdates:
   - watchDriverRequests:
+community:
+  - getCirclesOverview:
+  - redeemReferralCode:
+  - updateRepeatReminder:
 greeting:
   - hello:
 ride:
@@ -35,6 +39,15 @@ ride:
   - saveRecurringPlan:
   - findSmartMatches:
   - joinWaitlist:
+settlement:
+  - getOrCreateSettlement:
+  - simulateAddPassenger:
+  - markSettlementPaid:
+  - confirmSettlementReceived:
+  - raiseFareDispute:
+  - resolveFareDispute:
+  - triggerLateDriverCancelAndBackup:
+  - requestBackupMatch:
 trip:
   - getOrCreateTripForRequest:
   - getTripView:

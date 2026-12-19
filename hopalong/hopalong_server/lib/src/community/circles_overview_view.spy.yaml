@@ -1,0 +1,19 @@
+### Overview payload powering the upgraded Circles tab.
+class: CirclesOverviewView
+fields:
+  ### User's active CommunityCircle.
+  activeCircle: CommunityCircle
+  ### All available verified circles preview.
+  allCircles: List<CommunityCircle>
+  ### User's habit, streak, points, and CO2 profile.
+  habitProfile: UserHabitProfile
+  ### Parsed badge labels from habitProfile.badgesCsv.
+  badges: List<String>
+  ### User's unique referral code.
+  referralCode: String
+  ### Number of referrals redeemed using this user's code.
+  referralCount: int
+  ### True if the user already redeemed a referral code.
+  hasRedeemedReferral: bool
+  ### Privacy-safe circle leaderboard rows.
+  leaderboard: List<LeaderboardRow>

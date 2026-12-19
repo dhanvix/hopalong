@@ -1,0 +1,18 @@
+### Verified campus or office community circle.
+class: CommunityCircle
+table: community_circle
+fields:
+  ### Display name (e.g. MRCET Campus).
+  name: String
+  ### Verified domain suffix (e.g. @mrcet.ac.in).
+  domainSuffix: String, unique
+  ### Circle type: 'campus' or 'office'.
+  circleType: String
+  ### Total completed shared rides inside the circle.
+  totalRides: int, default=0
+  ### Approximate total CO2 saved in kg (~0.12 kg/km per solo seat replaced).
+  estimatedCo2SavedKg: double, default=0.0
+  ### Verified member count.
+  verifiedMemberCount: int, default=0
+  ### Created timestamp.
+  createdAt: DateTime, default=now

@@ -2,6 +2,7 @@ import 'package:serverpod/serverpod.dart';
 
 import '../generated/protocol.dart';
 import '../rides/ride_catalog.dart';
+import '../settlements/cost_split_helper.dart';
 import 'trust_profile_helper.dart';
 
 /// Endpoint for managing HopAlong user profiles, OTP verification,
@@ -445,6 +446,137 @@ class AppUserEndpoint extends Endpoint {
     }
   }
 
+  Future<void> _seedPhase6CirclesAndHabits(
+    Session session,
+    Map<String, AppUser> byEmail,
+    Transaction tx,
+  ) async {
+    final now = DateTime.now().toUtc();
+
+    var mrcet = await CommunityCircle.db.findFirstRow(
+      session,
+      where: (t) => t.domainSuffix.equals('@mrcet.ac.in'),
+      transaction: tx,
+    );
+    mrcet ??= await CommunityCircle.db.insertRow(
+      session,
+      CommunityCircle(
+        name: 'MRCET Campus',
+        domainSuffix: '@mrcet.ac.in',
+        circleType: 'campus',
+        totalRides: 56,
+        estimatedCo2SavedKg: 48.6,
+        verifiedMemberCount: 6,
+        createdAt: now,
+      ),
+      transaction: tx,
+    );
+
+    final hitec = await CommunityCircle.db.findFirstRow(
+      session,
+      where: (t) => t.domainSuffix.equals('@techpark.in'),
+      transaction: tx,
+    );
+    if (hitec == null) {
+      await CommunityCircle.db.insertRow(
+        session,
+        CommunityCircle(
+          name: 'HITEC Tech Park',
+          domainSuffix: '@techpark.in',
+          circleType: 'office',
+          totalRides: 24,
+          estimatedCo2SavedKg: 28.8,
+          verifiedMemberCount: 14,
+          createdAt: now,
+        ),
+        transaction: tx,
+      );
+    }
+
+    final membershipSpecs = <String, ({String role, String code})>{
+      'riya.sharma@mrcet.edu.in': (role: 'ambassador', code: 'MRCET-RIDE'),
+      'arjun.reddy@mrcet.edu.in': (role: 'member', code: 'HOP-ARJUN'),
+      'meera.rao@mrcet.edu.in': (role: 'member', code: 'HOP-MEERA'),
+      'kabir.nair@mrcet.edu.in': (role: 'member', code: 'HOP-KABIR'),
+      'neha.kulkarni@mrcet.edu.in': (role: 'member', code: 'HOP-NEHA'),
+      'rohan.verma@mrcet.edu.in': (role: 'member', code: 'HOP-ROHAN'),
+    };
+
+    for (final entry in membershipSpecs.entries) {
+      final user = byEmail[entry.key];
+      if (user?.id == null) continue;
+      final existing = await CircleMembership.db.findFirstRow(
+        session,
+        where: (t) =>
+            t.userId.equals(user!.id!) & t.circleId.equals(mrcet!.id!),
+        transaction: tx,
+      );
+      if (existing == null) {
+        await CircleMembership.db.insertRow(
+          session,
+          CircleMembership(
+            circleId: mrcet.id!,
+            userId: user!.id!,
+            roleLabel: entry.value.role,
+            referralCode: entry.value.code,
+            createdAt: now,
+          ),
+          transaction: tx,
+        );
+      }
+    }
+
+    // Starter habit profiles (yesterday IST dateKey so next completed ride increments streak!).
+    final yesterdayKey = CostSplitHelper.istDateKey(
+      now.subtract(const Duration(days: 1)),
+    );
+    final habitSpecs = <String, ({int streak, int rides, int points})>{
+      'riya.sharma@mrcet.edu.in': (streak: 5, rides: 18, points: 520),
+      'arjun.reddy@mrcet.edu.in': (streak: 4, rides: 11, points: 315),
+      'meera.rao@mrcet.edu.in': (streak: 3, rides: 9, points: 260),
+      'kabir.nair@mrcet.edu.in': (streak: 2, rides: 6, points: 170),
+      'neha.kulkarni@mrcet.edu.in': (streak: 2, rides: 5, points: 145),
+      'rohan.verma@mrcet.edu.in': (streak: 1, rides: 3, points: 85),
+    };
+
+    for (final entry in habitSpecs.entries) {
+      final user = byEmail[entry.key];
+      if (user?.id == null) continue;
+      final existing = await UserHabitProfile.db.findFirstRow(
+        session,
+        where: (t) => t.userId.equals(user!.id!),
+        transaction: tx,
+      );
+      if (existing == null) {
+        final badges = CostSplitHelper.computeBadgesCsv(
+          existingCsv: '',
+          totalRides: entry.value.rides,
+          currentStreak: entry.value.streak,
+        );
+        await UserHabitProfile.db.insertRow(
+          session,
+          UserHabitProfile(
+            userId: user!.id!,
+            currentWeekdayStreak: entry.value.streak,
+            longestWeekdayStreak: entry.value.streak,
+            totalCompletedRides: entry.value.rides,
+            totalPoints: entry.value.points,
+            estimatedCo2SavedKg: CostSplitHelper.round2(
+              entry.value.rides * 0.85,
+            ),
+            badgesCsv: badges,
+            lastRideDateKey: yesterdayKey,
+            repeatReminderEnabled: true,
+            repeatRouteLabel: 'Kompally → MRCET',
+            repeatTimeLabel: '08:30',
+            updatedAt: now,
+          ),
+          transaction: tx,
+        );
+      }
+    }
+  }
+
   /// Safely seeds the 4 Hyderabad/MRCET demo users, 2 quiet background riders
   /// (Neha & Rohan), VerificationRecords, 3 daily routes with Neha's relay hold,
   /// Arjun's Morning Autopilot plan, and 2 rare-corridor waitlist entries.
@@ -502,6 +634,7 @@ class AppUserEndpoint extends Endpoint {
 
       final byEmail = {for (final user in allSeeded) user.email: user};
       await _seedPhase3RoutesAndPlans(session, byEmail, tx);
+      await _seedPhase6CirclesAndHabits(session, byEmail, tx);
     });
 
     return AppUser.db.find(

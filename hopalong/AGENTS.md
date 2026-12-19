@@ -6,13 +6,14 @@ Visual style rules:
 - Light theme: `#F7F8FA` background, `#FFFFFF` cards with `#E8ECF1` borders, `#16202A` primary text, `#667085` secondary text, `#0F766E` calm teal accent, `#E6F4F1` soft mint highlight, `#D97706` amber warnings, `#DC2626` coral-red reserved strictly for SOS.
 - Generous whitespace, max 1 primary button per card, and very short text.
 
-Phases 1–5 implemented:
+Phases 1–6 implemented:
 - `AppUser` database model & migration (`genuinityScore` removed; keeps `reliabilityScore` for ride attendance).
 - `VerificationRecord` and `OtpSession` models + migration (`phase-2-verification`), plus DTOs `DocumentBadgeItem`, `OtpRequestResponse`, and `UserTrustProfile`. Stores only masked references and status flags (never raw Aadhaar numbers or ID image bytes).
 - Phase 3 smart matching models & migration (`phase-3-smart-matching`): `OfferedRoute`, `RouteSegment`, `RecurringRidePlan`, `RelaySeatHold`, `WaitlistEntry`, plus DTOs.
 - Phase 4 booking funnel models & migration (`phase-4-booking-funnel`): `RideRequestBatch`, `RideRequest`, `AcceptanceProbability`, live `session.messages` streams, atomic `confirmDriverChoice` & `cancelConfirmedBooking`.
-- Phase 5 live trip & safety models & migration (`phase-5-trip-safety`): `TripSession` (`pickupQrSecret` with `scope=serverOnly`), `TripChatMessage`, `SafetyAlert`, `TripCryptoHelper` (SHA-256 30s rotating QR + pure-meter GPS Haversine), and `TripEndpoint` (`watchTripUpdates`, `watchTripChat`, `verifyPickupQrAndStartRide`, `triggerSosAlert`, atomic `completeDropOff` clearing chat & revoking QR/masked line).
-- 4-tab Flutter shell (`Ride`, `Drive`, `Circles`, `Profile`) with Chrome/Web drag scrolling, pure-Dart `qr` (`QrCodeView`), `ActiveTripScreen`, `DigitalIdSheet`, `TripChatSheet`, and `SosSheet`.
+- Phase 5 live trip & safety models & migration (`phase-5-trip-safety`): `TripSession` (`pickupQrSecret` with `scope=serverOnly`), `TripChatMessage`, `SafetyAlert`, `TripCryptoHelper` (SHA-256 30s rotating QR + pure-meter GPS Haversine), and `TripEndpoint`.
+- Phase 6 settlements & community models + migration (`phase-6-split-trust-growth`): `CostSplitHelper` (₹14/km car, ₹4.71/km avg bike, +10% platform fee, driver never pays), `CostSplitSettlement`, `FareDispute`, `DriverCancellationEvent`, `CommunityCircle`, `CircleMembership`, `ReferralRedemption`, `UserHabitProfile`, `SettlementEndpoint`, and `CommunityEndpoint`.
+- 4-tab Flutter shell (`Ride`, `Drive`, `Circles`, `Profile`) with Chrome/Web drag scrolling, pure-Dart `qr` (`QrCodeView`), `ActiveTripScreen`, `CostSplitSheet`, `BackupSwapSheet`, and upgraded `CirclesTab` (`My Circle · Leaderboard · Streaks`).
 
 Build for multiple users; authentication is already set up in `lib/server.dart` for later phases.
 

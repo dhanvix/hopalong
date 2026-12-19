@@ -19,6 +19,7 @@ class ProfileTab extends StatelessWidget {
     super.key,
     required this.selectedRole,
     required this.profile,
+    this.habitProfile,
     required this.isLoading,
     required this.isUpdatingSafety,
     required this.errorMessage,
@@ -29,6 +30,7 @@ class ProfileTab extends StatelessWidget {
 
   final DemoRole selectedRole;
   final UserTrustProfile? profile;
+  final UserHabitProfile? habitProfile;
   final bool isLoading;
   final bool isUpdatingSafety;
   final String? errorMessage;
@@ -250,6 +252,34 @@ class ProfileTab extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+          ],
+
+          if (user != null) ...[
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _ProfileStatTile(
+                    label: 'Streak',
+                    value: '${habitProfile?.currentWeekdayStreak ?? 0}d',
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _ProfileStatTile(
+                    label: 'Points',
+                    value: '${habitProfile?.totalPoints ?? user.points}',
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: _ProfileStatTile(
+                    label: 'Reliability',
+                    value: '${user.reliabilityScore}%',
+                  ),
+                ),
+              ],
             ),
           ],
 
@@ -477,6 +507,38 @@ class _ActionRow extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _ProfileStatTile extends StatelessWidget {
+  const _ProfileStatTile({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      decoration: BoxDecoration(
+        color: MilkarColors.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: MilkarColors.border),
+      ),
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: textTheme.titleMedium?.copyWith(
+              color: MilkarColors.primary,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(label, style: textTheme.bodySmall),
+        ],
       ),
     );
   }

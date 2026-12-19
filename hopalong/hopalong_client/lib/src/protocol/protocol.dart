@@ -34,6 +34,12 @@ import 'bookings/funnel_update_view.dart' as _ihu34pe1;
 import 'bookings/ride_request.dart' as _ibkuwmgx;
 import 'bookings/ride_request_batch.dart' as _itixp0ed;
 import 'bookings/ride_request_target_input.dart' as _io305cse;
+import 'community/circle_membership.dart' as _iett3sjy;
+import 'community/circles_overview_view.dart' as _iywdsyka;
+import 'community/community_circle.dart' as _ii8pub81;
+import 'community/leaderboard_row.dart' as _iubf8uc1;
+import 'community/referral_redemption.dart' as _iortcm8x;
+import 'community/user_habit_profile.dart' as _iosl8b9k;
 import 'greetings/greeting.dart' as _izw8z7ou;
 import 'rides/driver_route_view.dart' as _i4iguv6r;
 import 'rides/match_search_result.dart' as _i3rzaa82;
@@ -46,6 +52,11 @@ import 'rides/route_segment.dart' as _ikdjdm04;
 import 'rides/route_stop.dart' as _iije0fd0;
 import 'rides/segment_display_info.dart' as _ir40jvm9;
 import 'rides/waitlist_entry.dart' as _iiw8pz2m;
+import 'settlements/backup_swap_view.dart' as _icb1vjjk;
+import 'settlements/cost_split_settlement.dart' as _iaao5ap5;
+import 'settlements/cost_split_view.dart' as _ir3gs379;
+import 'settlements/driver_cancellation_event.dart' as _ia9eey38;
+import 'settlements/fare_dispute.dart' as _isebeltq;
 import 'trips/masked_call_result.dart' as _i97gew9y;
 import 'trips/pickup_qr_view.dart' as _ilw2yza6;
 import 'trips/safety_alert.dart' as _iujlptpl;
@@ -68,6 +79,12 @@ export 'bookings/funnel_update_view.dart';
 export 'bookings/ride_request.dart';
 export 'bookings/ride_request_batch.dart';
 export 'bookings/ride_request_target_input.dart';
+export 'community/circle_membership.dart';
+export 'community/circles_overview_view.dart';
+export 'community/community_circle.dart';
+export 'community/leaderboard_row.dart';
+export 'community/referral_redemption.dart';
+export 'community/user_habit_profile.dart';
 export 'greetings/greeting.dart';
 export 'rides/driver_route_view.dart';
 export 'rides/match_search_result.dart';
@@ -80,6 +97,11 @@ export 'rides/route_segment.dart';
 export 'rides/route_stop.dart';
 export 'rides/segment_display_info.dart';
 export 'rides/waitlist_entry.dart';
+export 'settlements/backup_swap_view.dart';
+export 'settlements/cost_split_settlement.dart';
+export 'settlements/cost_split_view.dart';
+export 'settlements/driver_cancellation_event.dart';
+export 'settlements/fare_dispute.dart';
 export 'trips/masked_call_result.dart';
 export 'trips/pickup_qr_view.dart';
 export 'trips/safety_alert.dart';
@@ -117,6 +139,12 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ibkuwmgx.RideRequest>,
           _isc.getType<_itixp0ed.RideRequestBatch>,
           _isc.getType<_io305cse.RideRequestTargetInput>,
+          _isc.getType<_iett3sjy.CircleMembership>,
+          _isc.getType<_iywdsyka.CirclesOverviewView>,
+          _isc.getType<_ii8pub81.CommunityCircle>,
+          _isc.getType<_iubf8uc1.LeaderboardRow>,
+          _isc.getType<_iortcm8x.ReferralRedemption>,
+          _isc.getType<_iosl8b9k.UserHabitProfile>,
           _isc.getType<_izw8z7ou.Greeting>,
           _isc.getType<_i4iguv6r.DriverRouteView>,
           _isc.getType<_i3rzaa82.MatchSearchResult>,
@@ -129,6 +157,11 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iije0fd0.RouteStop>,
           _isc.getType<_ir40jvm9.SegmentDisplayInfo>,
           _isc.getType<_iiw8pz2m.WaitlistEntry>,
+          _isc.getType<_icb1vjjk.BackupSwapView>,
+          _isc.getType<_iaao5ap5.CostSplitSettlement>,
+          _isc.getType<_ir3gs379.CostSplitView>,
+          _isc.getType<_ia9eey38.DriverCancellationEvent>,
+          _isc.getType<_isebeltq.FareDispute>,
           _isc.getType<_i97gew9y.MaskedCallResult>,
           _isc.getType<_ilw2yza6.PickupQrView>,
           _isc.getType<_iujlptpl.SafetyAlert>,
@@ -151,6 +184,12 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ibkuwmgx.RideRequest?>,
           _isc.getType<_itixp0ed.RideRequestBatch?>,
           _isc.getType<_io305cse.RideRequestTargetInput?>,
+          _isc.getType<_iett3sjy.CircleMembership?>,
+          _isc.getType<_iywdsyka.CirclesOverviewView?>,
+          _isc.getType<_ii8pub81.CommunityCircle?>,
+          _isc.getType<_iubf8uc1.LeaderboardRow?>,
+          _isc.getType<_iortcm8x.ReferralRedemption?>,
+          _isc.getType<_iosl8b9k.UserHabitProfile?>,
           _isc.getType<_izw8z7ou.Greeting?>,
           _isc.getType<_i4iguv6r.DriverRouteView?>,
           _isc.getType<_i3rzaa82.MatchSearchResult?>,
@@ -163,6 +202,11 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iije0fd0.RouteStop?>,
           _isc.getType<_ir40jvm9.SegmentDisplayInfo?>,
           _isc.getType<_iiw8pz2m.WaitlistEntry?>,
+          _isc.getType<_icb1vjjk.BackupSwapView?>,
+          _isc.getType<_iaao5ap5.CostSplitSettlement?>,
+          _isc.getType<_ir3gs379.CostSplitView?>,
+          _isc.getType<_ia9eey38.DriverCancellationEvent?>,
+          _isc.getType<_isebeltq.FareDispute?>,
           _isc.getType<_i97gew9y.MaskedCallResult?>,
           _isc.getType<_ilw2yza6.PickupQrView?>,
           _isc.getType<_iujlptpl.SafetyAlert?>,
@@ -181,9 +225,11 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<List<_idk4o8fw.DocumentBadgeItem>>,
           _isc.getType<List<_in9pa99p.DriverIncomingRequestView>>,
           _isc.getType<List<_iinxgpe4.FunnelRequestItemView>>,
+          _isc.getType<List<_ii8pub81.CommunityCircle>>,
+          _isc.getType<List<String>>,
+          _isc.getType<List<_iubf8uc1.LeaderboardRow>>,
           _isc.getType<List<_ir40jvm9.SegmentDisplayInfo>>,
           _isc.getType<List<_ia6gjjqz.RideMatchItem>>,
-          _isc.getType<List<String>>,
           _isc.getType<List<_ix6y8xkm.TripChatMessage>>,
           _isc.getType<List<_iije0fd0.RouteStop>>,
           _isc.getType<List<_ii73xzzi.RideRequestTargetInput>>,
@@ -206,6 +252,12 @@ class Protocol extends _isc.SerializationManager
           'RideRequest',
           'RideRequestBatch',
           'RideRequestTargetInput',
+          'CircleMembership',
+          'CirclesOverviewView',
+          'CommunityCircle',
+          'LeaderboardRow',
+          'ReferralRedemption',
+          'UserHabitProfile',
           'Greeting',
           'DriverRouteView',
           'MatchSearchResult',
@@ -218,6 +270,11 @@ class Protocol extends _isc.SerializationManager
           'RouteStop',
           'SegmentDisplayInfo',
           'WaitlistEntry',
+          'BackupSwapView',
+          'CostSplitSettlement',
+          'CostSplitView',
+          'DriverCancellationEvent',
+          'FareDispute',
           'MaskedCallResult',
           'PickupQrView',
           'SafetyAlert',
@@ -281,6 +338,24 @@ class Protocol extends _isc.SerializationManager
     if (t == _io305cse.RideRequestTargetInput) {
       return _io305cse.RideRequestTargetInput.fromJson(data) as T;
     }
+    if (t == _iett3sjy.CircleMembership) {
+      return _iett3sjy.CircleMembership.fromJson(data) as T;
+    }
+    if (t == _iywdsyka.CirclesOverviewView) {
+      return _iywdsyka.CirclesOverviewView.fromJson(data) as T;
+    }
+    if (t == _ii8pub81.CommunityCircle) {
+      return _ii8pub81.CommunityCircle.fromJson(data) as T;
+    }
+    if (t == _iubf8uc1.LeaderboardRow) {
+      return _iubf8uc1.LeaderboardRow.fromJson(data) as T;
+    }
+    if (t == _iortcm8x.ReferralRedemption) {
+      return _iortcm8x.ReferralRedemption.fromJson(data) as T;
+    }
+    if (t == _iosl8b9k.UserHabitProfile) {
+      return _iosl8b9k.UserHabitProfile.fromJson(data) as T;
+    }
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
@@ -316,6 +391,21 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _iiw8pz2m.WaitlistEntry) {
       return _iiw8pz2m.WaitlistEntry.fromJson(data) as T;
+    }
+    if (t == _icb1vjjk.BackupSwapView) {
+      return _icb1vjjk.BackupSwapView.fromJson(data) as T;
+    }
+    if (t == _iaao5ap5.CostSplitSettlement) {
+      return _iaao5ap5.CostSplitSettlement.fromJson(data) as T;
+    }
+    if (t == _ir3gs379.CostSplitView) {
+      return _ir3gs379.CostSplitView.fromJson(data) as T;
+    }
+    if (t == _ia9eey38.DriverCancellationEvent) {
+      return _ia9eey38.DriverCancellationEvent.fromJson(data) as T;
+    }
+    if (t == _isebeltq.FareDispute) {
+      return _isebeltq.FareDispute.fromJson(data) as T;
     }
     if (t == _i97gew9y.MaskedCallResult) {
       return _i97gew9y.MaskedCallResult.fromJson(data) as T;
@@ -397,6 +487,32 @@ class Protocol extends _isc.SerializationManager
               : null)
           as T;
     }
+    if (t == _isc.getType<_iett3sjy.CircleMembership?>()) {
+      return (data != null ? _iett3sjy.CircleMembership.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iywdsyka.CirclesOverviewView?>()) {
+      return (data != null
+              ? _iywdsyka.CirclesOverviewView.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_ii8pub81.CommunityCircle?>()) {
+      return (data != null ? _ii8pub81.CommunityCircle.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iubf8uc1.LeaderboardRow?>()) {
+      return (data != null ? _iubf8uc1.LeaderboardRow.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iortcm8x.ReferralRedemption?>()) {
+      return (data != null ? _iortcm8x.ReferralRedemption.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iosl8b9k.UserHabitProfile?>()) {
+      return (data != null ? _iosl8b9k.UserHabitProfile.fromJson(data) : null)
+          as T;
+    }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
     }
@@ -442,6 +558,29 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_iiw8pz2m.WaitlistEntry?>()) {
       return (data != null ? _iiw8pz2m.WaitlistEntry.fromJson(data) : null)
           as T;
+    }
+    if (t == _isc.getType<_icb1vjjk.BackupSwapView?>()) {
+      return (data != null ? _icb1vjjk.BackupSwapView.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iaao5ap5.CostSplitSettlement?>()) {
+      return (data != null
+              ? _iaao5ap5.CostSplitSettlement.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_ir3gs379.CostSplitView?>()) {
+      return (data != null ? _ir3gs379.CostSplitView.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ia9eey38.DriverCancellationEvent?>()) {
+      return (data != null
+              ? _ia9eey38.DriverCancellationEvent.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_isebeltq.FareDispute?>()) {
+      return (data != null ? _isebeltq.FareDispute.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_i97gew9y.MaskedCallResult?>()) {
       return (data != null ? _i97gew9y.MaskedCallResult.fromJson(data) : null)
@@ -518,6 +657,21 @@ class Protocol extends _isc.SerializationManager
               .toList()
           as T;
     }
+    if (t == List<_ii8pub81.CommunityCircle>) {
+      return (data as List)
+              .map((e) => deserialize<_ii8pub81.CommunityCircle>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<String>) {
+      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
+    if (t == List<_iubf8uc1.LeaderboardRow>) {
+      return (data as List)
+              .map((e) => deserialize<_iubf8uc1.LeaderboardRow>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_ir40jvm9.SegmentDisplayInfo>) {
       return (data as List)
               .map((e) => deserialize<_ir40jvm9.SegmentDisplayInfo>(e))
@@ -529,9 +683,6 @@ class Protocol extends _isc.SerializationManager
               .map((e) => deserialize<_ia6gjjqz.RideMatchItem>(e))
               .toList()
           as T;
-    }
-    if (t == List<String>) {
-      return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
     if (t == List<_ix6y8xkm.TripChatMessage>) {
       return (data as List)
@@ -606,6 +757,12 @@ class Protocol extends _isc.SerializationManager
       _ibkuwmgx.RideRequest => 'RideRequest',
       _itixp0ed.RideRequestBatch => 'RideRequestBatch',
       _io305cse.RideRequestTargetInput => 'RideRequestTargetInput',
+      _iett3sjy.CircleMembership => 'CircleMembership',
+      _iywdsyka.CirclesOverviewView => 'CirclesOverviewView',
+      _ii8pub81.CommunityCircle => 'CommunityCircle',
+      _iubf8uc1.LeaderboardRow => 'LeaderboardRow',
+      _iortcm8x.ReferralRedemption => 'ReferralRedemption',
+      _iosl8b9k.UserHabitProfile => 'UserHabitProfile',
       _izw8z7ou.Greeting => 'Greeting',
       _i4iguv6r.DriverRouteView => 'DriverRouteView',
       _i3rzaa82.MatchSearchResult => 'MatchSearchResult',
@@ -618,6 +775,11 @@ class Protocol extends _isc.SerializationManager
       _iije0fd0.RouteStop => 'RouteStop',
       _ir40jvm9.SegmentDisplayInfo => 'SegmentDisplayInfo',
       _iiw8pz2m.WaitlistEntry => 'WaitlistEntry',
+      _icb1vjjk.BackupSwapView => 'BackupSwapView',
+      _iaao5ap5.CostSplitSettlement => 'CostSplitSettlement',
+      _ir3gs379.CostSplitView => 'CostSplitView',
+      _ia9eey38.DriverCancellationEvent => 'DriverCancellationEvent',
+      _isebeltq.FareDispute => 'FareDispute',
       _i97gew9y.MaskedCallResult => 'MaskedCallResult',
       _ilw2yza6.PickupQrView => 'PickupQrView',
       _iujlptpl.SafetyAlert => 'SafetyAlert',
@@ -661,6 +823,18 @@ class Protocol extends _isc.SerializationManager
         return 'RideRequestBatch';
       case _io305cse.RideRequestTargetInput():
         return 'RideRequestTargetInput';
+      case _iett3sjy.CircleMembership():
+        return 'CircleMembership';
+      case _iywdsyka.CirclesOverviewView():
+        return 'CirclesOverviewView';
+      case _ii8pub81.CommunityCircle():
+        return 'CommunityCircle';
+      case _iubf8uc1.LeaderboardRow():
+        return 'LeaderboardRow';
+      case _iortcm8x.ReferralRedemption():
+        return 'ReferralRedemption';
+      case _iosl8b9k.UserHabitProfile():
+        return 'UserHabitProfile';
       case _izw8z7ou.Greeting():
         return 'Greeting';
       case _i4iguv6r.DriverRouteView():
@@ -685,6 +859,16 @@ class Protocol extends _isc.SerializationManager
         return 'SegmentDisplayInfo';
       case _iiw8pz2m.WaitlistEntry():
         return 'WaitlistEntry';
+      case _icb1vjjk.BackupSwapView():
+        return 'BackupSwapView';
+      case _iaao5ap5.CostSplitSettlement():
+        return 'CostSplitSettlement';
+      case _ir3gs379.CostSplitView():
+        return 'CostSplitView';
+      case _ia9eey38.DriverCancellationEvent():
+        return 'DriverCancellationEvent';
+      case _isebeltq.FareDispute():
+        return 'FareDispute';
       case _i97gew9y.MaskedCallResult():
         return 'MaskedCallResult';
       case _ilw2yza6.PickupQrView():
@@ -758,6 +942,24 @@ class Protocol extends _isc.SerializationManager
     if (dataClassName == 'RideRequestTargetInput') {
       return deserialize<_io305cse.RideRequestTargetInput>(data['data']);
     }
+    if (dataClassName == 'CircleMembership') {
+      return deserialize<_iett3sjy.CircleMembership>(data['data']);
+    }
+    if (dataClassName == 'CirclesOverviewView') {
+      return deserialize<_iywdsyka.CirclesOverviewView>(data['data']);
+    }
+    if (dataClassName == 'CommunityCircle') {
+      return deserialize<_ii8pub81.CommunityCircle>(data['data']);
+    }
+    if (dataClassName == 'LeaderboardRow') {
+      return deserialize<_iubf8uc1.LeaderboardRow>(data['data']);
+    }
+    if (dataClassName == 'ReferralRedemption') {
+      return deserialize<_iortcm8x.ReferralRedemption>(data['data']);
+    }
+    if (dataClassName == 'UserHabitProfile') {
+      return deserialize<_iosl8b9k.UserHabitProfile>(data['data']);
+    }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
     }
@@ -793,6 +995,21 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'WaitlistEntry') {
       return deserialize<_iiw8pz2m.WaitlistEntry>(data['data']);
+    }
+    if (dataClassName == 'BackupSwapView') {
+      return deserialize<_icb1vjjk.BackupSwapView>(data['data']);
+    }
+    if (dataClassName == 'CostSplitSettlement') {
+      return deserialize<_iaao5ap5.CostSplitSettlement>(data['data']);
+    }
+    if (dataClassName == 'CostSplitView') {
+      return deserialize<_ir3gs379.CostSplitView>(data['data']);
+    }
+    if (dataClassName == 'DriverCancellationEvent') {
+      return deserialize<_ia9eey38.DriverCancellationEvent>(data['data']);
+    }
+    if (dataClassName == 'FareDispute') {
+      return deserialize<_isebeltq.FareDispute>(data['data']);
     }
     if (dataClassName == 'MaskedCallResult') {
       return deserialize<_i97gew9y.MaskedCallResult>(data['data']);
