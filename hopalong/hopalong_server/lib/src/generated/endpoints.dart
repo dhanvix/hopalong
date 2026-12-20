@@ -1132,6 +1132,70 @@ class Endpoints extends _is.EndpointDispatch {
                         params['refLast4'],
                       ),
         ),
+        'createDemoCheckoutOrder': _is.MethodConnector(
+          name: 'createDemoCheckoutOrder',
+          params: {
+            'settlementId': _is.ParameterDescription(
+              name: 'settlementId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'riderUserId': _is.ParameterDescription(
+              name: 'riderUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['settlement'] as _ivsv63fx.SettlementEndpoint)
+                      .createDemoCheckoutOrder(
+                        session,
+                        params['settlementId'],
+                        params['riderUserId'],
+                      ),
+        ),
+        'completeAndVerifyDemoPayment': _is.MethodConnector(
+          name: 'completeAndVerifyDemoPayment',
+          params: {
+            'settlementId': _is.ParameterDescription(
+              name: 'settlementId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'riderUserId': _is.ParameterDescription(
+              name: 'riderUserId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'orderId': _is.ParameterDescription(
+              name: 'orderId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'methodLabel': _is.ParameterDescription(
+              name: 'methodLabel',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['settlement'] as _ivsv63fx.SettlementEndpoint)
+                      .completeAndVerifyDemoPayment(
+                        session,
+                        params['settlementId'],
+                        params['riderUserId'],
+                        params['orderId'],
+                        params['methodLabel'],
+                      ),
+        ),
         'confirmSettlementReceived': _is.MethodConnector(
           name: 'confirmSettlementReceived',
           params: {
@@ -1408,6 +1472,49 @@ class Endpoints extends _is.EndpointDispatch {
                     params['tripId'],
                     params['userId'],
                     params['mode'],
+                  ),
+        ),
+        'updateRealGpsLocation': _is.MethodConnector(
+          name: 'updateRealGpsLocation',
+          params: {
+            'tripId': _is.ParameterDescription(
+              name: 'tripId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'lat': _is.ParameterDescription(
+              name: 'lat',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'lng': _is.ParameterDescription(
+              name: 'lng',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'role': _is.ParameterDescription(
+              name: 'role',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['trip'] as _iwmjb5fq.TripEndpoint)
+                  .updateRealGpsLocation(
+                    session,
+                    params['tripId'],
+                    params['userId'],
+                    params['lat'],
+                    params['lng'],
+                    params['role'],
                   ),
         ),
         'verifyPickupQrAndStartRide': _is.MethodConnector(

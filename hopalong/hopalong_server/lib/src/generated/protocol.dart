@@ -56,6 +56,7 @@ import 'rides/waitlist_entry.dart' as _iiw8pz2m;
 import 'settlements/backup_swap_view.dart' as _icb1vjjk;
 import 'settlements/cost_split_settlement.dart' as _iaao5ap5;
 import 'settlements/cost_split_view.dart' as _ir3gs379;
+import 'settlements/demo_checkout_order_view.dart' as _ioxyrpom;
 import 'settlements/driver_cancellation_event.dart' as _ia9eey38;
 import 'settlements/fare_dispute.dart' as _isebeltq;
 import 'trips/masked_call_result.dart' as _i97gew9y;
@@ -101,6 +102,7 @@ export 'rides/waitlist_entry.dart';
 export 'settlements/backup_swap_view.dart';
 export 'settlements/cost_split_settlement.dart';
 export 'settlements/cost_split_view.dart';
+export 'settlements/demo_checkout_order_view.dart';
 export 'settlements/driver_cancellation_event.dart';
 export 'settlements/fare_dispute.dart';
 export 'trips/masked_call_result.dart';
@@ -160,6 +162,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_icb1vjjk.BackupSwapView>,
           _is.getType<_iaao5ap5.CostSplitSettlement>,
           _is.getType<_ir3gs379.CostSplitView>,
+          _is.getType<_ioxyrpom.DemoCheckoutOrderView>,
           _is.getType<_ia9eey38.DriverCancellationEvent>,
           _is.getType<_isebeltq.FareDispute>,
           _is.getType<_i97gew9y.MaskedCallResult>,
@@ -205,6 +208,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_icb1vjjk.BackupSwapView?>,
           _is.getType<_iaao5ap5.CostSplitSettlement?>,
           _is.getType<_ir3gs379.CostSplitView?>,
+          _is.getType<_ioxyrpom.DemoCheckoutOrderView?>,
           _is.getType<_ia9eey38.DriverCancellationEvent?>,
           _is.getType<_isebeltq.FareDispute?>,
           _is.getType<_i97gew9y.MaskedCallResult?>,
@@ -274,6 +278,7 @@ class Protocol extends _is.DatabaseSerializationManager
           'BackupSwapView',
           'CostSplitSettlement',
           'CostSplitView',
+          'DemoCheckoutOrderView',
           'DriverCancellationEvent',
           'FareDispute',
           'MaskedCallResult',
@@ -729,6 +734,30 @@ class Protocol extends _is.DatabaseSerializationManager
           isNullable: false,
           dartType: 'String',
           columnDefault: '\'pending\'',
+        ),
+        _isp.ColumnDefinition(
+          name: 'paymentMethod',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'gatewayOrderId',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'gatewayPaymentId',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'gatewayStatus',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
         ),
         _isp.ColumnDefinition(
           name: 'upiRefLast4',
@@ -2915,6 +2944,9 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _ir3gs379.CostSplitView) {
       return _ir3gs379.CostSplitView.fromJson(data) as T;
     }
+    if (t == _ioxyrpom.DemoCheckoutOrderView) {
+      return _ioxyrpom.DemoCheckoutOrderView.fromJson(data) as T;
+    }
     if (t == _ia9eey38.DriverCancellationEvent) {
       return _ia9eey38.DriverCancellationEvent.fromJson(data) as T;
     }
@@ -3085,6 +3117,12 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _is.getType<_ir3gs379.CostSplitView?>()) {
       return (data != null ? _ir3gs379.CostSplitView.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ioxyrpom.DemoCheckoutOrderView?>()) {
+      return (data != null
+              ? _ioxyrpom.DemoCheckoutOrderView.fromJson(data)
+              : null)
           as T;
     }
     if (t == _is.getType<_ia9eey38.DriverCancellationEvent?>()) {
@@ -3292,6 +3330,7 @@ class Protocol extends _is.DatabaseSerializationManager
       _icb1vjjk.BackupSwapView => 'BackupSwapView',
       _iaao5ap5.CostSplitSettlement => 'CostSplitSettlement',
       _ir3gs379.CostSplitView => 'CostSplitView',
+      _ioxyrpom.DemoCheckoutOrderView => 'DemoCheckoutOrderView',
       _ia9eey38.DriverCancellationEvent => 'DriverCancellationEvent',
       _isebeltq.FareDispute => 'FareDispute',
       _i97gew9y.MaskedCallResult => 'MaskedCallResult',
@@ -3379,6 +3418,8 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'CostSplitSettlement';
       case _ir3gs379.CostSplitView():
         return 'CostSplitView';
+      case _ioxyrpom.DemoCheckoutOrderView():
+        return 'DemoCheckoutOrderView';
       case _ia9eey38.DriverCancellationEvent():
         return 'DriverCancellationEvent';
       case _isebeltq.FareDispute():
@@ -3522,6 +3563,9 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'CostSplitView') {
       return deserialize<_ir3gs379.CostSplitView>(data['data']);
+    }
+    if (dataClassName == 'DemoCheckoutOrderView') {
+      return deserialize<_ioxyrpom.DemoCheckoutOrderView>(data['data']);
     }
     if (dataClassName == 'DriverCancellationEvent') {
       return deserialize<_ia9eey38.DriverCancellationEvent>(data['data']);

@@ -1,0 +1,15 @@
+### Order view returned by createDemoCheckoutOrder (never exposes signing secret).
+class: DemoCheckoutOrderView
+fields:
+  ### Server-generated order id (e.g. 'order_demo_...').
+  orderId: String
+  ### Exact fare amount in paise computed strictly from DB totalTripFarePerPassenger.
+  amountPaise: int
+  ### Currency code ('INR').
+  currency: String
+  ### Linked TripSession id.
+  tripId: int
+  ### Linked CostSplitSettlement id.
+  settlementId: int
+  ### Non-sensitive short hint indicating HMAC-SHA256 verification is enabled.
+  demoSignatureHint: String

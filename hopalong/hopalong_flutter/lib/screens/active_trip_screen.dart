@@ -3,6 +3,7 @@ import 'dart:async';
 // Serverpod's Flutter packages still build on package:flutter/material.dart.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:hopalong_client/hopalong_client.dart';
 
 import '../client.dart';
@@ -10,6 +11,7 @@ import '../theme/milkar_theme.dart';
 import '../widgets/backup_swap_sheet.dart';
 import '../widgets/cost_split_sheet.dart';
 import '../widgets/digital_id_sheet.dart';
+import '../widgets/live_corridor_map.dart';
 import '../widgets/milkar_card.dart';
 import '../widgets/qr_code_view.dart';
 import '../widgets/sos_sheet.dart';
@@ -39,6 +41,7 @@ class _ActiveTripScreenState extends State<ActiveTripScreen> {
   TripSessionView? _trip;
   PickupQrView? _qrView;
   StreamSubscription<TripSessionView>? _tripSub;
+  StreamSubscription<Position>? _gpsSub;
   Timer? _qrTimer;
   int _secondsLeft = 30;
 
@@ -46,6 +49,9 @@ class _ActiveTripScreenState extends State<ActiveTripScreen> {
   bool _isLoading = true;
   bool _isVerifying = false;
   bool _isDemoBusy = false;
+  bool _isRealGpsActive = false;
+  bool _isFetchingGps = false;
+  String? _gpsNote;
   bool _showDemoControls = false;
   String? _errorText;
 
@@ -60,9 +66,118 @@ class _ActiveTripScreenState extends State<ActiveTripScreen> {
   @override
   void dispose() {
     _tripSub?.cancel();
+    _gpsSub?.cancel();
     _qrTimer?.cancel();
     _codeController.dispose();
     super.dispose();
+  }
+
+  Future<void> _toggleRealGps() async {
+    final trip = _trip;
+    final userId = widget.currentUser.id;
+    if (trip == null || userId == null || _isFetchingGps) return;
+
+    if (_isRealGpsActive) {
+      await _gpsSub?.cancel();
+      _gpsSub = null;
+      if (!mounted) return;
+      setState(() {
+        _isRealGpsActive = false;
+        _gpsNote = 'Live GPS paused.';
+      });
+      return;
+    }
+
+    setState(() {
+      _isFetchingGps = true;
+      _gpsNote = null;
+      _errorText = null;
+    });
+
+    try {
+      final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        if (!mounted) return;
+        setState(() {
+          _isFetchingGps = false;
+          _gpsNote = 'Location services disabled. Use Demo Controls below.';
+        });
+        return;
+      }
+
+      var permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+      }
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
+        if (!mounted) return;
+        setState(() {
+          _isFetchingGps = false;
+          _gpsNote = 'Location permission denied. Use Demo Controls below.';
+        });
+        return;
+      }
+
+      final pos = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+          timeLimit: Duration(seconds: 10),
+        ),
+      );
+      final role = _isDriver ? 'driver' : 'rider';
+      final updated = await client.trip.updateRealGpsLocation(
+        trip.tripId,
+        userId,
+        pos.latitude,
+        pos.longitude,
+        role,
+      );
+      if (!mounted) return;
+      setState(() {
+        _trip = updated;
+        _isFetchingGps = false;
+        _isRealGpsActive = true;
+        _gpsNote =
+            'Live GPS active (${pos.latitude.toStringAsFixed(4)}, ${pos.longitude.toStringAsFixed(4)})';
+      });
+
+      await _gpsSub?.cancel();
+      _gpsSub =
+          Geolocator.getPositionStream(
+            locationSettings: const LocationSettings(
+              accuracy: LocationAccuracy.high,
+              distanceFilter: 15,
+            ),
+          ).listen(
+            (position) async {
+              if (!mounted || !_isRealGpsActive) return;
+              try {
+                await client.trip.updateRealGpsLocation(
+                  trip.tripId,
+                  userId,
+                  position.latitude,
+                  position.longitude,
+                  role,
+                );
+              } catch (_) {
+                // Silently skip transient stream errors.
+              }
+            },
+            onError: (_) {
+              if (!mounted) return;
+              setState(() => _isRealGpsActive = false);
+            },
+          );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _isFetchingGps = false;
+        _isRealGpsActive = false;
+        _gpsNote =
+            'GPS unavailable (HTTPS/localhost needed). Use Demo Controls.';
+      });
+    }
   }
 
   Future<void> _bootstrap() async {
@@ -590,6 +705,10 @@ class _ActiveTripScreenState extends State<ActiveTripScreen> {
                   trip: trip,
                   showDemoControls: _showDemoControls && !isCompleted,
                   isBusy: _isDemoBusy,
+                  isRealGpsActive: _isRealGpsActive,
+                  isFetchingGps: _isFetchingGps,
+                  gpsNote: _gpsNote,
+                  onToggleRealGps: _toggleRealGps,
                   onToggleDemo: () => setState(
                     () => _showDemoControls = !_showDemoControls,
                   ),
@@ -658,6 +777,10 @@ class _CorridorTrackerCard extends StatelessWidget {
     required this.trip,
     required this.showDemoControls,
     required this.isBusy,
+    required this.isRealGpsActive,
+    required this.isFetchingGps,
+    required this.gpsNote,
+    required this.onToggleRealGps,
     required this.onToggleDemo,
     required this.onNearPickup,
     required this.onFarPickup,
@@ -669,6 +792,10 @@ class _CorridorTrackerCard extends StatelessWidget {
   final TripSessionView trip;
   final bool showDemoControls;
   final bool isBusy;
+  final bool isRealGpsActive;
+  final bool isFetchingGps;
+  final String? gpsNote;
+  final VoidCallback onToggleRealGps;
   final VoidCallback onToggleDemo;
   final VoidCallback onNearPickup;
   final VoidCallback onFarPickup;
@@ -679,7 +806,6 @@ class _CorridorTrackerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final stops = trip.corridorStops;
     final isAwaiting = trip.tripStatus == 'awaiting_pickup';
     final isCompleted = trip.tripStatus == 'completed';
 
@@ -725,93 +851,65 @@ class _CorridorTrackerCard extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
 
-          // Custom-painted vertical corridor stops tracker (zero paid map SDKs)
-          ...List.generate(stops.length, (i) {
-            final stop = stops[i];
-            final isLast = i == stops.length - 1;
-            final isCurrent = i == trip.currentStopIndex && !isCompleted;
-            final isPassed = i < trip.currentStopIndex || isCompleted;
+          // Interactive OpenStreetMap corridor widget (zero paid map SDKs)
+          LiveCorridorMap(trip: trip, height: 224),
 
-            return IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SizedBox(
-                    width: 24,
-                    child: Column(
-                      children: [
-                        Container(
-                          width: isCurrent ? 16 : 10,
-                          height: isCurrent ? 16 : 10,
-                          margin: EdgeInsets.only(top: isCurrent ? 2 : 5),
-                          decoration: BoxDecoration(
-                            color: isCurrent
-                                ? MilkarColors.primary
-                                : (isPassed
-                                      ? MilkarColors.mint
-                                      : MilkarColors.border),
-                            shape: BoxShape.circle,
-                            border: isPassed && !isCurrent
-                                ? Border.all(
-                                    color: MilkarColors.primary,
-                                    width: 1.5,
-                                  )
-                                : null,
+          if (!isCompleted) ...[
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                OutlinedButton.icon(
+                  onPressed: isFetchingGps ? null : onToggleRealGps,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: isRealGpsActive
+                        ? Colors.white
+                        : MilkarColors.primary,
+                    backgroundColor: isRealGpsActive
+                        ? MilkarColors.primary
+                        : MilkarColors.mint,
+                    side: const BorderSide(color: MilkarColors.primary),
+                    minimumSize: Size.zero,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  icon: isFetchingGps
+                      ? const SizedBox(
+                          width: 14,
+                          height: 14,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: MilkarColors.primary,
                           ),
-                          child: isCurrent
-                              ? const Icon(
-                                  Icons.directions_car_rounded,
-                                  size: 10,
-                                  color: Colors.white,
-                                )
-                              : null,
+                        )
+                      : Icon(
+                          isRealGpsActive
+                              ? Icons.gps_fixed_rounded
+                              : Icons.my_location_rounded,
+                          size: 16,
                         ),
-                        if (!isLast)
-                          Expanded(
-                            child: Container(
-                              width: 2,
-                              margin: const EdgeInsets.symmetric(vertical: 3),
-                              color: isPassed
-                                  ? MilkarColors.primary.withValues(alpha: 0.45)
-                                  : MilkarColors.border,
-                            ),
-                          ),
-                      ],
-                    ),
+                  label: Text(
+                    isRealGpsActive ? 'Live GPS On' : 'Use My Real GPS',
                   ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Padding(
-                      padding: EdgeInsets.only(bottom: isLast ? 0 : 12),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              stop.name,
-                              style: textTheme.bodySmall?.copyWith(
-                                color: isCurrent
-                                    ? MilkarColors.primary
-                                    : MilkarColors.textPrimary,
-                                fontWeight: isCurrent || i == 0 || isLast
-                                    ? FontWeight.w700
-                                    : FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                          if (i == 0)
-                            Text('Pickup', style: textTheme.bodySmall)
-                          else if (isLast)
-                            Text('Drop', style: textTheme.bodySmall),
-                        ],
-                      ),
-                    ),
+                ),
+                if (gpsNote != null)
+                  Text(
+                    gpsNote!,
+                    style: textTheme.bodySmall,
                   ),
-                ],
-              ),
-            );
-          }),
+              ],
+            ),
+          ],
 
           if (!isCompleted) ...[
             const SizedBox(height: 12),

@@ -42,6 +42,14 @@ fields:
   upiPayUri: String
   ### Status: 'pending', 'marked_paid', 'confirmed', or 'disputed'.
   paymentStatus: String, default='pending'
+  ### Payment method: 'in_app_demo' or 'upi_manual'.
+  paymentMethod: String?
+  ### Demo gateway order id (e.g. 'order_demo_...').
+  gatewayOrderId: String?
+  ### Demo gateway verified payment id (e.g. 'pay_demo_...').
+  gatewayPaymentId: String?
+  ### Gateway status: 'created', 'paid_verified', or 'failed'.
+  gatewayStatus: String?
   ### Optional sanitized last 4 digits of UPI reference ID.
   upiRefLast4: String?
   ### Timestamp when rider tapped I've Paid.

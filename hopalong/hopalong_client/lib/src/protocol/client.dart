@@ -41,6 +41,8 @@ import 'package:hopalong_client/src/protocol/settlements/backup_swap_view.dart'
     as _iv925iyr;
 import 'package:hopalong_client/src/protocol/settlements/cost_split_view.dart'
     as _i7sns8wg;
+import 'package:hopalong_client/src/protocol/settlements/demo_checkout_order_view.dart'
+    as _ig86ndhq;
 import 'package:hopalong_client/src/protocol/settlements/driver_cancellation_event.dart'
     as _i8abua9u;
 import 'package:hopalong_client/src/protocol/trips/masked_call_result.dart'
@@ -810,6 +812,39 @@ class EndpointSettlement extends _isc.EndpointRef {
     },
   );
 
+  /// Creates a server-side Demo Checkout order (`order_demo_...`) with
+  /// `amountPaise` strictly computed from the DB `totalTripFarePerPassenger`.
+  _ida.Future<_ig86ndhq.DemoCheckoutOrderView> createDemoCheckoutOrder(
+    int settlementId,
+    int riderUserId,
+  ) => caller.callServerEndpoint<_ig86ndhq.DemoCheckoutOrderView>(
+    'settlement',
+    'createDemoCheckoutOrder',
+    {
+      'settlementId': settlementId,
+      'riderUserId': riderUserId,
+    },
+  );
+
+  /// Completes and verifies a Demo Checkout payment using server-side
+  /// HMAC-SHA256 signature verification over `'$orderId|$paymentId'`.
+  /// Strictly rejects mismatched/tampered `orderId` values.
+  _ida.Future<_i7sns8wg.CostSplitView> completeAndVerifyDemoPayment(
+    int settlementId,
+    int riderUserId,
+    String orderId,
+    String methodLabel,
+  ) => caller.callServerEndpoint<_i7sns8wg.CostSplitView>(
+    'settlement',
+    'completeAndVerifyDemoPayment',
+    {
+      'settlementId': settlementId,
+      'riderUserId': riderUserId,
+      'orderId': orderId,
+      'methodLabel': methodLabel,
+    },
+  );
+
   /// Driver confirms receiving the rider's P2P UPI transfer.
   _ida.Future<_i7sns8wg.CostSplitView> confirmSettlementReceived(
     int settlementId,
@@ -955,6 +990,27 @@ class EndpointTrip extends _isc.EndpointRef {
     },
   );
 
+  /// Updates live real GPS coordinates for the driver or rider on this trip.
+  /// Validates participant ownership and finite lat/lng ranges, recalculates
+  /// nearest stop index and ETA, and broadcasts the live update.
+  _ida.Future<_i3fwb5n7.TripSessionView> updateRealGpsLocation(
+    int tripId,
+    int userId,
+    double lat,
+    double lng,
+    String role,
+  ) => caller.callServerEndpoint<_i3fwb5n7.TripSessionView>(
+    'trip',
+    'updateRealGpsLocation',
+    {
+      'tripId': tripId,
+      'userId': userId,
+      'lat': lat,
+      'lng': lng,
+      'role': role,
+    },
+  );
+
   /// Validates the rotating pickup QR code AND pure <=150 m GPS proximity,
   /// then transitions the trip to `'in_ride'`.
   _ida.Future<_i3fwb5n7.TripSessionView> verifyPickupQrAndStartRide(
@@ -1097,9 +1153,15 @@ class EndpointAppUser extends _isc.EndpointRef {
 
   /// Safely seeds the 4 Hyderabad/MRCET demo users, 2 quiet background riders
   /// (Neha & Rohan), VerificationRecords, 3 daily routes with Neha's relay hold,
-  /// Arjun's Morning Autopilot plan, and 2 rare-corridor waitlist entries.
+  /// Arjun's Morning Autopilot plan, 2 rare-corridor waitlist entries, and
+  /// Phase 6 circles/memberships/habits.
   ///
-  /// Returns the 4 primary Demo Role switcher users in deterministic order.
+  /// Idempotent and concurrency-safe:
+  /// - Fast-path read check avoids unnecessary writes on repeat loads.
+  /// - Uses an isolate-level flight guard + PostgreSQL `pg_advisory_xact_lock`.
+  /// - Checks every unique index (including `referralCode`) before inserting.
+  /// - Isolates secondary Phase 3 & Phase 6 seed transactions so an isolated
+  ///   conflict never rolls back or fails loading the 4 demo users.
   _ida.Future<List<_i0969ntb.AppUser>> seedDemoData() =>
       caller.callServerEndpoint<List<_i0969ntb.AppUser>>(
         'appUser',

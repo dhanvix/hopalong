@@ -94,11 +94,15 @@ class _MilkarShellState extends State<MilkarShell> {
         }
         _isLoadingUsers = false;
       });
-    } catch (_) {
+    } catch (e) {
       if (!mounted) return;
+      final detail = '$e'.replaceAll('\n', ' ').trim();
+      final shortDetail = detail.length > 120
+          ? '${detail.substring(0, 120)}...'
+          : detail;
       setState(() {
         _isLoadingUsers = false;
-        _loadError = 'Could not reach server. Tap refresh to retry.';
+        _loadError = 'Could not load demo user ($shortDetail).';
       });
     }
   }
@@ -245,6 +249,7 @@ class _MilkarShellState extends State<MilkarShell> {
                 RideTab(
                   selectedRole: _selectedRole,
                   activeUser: activeUser,
+                  serverError: _loadError,
                   onRetryLoadUser: () => _syncDemoUsers(autoSeed: true),
                 ),
                 DriveTab(activeUser: activeUser),

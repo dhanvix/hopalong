@@ -37,6 +37,10 @@ abstract class CostSplitSettlement
     required this.upiIdDemo,
     required this.upiPayUri,
     String? paymentStatus,
+    this.paymentMethod,
+    this.gatewayOrderId,
+    this.gatewayPaymentId,
+    this.gatewayStatus,
     this.upiRefLast4,
     this.markedPaidAt,
     this.confirmedAt,
@@ -68,6 +72,10 @@ abstract class CostSplitSettlement
     required String upiIdDemo,
     required String upiPayUri,
     String? paymentStatus,
+    String? paymentMethod,
+    String? gatewayOrderId,
+    String? gatewayPaymentId,
+    String? gatewayStatus,
     String? upiRefLast4,
     DateTime? markedPaidAt,
     DateTime? confirmedAt,
@@ -105,6 +113,10 @@ abstract class CostSplitSettlement
       upiIdDemo: jsonSerialization['upiIdDemo'] as String,
       upiPayUri: jsonSerialization['upiPayUri'] as String,
       paymentStatus: jsonSerialization['paymentStatus'] as String?,
+      paymentMethod: jsonSerialization['paymentMethod'] as String?,
+      gatewayOrderId: jsonSerialization['gatewayOrderId'] as String?,
+      gatewayPaymentId: jsonSerialization['gatewayPaymentId'] as String?,
+      gatewayStatus: jsonSerialization['gatewayStatus'] as String?,
       upiRefLast4: jsonSerialization['upiRefLast4'] as String?,
       markedPaidAt: jsonSerialization['markedPaidAt'] == null
           ? null
@@ -190,6 +202,18 @@ abstract class CostSplitSettlement
   /// Status: 'pending', 'marked_paid', 'confirmed', or 'disputed'.
   String paymentStatus;
 
+  /// Payment method: 'in_app_demo' or 'upi_manual'.
+  String? paymentMethod;
+
+  /// Demo gateway order id (e.g. 'order_demo_...').
+  String? gatewayOrderId;
+
+  /// Demo gateway verified payment id (e.g. 'pay_demo_...').
+  String? gatewayPaymentId;
+
+  /// Gateway status: 'created', 'paid_verified', or 'failed'.
+  String? gatewayStatus;
+
   /// Optional sanitized last 4 digits of UPI reference ID.
   String? upiRefLast4;
 
@@ -230,6 +254,10 @@ abstract class CostSplitSettlement
     String? upiIdDemo,
     String? upiPayUri,
     String? paymentStatus,
+    String? paymentMethod,
+    String? gatewayOrderId,
+    String? gatewayPaymentId,
+    String? gatewayStatus,
     String? upiRefLast4,
     DateTime? markedPaidAt = const _isc.$UndefinedDateTime(),
     DateTime? confirmedAt = const _isc.$UndefinedDateTime(),
@@ -262,6 +290,10 @@ abstract class CostSplitSettlement
       'upiIdDemo': upiIdDemo,
       'upiPayUri': upiPayUri,
       'paymentStatus': paymentStatus,
+      if (paymentMethod != null) 'paymentMethod': paymentMethod,
+      if (gatewayOrderId != null) 'gatewayOrderId': gatewayOrderId,
+      if (gatewayPaymentId != null) 'gatewayPaymentId': gatewayPaymentId,
+      if (gatewayStatus != null) 'gatewayStatus': gatewayStatus,
       if (upiRefLast4 != null) 'upiRefLast4': upiRefLast4,
       if (markedPaidAt != null) 'markedPaidAt': markedPaidAt?.toJson(),
       if (confirmedAt != null) 'confirmedAt': confirmedAt?.toJson(),
@@ -296,6 +328,10 @@ abstract class CostSplitSettlement
       'upiIdDemo': upiIdDemo,
       'upiPayUri': upiPayUri,
       'paymentStatus': paymentStatus,
+      if (paymentMethod != null) 'paymentMethod': paymentMethod,
+      if (gatewayOrderId != null) 'gatewayOrderId': gatewayOrderId,
+      if (gatewayPaymentId != null) 'gatewayPaymentId': gatewayPaymentId,
+      if (gatewayStatus != null) 'gatewayStatus': gatewayStatus,
       if (upiRefLast4 != null) 'upiRefLast4': upiRefLast4,
       if (markedPaidAt != null) 'markedPaidAt': markedPaidAt?.toJson(),
       if (confirmedAt != null) 'confirmedAt': confirmedAt?.toJson(),
@@ -335,6 +371,10 @@ class _CostSplitSettlementImpl extends CostSplitSettlement {
     required String upiIdDemo,
     required String upiPayUri,
     String? paymentStatus,
+    String? paymentMethod,
+    String? gatewayOrderId,
+    String? gatewayPaymentId,
+    String? gatewayStatus,
     String? upiRefLast4,
     DateTime? markedPaidAt,
     DateTime? confirmedAt,
@@ -362,6 +402,10 @@ class _CostSplitSettlementImpl extends CostSplitSettlement {
          upiIdDemo: upiIdDemo,
          upiPayUri: upiPayUri,
          paymentStatus: paymentStatus,
+         paymentMethod: paymentMethod,
+         gatewayOrderId: gatewayOrderId,
+         gatewayPaymentId: gatewayPaymentId,
+         gatewayStatus: gatewayStatus,
          upiRefLast4: upiRefLast4,
          markedPaidAt: markedPaidAt,
          confirmedAt: confirmedAt,
@@ -395,6 +439,10 @@ class _CostSplitSettlementImpl extends CostSplitSettlement {
     String? upiIdDemo,
     String? upiPayUri,
     String? paymentStatus,
+    Object? paymentMethod = _Undefined,
+    Object? gatewayOrderId = _Undefined,
+    Object? gatewayPaymentId = _Undefined,
+    Object? gatewayStatus = _Undefined,
     Object? upiRefLast4 = _Undefined,
     DateTime? markedPaidAt = const _isc.$UndefinedDateTime(),
     DateTime? confirmedAt = const _isc.$UndefinedDateTime(),
@@ -427,6 +475,18 @@ class _CostSplitSettlementImpl extends CostSplitSettlement {
       upiIdDemo: upiIdDemo ?? this.upiIdDemo,
       upiPayUri: upiPayUri ?? this.upiPayUri,
       paymentStatus: paymentStatus ?? this.paymentStatus,
+      paymentMethod: paymentMethod is String?
+          ? paymentMethod
+          : this.paymentMethod,
+      gatewayOrderId: gatewayOrderId is String?
+          ? gatewayOrderId
+          : this.gatewayOrderId,
+      gatewayPaymentId: gatewayPaymentId is String?
+          ? gatewayPaymentId
+          : this.gatewayPaymentId,
+      gatewayStatus: gatewayStatus is String?
+          ? gatewayStatus
+          : this.gatewayStatus,
       upiRefLast4: upiRefLast4 is String? ? upiRefLast4 : this.upiRefLast4,
       markedPaidAt: markedPaidAt is _isc.UndefinedSentinel
           ? this.markedPaidAt

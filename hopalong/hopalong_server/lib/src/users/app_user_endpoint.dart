@@ -446,6 +446,62 @@ class AppUserEndpoint extends Endpoint {
     }
   }
 
+  static Future<void>? _activeSeedFlight;
+
+  Future<void> _acquireAdvisoryLock(
+    Session session,
+    int lockKey,
+    Transaction tx,
+  ) async {
+    await session.db.unsafeSimpleQuery(
+      'SELECT pg_advisory_xact_lock($lockKey)',
+      transaction: tx,
+    );
+  }
+
+  Future<bool> _isSeedComplete(
+    Session session,
+    Set<String> allEmails,
+  ) async {
+    final users = await AppUser.db.find(
+      session,
+      where: (t) => t.email.inSet(allEmails),
+    );
+    if (users.length < allEmails.length) return false;
+
+    final userIds = users.map((u) => u.id!).toSet();
+    final verifications = await VerificationRecord.db.count(
+      session,
+      where: (t) => t.userId.inSet(userIds),
+    );
+    if (verifications < allEmails.length) return false;
+
+    final circles = await CommunityCircle.db.count(
+      session,
+      where: (t) =>
+          t.domainSuffix.inSet(const {'@mrcet.ac.in', '@techpark.in'}),
+    );
+    if (circles < 2) return false;
+
+    final memberships = await CircleMembership.db.count(
+      session,
+      where: (t) => t.userId.inSet(userIds),
+    );
+    if (memberships < allEmails.length) return false;
+
+    final habits = await UserHabitProfile.db.count(
+      session,
+      where: (t) => t.userId.inSet(userIds),
+    );
+    if (habits < allEmails.length) return false;
+
+    final routeCount = await OfferedRoute.db.count(
+      session,
+      where: (t) => t.driverUserId.inSet(userIds),
+    );
+    return routeCount >= 3;
+  }
+
   Future<void> _seedPhase6CirclesAndHabits(
     Session session,
     Map<String, AppUser> byEmail,
@@ -504,26 +560,59 @@ class AppUserEndpoint extends Endpoint {
 
     for (final entry in membershipSpecs.entries) {
       final user = byEmail[entry.key];
-      if (user?.id == null) continue;
-      final existing = await CircleMembership.db.findFirstRow(
+      final userId = user?.id;
+      final circleId = mrcet.id;
+      if (userId == null || circleId == null) continue;
+
+      final existingByUserCircle = await CircleMembership.db.findFirstRow(
         session,
-        where: (t) =>
-            t.userId.equals(user!.id!) & t.circleId.equals(mrcet!.id!),
+        where: (t) => t.userId.equals(userId) & t.circleId.equals(circleId),
         transaction: tx,
       );
-      if (existing == null) {
-        await CircleMembership.db.insertRow(
+      if (existingByUserCircle != null) continue;
+
+      // Also check the unique referralCode index before inserting so drifted
+      // or pre-existing codes can never abort the transaction on PostgreSQL.
+      var codeToUse = entry.value.code;
+      final existingByCode = await CircleMembership.db.findFirstRow(
+        session,
+        where: (t) => t.referralCode.equals(codeToUse),
+        transaction: tx,
+      );
+      if (existingByCode != null) {
+        final fallbackCode = '${entry.value.code}-$userId';
+        final fallbackTaken = await CircleMembership.db.findFirstRow(
           session,
-          CircleMembership(
-            circleId: mrcet.id!,
-            userId: user!.id!,
-            roleLabel: entry.value.role,
-            referralCode: entry.value.code,
-            createdAt: now,
-          ),
+          where: (t) => t.referralCode.equals(fallbackCode),
           transaction: tx,
         );
+        if (fallbackTaken != null) {
+          session.log(
+            'Skipping CircleMembership seed for userId=$userId: referral codes '
+            '$codeToUse and $fallbackCode already exist.',
+            level: LogLevel.warning,
+          );
+          continue;
+        }
+        session.log(
+          'Referral code $codeToUse already exists (membership id=${existingByCode.id}); '
+          'using fallback $fallbackCode for userId=$userId.',
+          level: LogLevel.warning,
+        );
+        codeToUse = fallbackCode;
       }
+
+      await CircleMembership.db.insertRow(
+        session,
+        CircleMembership(
+          circleId: circleId,
+          userId: userId,
+          roleLabel: entry.value.role,
+          referralCode: codeToUse,
+          createdAt: now,
+        ),
+        transaction: tx,
+      );
     }
 
     // Starter habit profiles (yesterday IST dateKey so next completed ride increments streak!).
@@ -541,10 +630,11 @@ class AppUserEndpoint extends Endpoint {
 
     for (final entry in habitSpecs.entries) {
       final user = byEmail[entry.key];
-      if (user?.id == null) continue;
+      final userId = user?.id;
+      if (userId == null) continue;
       final existing = await UserHabitProfile.db.findFirstRow(
         session,
-        where: (t) => t.userId.equals(user!.id!),
+        where: (t) => t.userId.equals(userId),
         transaction: tx,
       );
       if (existing == null) {
@@ -556,7 +646,7 @@ class AppUserEndpoint extends Endpoint {
         await UserHabitProfile.db.insertRow(
           session,
           UserHabitProfile(
-            userId: user!.id!,
+            userId: userId,
             currentWeekdayStreak: entry.value.streak,
             longestWeekdayStreak: entry.value.streak,
             totalCompletedRides: entry.value.rides,
@@ -579,9 +669,15 @@ class AppUserEndpoint extends Endpoint {
 
   /// Safely seeds the 4 Hyderabad/MRCET demo users, 2 quiet background riders
   /// (Neha & Rohan), VerificationRecords, 3 daily routes with Neha's relay hold,
-  /// Arjun's Morning Autopilot plan, and 2 rare-corridor waitlist entries.
+  /// Arjun's Morning Autopilot plan, 2 rare-corridor waitlist entries, and
+  /// Phase 6 circles/memberships/habits.
   ///
-  /// Returns the 4 primary Demo Role switcher users in deterministic order.
+  /// Idempotent and concurrency-safe:
+  /// - Fast-path read check avoids unnecessary writes on repeat loads.
+  /// - Uses an isolate-level flight guard + PostgreSQL `pg_advisory_xact_lock`.
+  /// - Checks every unique index (including `referralCode`) before inserting.
+  /// - Isolates secondary Phase 3 & Phase 6 seed transactions so an isolated
+  ///   conflict never rolls back or fails loading the 4 demo users.
   Future<List<AppUser>> seedDemoData(Session session) async {
     final primarySeeds = _demoUsers();
     final backgroundSeeds = _backgroundRiders();
@@ -589,7 +685,59 @@ class AppUserEndpoint extends Endpoint {
     final allEmails = allSeeds.map((u) => u.email).toSet();
     final primaryEmails = primarySeeds.map((u) => u.email).toSet();
 
+    // Fast path: if all demo data already exists, avoid write transactions.
+    if (await _isSeedComplete(session, allEmails)) {
+      return AppUser.db.find(
+        session,
+        where: (t) => t.email.inSet(primaryEmails),
+        orderBy: (t) => t.id,
+      );
+    }
+
+    // Serialize concurrent cold-start calls inside this isolate.
+    while (_activeSeedFlight != null) {
+      await _activeSeedFlight;
+      if (await _isSeedComplete(session, allEmails)) {
+        return AppUser.db.find(
+          session,
+          where: (t) => t.email.inSet(primaryEmails),
+          orderBy: (t) => t.id,
+        );
+      }
+    }
+
+    final previousDone = _runSerializedSeed(
+      session,
+      allSeeds,
+      allEmails,
+    );
+    _activeSeedFlight = previousDone;
+    try {
+      await previousDone;
+    } finally {
+      if (identical(_activeSeedFlight, previousDone)) {
+        _activeSeedFlight = null;
+      }
+    }
+
+    return AppUser.db.find(
+      session,
+      where: (t) => t.email.inSet(primaryEmails),
+      orderBy: (t) => t.id,
+    );
+  }
+
+  Future<void> _runSerializedSeed(
+    Session session,
+    List<AppUser> allSeeds,
+    Set<String> allEmails,
+  ) async {
+    late Map<String, AppUser> byEmail;
+
+    // 1. Core transaction: demo users + verification records.
     await session.db.transaction((tx) async {
+      await _acquireAdvisoryLock(session, 704202606, tx);
+
       final existing = await AppUser.db.find(
         session,
         where: (t) => t.email.inSet(allEmails),
@@ -605,7 +753,7 @@ class AppUserEndpoint extends Endpoint {
         await AppUser.db.insert(session, missing, transaction: tx);
       }
 
-      // Re-read all seeded users so ids are populated for verification rows & routes.
+      // Re-read all seeded users so ids are populated for dependent rows.
       final allSeeded = await AppUser.db.find(
         session,
         where: (t) => t.email.inSet(allEmails),
@@ -632,16 +780,38 @@ class AppUserEndpoint extends Endpoint {
         );
       }
 
-      final byEmail = {for (final user in allSeeded) user.email: user};
-      await _seedPhase3RoutesAndPlans(session, byEmail, tx);
-      await _seedPhase6CirclesAndHabits(session, byEmail, tx);
+      byEmail = {for (final user in allSeeded) user.email: user};
     });
 
-    return AppUser.db.find(
-      session,
-      where: (t) => t.email.inSet(primaryEmails),
-      orderBy: (t) => t.id,
-    );
+    // 2. Isolated Phase 3 seed transaction (never rolls back core demo users).
+    try {
+      await session.db.transaction((tx) async {
+        await _acquireAdvisoryLock(session, 704202607, tx);
+        await _seedPhase3RoutesAndPlans(session, byEmail, tx);
+      });
+    } catch (e, st) {
+      session.log(
+        'Non-fatal warning during Phase 3 demo seed: $e',
+        level: LogLevel.warning,
+        exception: e,
+        stackTrace: st,
+      );
+    }
+
+    // 3. Isolated Phase 6 seed transaction (never rolls back core demo users).
+    try {
+      await session.db.transaction((tx) async {
+        await _acquireAdvisoryLock(session, 704202608, tx);
+        await _seedPhase6CirclesAndHabits(session, byEmail, tx);
+      });
+    } catch (e, st) {
+      session.log(
+        'Non-fatal warning during Phase 6 demo seed: $e',
+        level: LogLevel.warning,
+        exception: e,
+        stackTrace: st,
+      );
+    }
   }
 
   /// Returns the 4 primary Demo Role switcher users ordered by id.

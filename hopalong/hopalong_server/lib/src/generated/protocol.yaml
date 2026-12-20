@@ -43,6 +43,8 @@ settlement:
   - getOrCreateSettlement:
   - simulateAddPassenger:
   - markSettlementPaid:
+  - createDemoCheckoutOrder:
+  - completeAndVerifyDemoPayment:
   - confirmSettlementReceived:
   - raiseFareDispute:
   - resolveFareDispute:
@@ -53,6 +55,7 @@ trip:
   - getTripView:
   - getPickupQrToken:
   - updateDemoLocation:
+  - updateRealGpsLocation:
   - verifyPickupQrAndStartRide:
   - getTripChatMessages:
   - sendTripChatMessage:

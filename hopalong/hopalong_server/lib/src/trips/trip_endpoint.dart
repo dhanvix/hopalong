@@ -444,6 +444,104 @@ class TripEndpoint extends Endpoint {
     return _broadcastTrip(session, updated.id!);
   }
 
+  /// Updates live real GPS coordinates for the driver or rider on this trip.
+  /// Validates participant ownership and finite lat/lng ranges, recalculates
+  /// nearest stop index and ETA, and broadcasts the live update.
+  Future<TripSessionView> updateRealGpsLocation(
+    Session session,
+    int tripId,
+    int userId,
+    double lat,
+    double lng,
+    String role,
+  ) async {
+    if (!lat.isFinite || lat < -90.0 || lat > 90.0) {
+      throw VerificationException(
+        message: 'Invalid latitude coordinate.',
+        code: 'invalid_lat',
+      );
+    }
+    if (!lng.isFinite || lng < -180.0 || lng > 180.0) {
+      throw VerificationException(
+        message: 'Invalid longitude coordinate.',
+        code: 'invalid_lng',
+      );
+    }
+
+    final trip = await _requireParticipantTrip(session, tripId, userId);
+    if (trip.tripStatus == 'completed' || trip.tripStatus == 'cancelled') {
+      throw VerificationException(
+        message: 'Trip is already closed.',
+        code: 'trip_closed',
+      );
+    }
+
+    final normalizedRole = role.trim().toLowerCase();
+    final isDriverUpdate =
+        normalizedRole == 'driver' ||
+        (normalizedRole != 'rider' && userId == trip.driverUserId);
+
+    final corridorStops = await _buildCorridorStops(session, trip);
+    final dropCoord = corridorStops.isNotEmpty
+        ? corridorStops.last
+        : RideCatalog.findStop(trip.dropStop);
+
+    var nextStopIndex = trip.currentStopIndex;
+    var nextEta = trip.estimatedEtaMinutes;
+
+    if (isDriverUpdate && corridorStops.isNotEmpty) {
+      var bestIdx = 0;
+      var bestMeters = 1 << 30;
+      for (var i = 0; i < corridorStops.length; i++) {
+        final s = corridorStops[i];
+        final d = TripCryptoHelper.pureDistanceMeters(
+          lat1: lat,
+          lng1: lng,
+          lat2: s.latitude,
+          lng2: s.longitude,
+        );
+        if (d < bestMeters) {
+          bestMeters = d;
+          bestIdx = i;
+        }
+      }
+      nextStopIndex = bestIdx;
+
+      if (dropCoord != null) {
+        final remKm =
+            TripCryptoHelper.pureDistanceMeters(
+              lat1: lat,
+              lng1: lng,
+              lat2: dropCoord.latitude,
+              lng2: dropCoord.longitude,
+            ) /
+            1000.0;
+        // ~32 km/h effective average including road factor
+        nextEta = max(1, (remKm * RideCatalog.roadFactor * 1.85).round());
+      }
+    }
+
+    final now = DateTime.now().toUtc();
+    final updated = await TripSession.db.updateRow(
+      session,
+      isDriverUpdate
+          ? trip.copyWith(
+              driverLat: lat,
+              driverLng: lng,
+              currentStopIndex: nextStopIndex,
+              estimatedEtaMinutes: nextEta,
+              updatedAt: now,
+            )
+          : trip.copyWith(
+              riderLat: lat,
+              riderLng: lng,
+              updatedAt: now,
+            ),
+    );
+
+    return _broadcastTrip(session, updated.id!);
+  }
+
   /// Validates the rotating pickup QR code AND pure <=150 m GPS proximity,
   /// then transitions the trip to `'in_ride'`.
   Future<TripSessionView> verifyPickupQrAndStartRide(

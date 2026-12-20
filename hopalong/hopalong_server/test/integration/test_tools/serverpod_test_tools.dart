@@ -43,6 +43,8 @@ import 'package:hopalong_server/src/generated/settlements/backup_swap_view.dart'
     as _igdnllgg;
 import 'package:hopalong_server/src/generated/settlements/cost_split_view.dart'
     as _iou8bex8;
+import 'package:hopalong_server/src/generated/settlements/demo_checkout_order_view.dart'
+    as _i6vsf76s;
 import 'package:hopalong_server/src/generated/settlements/driver_cancellation_event.dart'
     as _ibdooyqt;
 import 'package:hopalong_server/src/generated/trips/masked_call_result.dart'
@@ -1661,6 +1663,80 @@ class _SettlementEndpoint {
     });
   }
 
+  _ida.Future<_i6vsf76s.DemoCheckoutOrderView> createDemoCheckoutOrder(
+    _ist.TestSessionBuilder sessionBuilder,
+    int settlementId,
+    int riderUserId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'settlement',
+            method: 'createDemoCheckoutOrder',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'settlement',
+          methodName: 'createDemoCheckoutOrder',
+          parameters: _ist.testObjectToJson({
+            'settlementId': settlementId,
+            'riderUserId': riderUserId,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i6vsf76s.DemoCheckoutOrderView>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_iou8bex8.CostSplitView> completeAndVerifyDemoPayment(
+    _ist.TestSessionBuilder sessionBuilder,
+    int settlementId,
+    int riderUserId,
+    String orderId,
+    String methodLabel,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'settlement',
+            method: 'completeAndVerifyDemoPayment',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'settlement',
+          methodName: 'completeAndVerifyDemoPayment',
+          parameters: _ist.testObjectToJson({
+            'settlementId': settlementId,
+            'riderUserId': riderUserId,
+            'orderId': orderId,
+            'methodLabel': methodLabel,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iou8bex8.CostSplitView>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
   _ida.Future<_iou8bex8.CostSplitView> confirmSettlementReceived(
     _ist.TestSessionBuilder sessionBuilder,
     int settlementId,
@@ -1985,6 +2061,47 @@ class _TripEndpoint {
             'tripId': tripId,
             'userId': userId,
             'mode': mode,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ismrd99x.TripSessionView>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ismrd99x.TripSessionView> updateRealGpsLocation(
+    _ist.TestSessionBuilder sessionBuilder,
+    int tripId,
+    int userId,
+    double lat,
+    double lng,
+    String role,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'trip',
+            method: 'updateRealGpsLocation',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'trip',
+          methodName: 'updateRealGpsLocation',
+          parameters: _ist.testObjectToJson({
+            'tripId': tripId,
+            'userId': userId,
+            'lat': lat,
+            'lng': lng,
+            'role': role,
           }),
           serializationManager: _serializationManager,
         );

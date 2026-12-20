@@ -7,6 +7,7 @@ import '../generated/protocol.dart';
 import '../rides/ride_catalog.dart';
 import '../rides/ride_endpoint.dart';
 import 'cost_split_helper.dart';
+import 'demo_gateway_helper.dart';
 
 /// Endpoint for Phase 6: Dynamic Car/Bike Cost Splitting, P2P UPI QR,
 /// GPS Fare Disputes, and Late Driver Cancel + Backup Swap.
@@ -369,6 +370,10 @@ class SettlementEndpoint extends Endpoint {
           amountInr: breakdown.totalTripFarePerPassenger,
           note: note,
         ),
+        // Clear any stale demo checkout order when the fare changes.
+        gatewayOrderId: null,
+        gatewayPaymentId: null,
+        gatewayStatus: null,
         updatedAt: DateTime.now().toUtc(),
       ),
     );
@@ -408,11 +413,139 @@ class SettlementEndpoint extends Endpoint {
       session,
       settlement.copyWith(
         paymentStatus: 'marked_paid',
+        paymentMethod: 'upi_manual',
         upiRefLast4: safeRef ?? settlement.upiRefLast4,
         markedPaidAt: now,
         updatedAt: now,
       ),
     );
+    return _buildView(session, updated);
+  }
+
+  /// Creates a server-side Demo Checkout order (`order_demo_...`) with
+  /// `amountPaise` strictly computed from the DB `totalTripFarePerPassenger`.
+  Future<DemoCheckoutOrderView> createDemoCheckoutOrder(
+    Session session,
+    int settlementId,
+    int riderUserId,
+  ) async {
+    final settlement = await CostSplitSettlement.db.findById(
+      session,
+      settlementId,
+    );
+    if (settlement == null || settlement.riderUserId != riderUserId) {
+      throw VerificationException(
+        message: 'Only the rider can start checkout for this fare.',
+        code: 'not_rider',
+      );
+    }
+    if (settlement.paymentStatus == 'confirmed') {
+      throw VerificationException(
+        message: 'This fare is already paid and verified.',
+        code: 'already_paid',
+      );
+    }
+
+    final amountPaise = (settlement.totalTripFarePerPassenger * 100).round();
+    final orderId = DemoGatewayHelper.generateOrderId(settlement.id!);
+    final secret = DemoGatewayHelper.resolveSecret(session);
+    final previewSig = DemoGatewayHelper.computeSignature(
+      orderId: orderId,
+      paymentId: 'pending',
+      secret: secret,
+    );
+
+    await CostSplitSettlement.db.updateRow(
+      session,
+      settlement.copyWith(
+        paymentMethod: 'in_app_demo',
+        gatewayOrderId: orderId,
+        gatewayPaymentId: null,
+        gatewayStatus: 'created',
+        updatedAt: DateTime.now().toUtc(),
+      ),
+    );
+
+    return DemoCheckoutOrderView(
+      orderId: orderId,
+      amountPaise: amountPaise,
+      currency: 'INR',
+      tripId: settlement.tripId,
+      settlementId: settlement.id!,
+      demoSignatureHint: DemoGatewayHelper.signatureHint(previewSig),
+    );
+  }
+
+  /// Completes and verifies a Demo Checkout payment using server-side
+  /// HMAC-SHA256 signature verification over `'$orderId|$paymentId'`.
+  /// Strictly rejects mismatched/tampered `orderId` values.
+  Future<CostSplitView> completeAndVerifyDemoPayment(
+    Session session,
+    int settlementId,
+    int riderUserId,
+    String orderId,
+    String methodLabel,
+  ) async {
+    final updated = await session.db.transaction((tx) async {
+      final settlement = await CostSplitSettlement.db.findById(
+        session,
+        settlementId,
+        lockMode: LockMode.forUpdate,
+        transaction: tx,
+      );
+      if (settlement == null || settlement.riderUserId != riderUserId) {
+        throw VerificationException(
+          message: 'Only the rider can complete this payment.',
+          code: 'not_rider',
+        );
+      }
+
+      final trimmedOrder = orderId.trim();
+      if (trimmedOrder.isEmpty ||
+          settlement.gatewayOrderId == null ||
+          settlement.gatewayOrderId != trimmedOrder) {
+        throw VerificationException(
+          message: 'Order mismatch or tampered checkout ID. Please retry.',
+          code: 'order_mismatch',
+        );
+      }
+
+      final paymentId = DemoGatewayHelper.generatePaymentId(settlement.id!);
+      final secret = DemoGatewayHelper.resolveSecret(session);
+      final sig = DemoGatewayHelper.computeSignature(
+        orderId: trimmedOrder,
+        paymentId: paymentId,
+        secret: secret,
+      );
+      final verified = DemoGatewayHelper.verifySignature(
+        orderId: trimmedOrder,
+        paymentId: paymentId,
+        signature: sig,
+        secret: secret,
+      );
+      if (!verified) {
+        throw VerificationException(
+          message: 'Payment signature verification failed.',
+          code: 'invalid_signature',
+        );
+      }
+
+      final now = DateTime.now().toUtc();
+      return CostSplitSettlement.db.updateRow(
+        session,
+        settlement.copyWith(
+          paymentMethod: 'in_app_demo',
+          paymentStatus: 'confirmed',
+          gatewayPaymentId: paymentId,
+          gatewayStatus: 'paid_verified',
+          markedPaidAt: now,
+          confirmedAt: now,
+          updatedAt: now,
+        ),
+        transaction: tx,
+      );
+    });
+
     return _buildView(session, updated);
   }
 

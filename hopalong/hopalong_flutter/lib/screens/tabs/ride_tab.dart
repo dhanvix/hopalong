@@ -23,11 +23,13 @@ class RideTab extends StatefulWidget {
     super.key,
     required this.selectedRole,
     required this.activeUser,
+    this.serverError,
     this.onRetryLoadUser,
   });
 
   final DemoRole selectedRole;
   final AppUser? activeUser;
+  final String? serverError;
   final Future<void> Function()? onRetryLoadUser;
 
   @override
@@ -219,7 +221,8 @@ class _RideTabState extends State<RideTab> {
         setState(() {
           _isSearching = false;
           _errorText =
-              'Could not load demo user from server (localhost:8080). Tap Find Rides to retry.';
+              widget.serverError ??
+              'Could not load demo user from $resolvedServerUrl. Tap Find Rides to retry.';
         });
         return;
       }
